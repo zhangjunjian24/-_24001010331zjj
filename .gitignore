@@ -1,0 +1,28 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-demo/
+
+# 环境变量与密钥（禁止提交）
+.env
+.env.*
+!.env.example
+
+# 数据库与上传文件（依据文档可重建，不提交二进制）
+backend/data/*.db
+backend/data/*.db-*
+backend/uploads/
+
+# 本地测试、审查与旧版备份
+.layout-tools/
+output/
+.review-data/
+legacy-vue/
+*.bundle
+
+# 日志与系统文件
+*.log
+Thumbs.db
+.DS_Store
+*.tmp
+*.temp

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 原创原型：个人中心 profile.html 姓名：张钧健 学号：24001010331 时间：2026-12-07 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100">
+  <style>
+    .bg{fill:#f6f0e2}.paper{fill:#fffdf7;stroke:#c9bfa8;stroke-width:1.5}
+    .line{stroke:#c9bfa8;stroke-width:1.5;fill:none}.dash{stroke:#b9ad92;stroke-width:1.5;stroke-dasharray:7 6;fill:none}
+    .ph{fill:#e7dcc3}.t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#1d2a26}
+    .muted{fill:#7a8982}.jade{fill:#1f5c4a}.gold{fill:#bd9336}.red{fill:#b5473a}.white{fill:#fffdf7}
+    .h1{font-size:30px;font-weight:700}.h2{font-size:22px;font-weight:700}.h3{font-size:16px;font-weight:700}
+    .b{font-size:13px}.s{font-size:11px}.btn{fill:#1f5c4a}
+  </style>
+  <rect class="bg" width="1440" height="1100"/>
+  <text class="t muted s" x="40" y="24">原创原型 · 个人中心 profile.html · 1440 × 1100</text>
+
+  <!-- 页头 -->
+  <rect class="paper" x="0" y="36" width="1440" height="70"/>
+  <rect class="jade" x="40" y="50" width="42" height="42" rx="12"/><text class="t white s" x="49" y="77" font-size="18">山</text>
+  <text class="t h3" x="96" y="72">童游山海</text><text class="t muted s" x="96" y="88">万里有回声</text>
+  <text class="t muted b" x="360" y="76">首页</text><text class="t muted b" x="430" y="76">课程</text>
+  <text class="t muted b" x="500" y="76">发现之书</text><text class="t muted b" x="590" y="76">奇幻画坊</text>
+  <text class="t muted b" x="690" y="76">作品画廊</text><text class="t muted b" x="790" y="76">发现笔记</text>
+  <text class="t muted b" x="890" y="76">关于</text>
+  <circle class="gold" cx="1180" cy="71" r="16"/><text class="t s" x="1174" y="76" fill="#5c4310">张</text>
+  <rect class="dash" x="1216" y="53" width="104" height="36" rx="18"/><text class="t muted s" x="1244" y="76">小读者</text>
+
+  <!-- 个人信息卡 -->
+  <rect class="paper" x="80" y="150" width="1280" height="170" rx="20"/>
+  <circle class="gold" cx="160" cy="235" r="46"/><text class="t s" x="150" y="244" fill="#5c4310" font-size="22">张</text>
+  <text class="t h1" x="236" y="218">小读者</text>
+  <text class="t muted s" x="236" y="244">读者 · 2026-01-08 加入</text>
+  <text class="t jade h2" x="236" y="292">8</text><text class="t muted s" x="236" y="308">收藏</text>
+  <text class="t jade h2" x="316" y="292">12</text><text class="t muted s" x="316" y="308">笔记</text>
+  <text class="t jade h2" x="396" y="292">5</text><text class="t muted s" x="396" y="308">作品</text>
+  <text class="t jade h2" x="476" y="292">86</text><text class="t muted s" x="476" y="308">学习分钟</text>
+  <rect class="dash" x="1180" y="214" width="150" height="42" rx="21"/><text class="t jade s" x="1218" y="240">继续探索 →</text>
+
+  <!-- 标签 -->
+  <text class="t jade b" x="80" y="376">收藏</text><line class="line" x1="80" y1="388" x2="128" y2="388"/>
+  <text class="t muted b" x="150" y="376">发现笔记</text><text class="t muted b" x="240" y="376">我的作品</text>
+  <text class="t muted b" x="330" y="376">学习记录</text><text class="t muted b" x="420" y="376">设置</text>
+  <line class="line" x1="80" y1="396" x2="1360" y2="396"/>
+
+  <!-- 统计卡 -->
+  <rect class="paper" x="80" y="420" width="300" height="110" rx="14"/>
+  <rect class="paper" x="400" y="420" width="300" height="110" rx="14"/>
+  <rect class="paper" x="720" y="420" width="300" height="110" rx="14"/>
+  <rect class="paper" x="1040" y="420" width="300" height="110" rx="14"/>
+  <text class="t muted s" x="104" y="450">本周阅读</text><text class="t jade h1" x="104" y="500">5</text><text class="t muted s" x="150" y="500">门课程</text>
+  <text class="t muted s" x="424" y="450">收藏</text><text class="t jade h1" x="424" y="500">8</text><text class="t muted s" x="470" y="500">条</text>
+  <text class="t muted s" x="744" y="450">发现笔记</text><text class="t jade h1" x="744" y="500">12</text><text class="t muted s" x="790" y="500">条</text>
+  <text class="t muted s" x="1064" y="450">我的作品</text><text class="t jade h1" x="1064" y="500">5</text><text class="t muted s" x="1110" y="500">幅</text>
+
+  <!-- 学习图表 -->
+  <rect class="paper" x="80" y="556" width="760" height="300" rx="16"/>
+  <text class="t h3" x="104" y="592">近 7 天学习时长</text>
+  <line class="line" x1="120" y1="810" x2="800" y2="810"/>
+  <line class="line" x1="120" y1="620" x2="120" y2="810"/>
+  <polyline fill="none" stroke="#2f7d63" stroke-width="3" points="140,780 240,760 340,770 440,700 540,720 640,660 760,680"/>
+  <circle class="jade" cx="140" cy="780" r="4"/><circle class="jade" cx="240" cy="760" r="4"/>
+  <circle class="jade" cx="340" cy="770" r="4"/><circle class="jade" cx="440" cy="700" r="4"/>
+  <circle class="jade" cx="540" cy="720" r="4"/><circle class="jade" cx="640" cy="660" r="4"/><circle class="jade" cx="760" cy="680" r="4"/>
+  <text class="t muted s" x="130" y="832">周一</text><text class="t muted s" x="330" y="832">周三</text><text class="t muted s" x="530" y="832">周五</text><text class="t muted s" x="730" y="832">周日</text>
+
+  <!-- 最近记录 -->
+  <rect class="paper" x="860" y="556" width="500" height="300" rx="16"/>
+  <text class="t h3" x="884" y="592">最近学习</text>
+  <text class="t b" x="884" y="630">九尾狐 · 山林观察员</text><text class="t muted s" x="1230" y="630">今天</text>
+  <line class="line" x1="884" y1="646" x2="1336" y2="646"/>
+  <text class="t b" x="884" y="678">立春 · 寻找新变化</text><text class="t muted s" x="1220" y="678">昨天</text>
+  <line class="line" x1="884" y1="694" x2="1336" y2="694"/>
+  <text class="t b" x="884" y="726">小船可以借我吗？</text><text class="t muted s" x="1210" y="726">2 天前</text>
+  <line class="line" x1="884" y1="742" x2="1336" y2="742"/>
+  <text class="t b" x="884" y="774">刻舟求剑</text><text class="t muted s" x="1220" y="774">3 天前</text>
+
+  <!-- 收藏预览 -->
+  <rect class="paper" x="80" y="876" width="1280" height="160" rx="16"/>
+  <text class="t h3" x="104" y="912">我的收藏</text>
+  <rect class="ph" x="104" y="928" width="200" height="90" rx="10"/>
+  <rect class="ph" x="324" y="928" width="200" height="90" rx="10"/>
+  <rect class="ph" x="544" y="928" width="200" height="90" rx="10"/>
+  <rect class="ph" x="764" y="928" width="200" height="90" rx="10"/>
+  <rect class="ph" x="984" y="928" width="200" height="90" rx="10"/>
+  <text class="t muted s" x="1120" y="982">查看全部 →</text>
+
+  <rect fill="#16362c" x="0" y="1070" width="1440" height="30"/>
+  <text class="t white s" x="80" y="1089">© 2026 童游山海 · 张钧健 24001010331 · 页脚</text>
+</svg>

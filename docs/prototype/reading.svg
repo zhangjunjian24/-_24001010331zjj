@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 原创原型：发现之书 reading.html 姓名：张钧健 学号：24001010331 时间：2026-12-07 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+  <style>
+    .bg{fill:#f6f0e2}.paper{fill:#fffdf7;stroke:#c9bfa8;stroke-width:1.5}
+    .line{stroke:#c9bfa8;stroke-width:1.5;fill:none}.dash{stroke:#b9ad92;stroke-width:1.5;stroke-dasharray:7 6;fill:none}
+    .ph{fill:#e7dcc3}.t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#1d2a26}
+    .muted{fill:#7a8982}.jade{fill:#1f5c4a}.gold{fill:#bd9336}.red{fill:#b5473a}.white{fill:#fffdf7}
+    .h1{font-size:30px;font-weight:700}.h2{font-size:22px;font-weight:700}.h3{font-size:16px;font-weight:700}
+    .b{font-size:13px}.s{font-size:11px}.btn{fill:#1f5c4a}
+  </style>
+  <rect class="bg" width="1440" height="1000"/>
+  <text class="t muted s" x="40" y="24">原创原型 · 发现之书 reading.html · 1440 × 1000</text>
+
+  <!-- 页头 -->
+  <rect class="paper" x="0" y="36" width="1440" height="70"/>
+  <rect class="jade" x="40" y="50" width="42" height="42" rx="12"/><text class="t white s" x="49" y="77" font-size="18">山</text>
+  <text class="t h3" x="96" y="72">童游山海</text><text class="t muted s" x="96" y="88">万里有回声</text>
+  <text class="t muted b" x="360" y="76">首页</text><text class="t muted b" x="430" y="76">课程</text>
+  <text class="t jade b" x="500" y="76">发现之书</text><text class="t muted b" x="590" y="76">奇幻画坊</text>
+  <text class="t muted b" x="690" y="76">作品画廊</text><text class="t muted b" x="790" y="76">发现笔记</text>
+  <text class="t muted b" x="890" y="76">关于</text>
+  <circle class="dash" cx="1180" cy="71" r="16"/><rect class="dash" x="1216" y="53" width="104" height="36" rx="18"/>
+  <text class="t muted s" x="1244" y="76">登录 / 用户</text>
+
+  <!-- 左侧卷目录 -->
+  <rect class="paper" x="80" y="150" width="280" height="640" rx="18"/>
+  <text class="t h3" x="104" y="188">选择一卷</text>
+  <rect class="jade" x="104" y="208" width="232" height="76" rx="12"/>
+  <text class="t white b" x="124" y="238">第一卷 · 走进山海</text><text class="t white s" x="124" y="262">九尾狐 / 汉字 / 古籍</text>
+  <rect class="dash" x="104" y="296" width="232" height="76" rx="12"/>
+  <text class="t b" x="124" y="326">第二卷 · 看见变化</text><text class="t muted s" x="124" y="350">节气 / 日影 / 寓言</text>
+  <rect class="dash" x="104" y="384" width="232" height="76" rx="12"/>
+  <text class="t b" x="124" y="414">第三卷 · 听见彼此</text><text class="t muted s" x="124" y="438">论语 / 生活实践</text>
+  <rect class="dash" x="104" y="472" width="232" height="76" rx="12"/>
+  <text class="t b" x="124" y="502">创作与收尾</text><text class="t muted s" x="124" y="526">画坊 / 读者留言 / 我的书</text>
+
+  <text class="t h3" x="104" y="600">阅读进度</text>
+  <rect fill="#e7dcc3" x="104" y="616" width="232" height="10" rx="5"/>
+  <rect class="jade" x="104" y="616" width="150" height="10" rx="5"/>
+  <text class="t muted s" x="104" y="650">已读 12 / 22 页</text>
+  <rect class="btn" x="104" y="676" width="232" height="40" rx="20"/><text class="t white s" x="158" y="701">导出阅读档案</text>
+
+  <!-- 右侧书页 -->
+  <rect class="paper" x="400" y="150" width="960" height="640" rx="18"/>
+  <line class="line" x1="880" y1="180" x2="880" y2="760"/>
+  <text class="t muted s" x="440" y="200">第一卷 · 第 4 页 / 22</text>
+  <text class="t h1" x="440" y="258">到青丘，</text>
+  <text class="t h1" x="440" y="304">找三条线索</text>
+  <text class="t muted b" x="440" y="348">古书写了九尾狐的哪些特点？</text>
+  <line class="line" x1="440" y1="376" x2="820" y2="376"/>
+  <text class="t muted b" x="440" y="416">《山海经》写到青丘山有一种长着九条尾巴的狐。</text>
+  <text class="t muted b" x="440" y="442">它是古人的神话想象。今天，你跟着画卷里的线索，</text>
+  <text class="t muted b" x="440" y="468">观察山林，认识这个神话形象。</text>
+  <rect class="dash" x="440" y="504" width="340" height="150" rx="12"/>
+  <text class="t muted s" x="524" y="586">插画中的线索（本地图片）</text>
+  <rect class="dash" x="440" y="678" width="340" height="40" rx="10"/><text class="t muted s" x="462" y="703">写下这一页的发现…</text>
+  <rect class="btn" x="700" y="730" width="80" height="34" rx="17"/><text class="t white s" x="722" y="752">保存</text>
+
+  <text class="t muted s" x="920" y="200">本页互动</text>
+  <text class="t h3" x="920" y="238">先读原句，再看插画</text>
+  <text class="t muted b" x="920" y="268">· 原句说“其状如狐而九尾”</text>
+  <text class="t muted b" x="920" y="292">· 插画增加了山林与颜色</text>
+  <text class="t muted b" x="920" y="316">· 哪些是原句，哪些是创编？</text>
+  <rect class="dash" x="920" y="348" width="400" height="120" rx="12"/>
+  <text class="t muted s" x="940" y="392">点击标记“已读”，进度会保存在本机</text>
+  <rect class="jade" x="920" y="488" width="120" height="38" rx="19"/><text class="t white s" x="950" y="512">标记已读</text>
+  <rect class="dash" x="1056" y="488" width="120" height="38" rx="19"/><text class="t muted s" x="1086" y="512">去读故事 →</text>
+  <text class="t muted s" x="920" y="576">小书童可以读这一页给你听，</text>
+  <text class="t muted s" x="920" y="598">也可以解释不懂的词。</text>
+  <rect fill="#1f5c4a" x="920" y="624" width="180" height="40" rx="20"/><text class="t white s" x="952" y="649">✨ 问问小书童</text>
+
+  <!-- 翻页 -->
+  <rect class="dash" x="400" y="820" width="120" height="42" rx="21"/><text class="t muted s" x="438" y="846">← 上一页</text>
+  <circle class="jade" cx="600" cy="841" r="12"/><text class="t white s" x="595" y="846">4</text>
+  <circle class="dash" cx="636" cy="841" r="12"/><text class="t muted s" x="631" y="846">5</text>
+  <circle class="dash" cx="672" cy="841" r="12"/><text class="t muted s" x="667" y="846">6</text>
+  <circle class="dash" cx="708" cy="841" r="12"/><text class="t muted s" x="703" y="846">7</text>
+  <rect class="dash" x="1240" y="820" width="120" height="42" rx="21"/><text class="t muted s" x="1278" y="846">下一页 →</text>
+
+  <rect fill="#16362c" x="0" y="970" width="1440" height="30"/>
+  <text class="t white s" x="80" y="989">© 2026 童游山海 · 张钧健 24001010331 · 页脚</text>
+</svg>

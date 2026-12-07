@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 原创原型：登录/注册 login.html & register.html 姓名：张钧健 学号：24001010331 时间：2026-12-07 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920">
+  <style>
+    .bg{fill:#f6f0e2}.paper{fill:#fffdf7;stroke:#c9bfa8;stroke-width:1.5}
+    .line{stroke:#c9bfa8;stroke-width:1.5;fill:none}.dash{stroke:#b9ad92;stroke-width:1.5;stroke-dasharray:7 6;fill:none}
+    .ph{fill:#e7dcc3}.t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#1d2a26}
+    .muted{fill:#7a8982}.jade{fill:#1f5c4a}.gold{fill:#bd9336}.red{fill:#b5473a}.white{fill:#fffdf7}
+    .h1{font-size:30px;font-weight:700}.h2{font-size:22px;font-weight:700}.h3{font-size:16px;font-weight:700}
+    .b{font-size:13px}.s{font-size:11px}.btn{fill:#1f5c4a}
+  </style>
+  <rect class="bg" width="1440" height="920"/>
+  <text class="t muted s" x="40" y="24">原创原型 · 登录 / 注册 auth · 1440 × 920</text>
+
+  <!-- 页头 -->
+  <rect class="paper" x="0" y="36" width="1440" height="70"/>
+  <rect class="jade" x="40" y="50" width="42" height="42" rx="12"/><text class="t white s" x="49" y="77" font-size="18">山</text>
+  <text class="t h3" x="96" y="72">童游山海</text><text class="t muted s" x="96" y="88">万里有回声</text>
+  <text class="t muted b" x="360" y="76">首页</text><text class="t muted b" x="430" y="76">课程</text>
+  <text class="t muted b" x="500" y="76">发现之书</text><text class="t muted b" x="590" y="76">奇幻画坊</text>
+  <text class="t muted b" x="690" y="76">作品画廊</text><text class="t muted b" x="790" y="76">发现笔记</text>
+  <text class="t muted b" x="890" y="76">关于</text>
+  <rect class="dash" x="1216" y="53" width="104" height="36" rx="18"/><text class="t muted s" x="1244" y="76">注册 / 登录</text>
+
+  <!-- 左侧插画区 -->
+  <rect class="ph" x="0" y="106" width="700" height="760"/>
+  <rect fill="#173a2f" opacity=".8" x="0" y="566" width="700" height="300"/>
+  <text class="t gold s" x="60" y="636">WELCOME BACK</text>
+  <text class="t white h2" x="60" y="686">回来吧，</text>
+  <text class="t white h2" x="60" y="724">你的发现还在这里。</text>
+  <text class="t white s" x="60" y="766">登录后同步收藏、发现笔记与画坊作品，</text>
+  <text class="t white s" x="60" y="788">也能查看这一周的学习记录。</text>
+
+  <!-- 右侧表单 -->
+  <rect class="paper" x="780" y="150" width="500" height="660" rx="22"/>
+  <text class="t h1" x="820" y="212">登录童游山海</text>
+  <text class="t muted s" x="820" y="238">使用你的读者账号继续探索。</text>
+
+  <text class="t b" x="820" y="286">用户名</text>
+  <rect class="dash" x="820" y="300" width="420" height="44" rx="10"/><text class="t muted s" x="842" y="327">请输入用户名</text>
+  <text class="t b" x="820" y="378">密码</text>
+  <rect class="dash" x="820" y="392" width="420" height="44" rx="10"/><text class="t muted s" x="842" y="419">请输入密码</text>
+  <text class="t b" x="820" y="470">图形验证码</text>
+  <rect class="dash" x="820" y="484" width="280" height="44" rx="10"/><text class="t muted s" x="842" y="511">输入右侧四位字符</text>
+  <rect class="ph" x="1112" y="484" width="128" height="44" rx="10"/><text class="t muted s" x="1150" y="511">A 7 k 9</text>
+  <rect class="dash" x="820" y="548" width="18" height="18" rx="4"/><text class="t muted s" x="846" y="562">记住我</text>
+  <text class="t jade s" x="1150" y="562">忘记密码？</text>
+  <rect class="btn" x="820" y="588" width="420" height="46" rx="23"/><text class="t white b" x="1004" y="616">登录</text>
+
+  <rect fill="#f3e8c8" x="820" y="654" width="420" height="58" rx="10"/>
+  <text class="t s" x="842" y="678" fill="#7a5c16">演示账号：demo / demo123（读者）</text>
+  <text class="t s" x="842" y="700" fill="#7a5c16">管理员：admin / admin123（后台）</text>
+  <text class="t muted s" x="820" y="750">还没有账号？ 注册一个 · 管理员请前往后台登录</text>
+
+  <rect fill="#16362c" x="0" y="890" width="1440" height="30"/>
+  <text class="t white s" x="60" y="909">© 2026 童游山海 · 张钧健 24001010331 · 页脚</text>
+</svg>

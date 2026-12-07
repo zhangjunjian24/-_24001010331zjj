@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 原创原型：关于/帮助 about.html 姓名：张钧健 学号：24001010331 时间：2026-12-07 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100">
+  <style>
+    .bg{fill:#f6f0e2}.paper{fill:#fffdf7;stroke:#c9bfa8;stroke-width:1.5}
+    .line{stroke:#c9bfa8;stroke-width:1.5;fill:none}.dash{stroke:#b9ad92;stroke-width:1.5;stroke-dasharray:7 6;fill:none}
+    .ph{fill:#e7dcc3}.t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#1d2a26}
+    .muted{fill:#7a8982}.jade{fill:#1f5c4a}.gold{fill:#bd9336}.red{fill:#b5473a}.white{fill:#fffdf7}
+    .h1{font-size:32px;font-weight:700}.h2{font-size:22px;font-weight:700}.h3{font-size:16px;font-weight:700}
+    .b{font-size:13px}.s{font-size:11px}.btn{fill:#1f5c4a}
+  </style>
+  <rect class="bg" width="1440" height="1100"/>
+  <text class="t muted s" x="40" y="24">原创原型 · 关于/帮助 about.html · 1440 × 1100</text>
+
+  <!-- 页头 -->
+  <rect class="paper" x="0" y="36" width="1440" height="70"/>
+  <rect class="jade" x="40" y="50" width="42" height="42" rx="12"/><text class="t white s" x="49" y="77" font-size="18">山</text>
+  <text class="t h3" x="96" y="72">童游山海</text><text class="t muted s" x="96" y="88">万里有回声</text>
+  <text class="t muted b" x="360" y="76">首页</text><text class="t muted b" x="430" y="76">课程</text>
+  <text class="t muted b" x="500" y="76">发现之书</text><text class="t muted b" x="590" y="76">奇幻画坊</text>
+  <text class="t muted b" x="690" y="76">作品画廊</text><text class="t muted b" x="790" y="76">发现笔记</text>
+  <text class="t jade b" x="890" y="76">关于</text>
+  <circle class="dash" cx="1180" cy="71" r="16"/><rect class="dash" x="1216" y="53" width="104" height="36" rx="18"/>
+  <text class="t muted s" x="1244" y="76">登录 / 用户</text>
+
+  <!-- 关于首屏 -->
+  <text class="t red s" x="80" y="166">ABOUT · 项目介绍</text>
+  <text class="t h1" x="80" y="214">让孩子在故事里，</text>
+  <text class="t h1" x="80" y="258">学会观察与关心。</text>
+  <text class="t muted b" x="80" y="300">童游山海面向 4–12 岁儿童，把中国古籍、节气、寓言与生活实践，</text>
+  <text class="t muted b" x="80" y="324">设计成可以读、可以做、可以画的探索路线。</text>
+  <rect class="ph" x="820" y="140" width="540" height="240" rx="20"/>
+  <rect class="dash" x="820" y="140" width="540" height="240" rx="20"/>
+  <text class="t muted s" x="1010" y="266">项目主视觉（本地插画）</text>
+
+  <!-- 七条路线 -->
+  <text class="t red s" x="80" y="440">七条路线</text>
+  <text class="t h2" x="80" y="474">从一个问题，走到一次行动</text>
+  <rect class="paper" x="80" y="500" width="176" height="110" rx="12"/><text class="t h3" x="100" y="540">山海探险</text><text class="t muted s" x="100" y="564">神话与自然观察</text>
+  <rect class="paper" x="272" y="500" width="176" height="110" rx="12"/><text class="t h3" x="292" y="540">四季与节日</text><text class="t muted s" x="292" y="564">节气与真实观察</text>
+  <rect class="paper" x="464" y="500" width="176" height="110" rx="12"/><text class="t h3" x="484" y="540">友爱故事</text><text class="t muted s" x="484" y="564">论语与校园情境</text>
+  <rect class="paper" x="656" y="500" width="176" height="110" rx="12"/><text class="t h3" x="676" y="540">寓言故事屋</text><text class="t muted s" x="676" y="564">成语与思辨</text>
+  <rect class="paper" x="848" y="500" width="176" height="110" rx="12"/><text class="t h3" x="868" y="540">有趣的汉字</text><text class="t muted s" x="868" y="564">千字文与识字</text>
+  <rect class="paper" x="1040" y="500" width="176" height="110" rx="12"/><text class="t h3" x="1060" y="540">生活小实践</text><text class="t muted s" x="1060" y="564">弟子规与行动</text>
+  <rect class="paper" x="1232" y="500" width="128" height="110" rx="12"/><text class="t h3" x="1252" y="540">神石长廊</text><text class="t muted s" x="1252" y="564">古籍与解释</text>
+
+  <!-- 文化来源 -->
+  <text class="t red s" x="80" y="680">文化来源</text>
+  <text class="t h2" x="80" y="714">每一条内容，都能追溯</text>
+  <rect class="paper" x="80" y="740" width="620" height="220" rx="14"/>
+  <text class="t b" x="104" y="778">《山海经 · 南山经》</text><text class="t muted s" x="104" y="802">神话记载；儿童解释由团队改写。</text>
+  <line class="line" x1="104" y1="824" x2="676" y2="824"/>
+  <text class="t b" x="104" y="856">《论语 · 颜渊》</text><text class="t muted s" x="104" y="880">经典原句用于文化认识；校园故事为现代创编。</text>
+  <line class="line" x1="104" y1="902" x2="676" y2="902"/>
+  <text class="t b" x="104" y="934">《千字文》 / 《弟子规》 / 《韩非子》</text>
+
+  <!-- FAQ -->
+  <rect class="paper" x="740" y="740" width="620" height="220" rx="14"/>
+  <text class="t h3" x="764" y="778">常见问题</text>
+  <text class="t b" x="764" y="812">＋ 孩子需要注册吗？</text><line class="line" x1="764" y1="826" x2="1336" y2="826"/>
+  <text class="t b" x="764" y="858">＋ AI 会代替家长讲解吗？</text><line class="line" x1="764" y1="872" x2="1336" y2="872"/>
+  <text class="t b" x="764" y="904">＋ 网站收集哪些信息？</text><line class="line" x1="764" y1="918" x2="1336" y2="918"/>
+
+  <rect fill="#16362c" x="0" y="1070" width="1440" height="30"/>
+  <text class="t white s" x="80" y="1089">© 2026 童游山海 · 张钧健 24001010331 · 页脚</text>
+</svg>
