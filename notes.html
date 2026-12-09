@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!--
+  文件：notes.html
+  姓名：张钧健
+  学号：24001010331
+  时间：2026-12-07
+  说明：发现笔记页面。支持文字与录音记录、检索、编辑、删除，并关联具体故事。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发现笔记 · 童游山海：万里有回声</title>
+  <meta name="description" content="把阅读和观察中的发现写下来，或录一段声音；笔记可以关联具体故事。">
+  <link rel="icon" href="images/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/zhangjunjian.css">
+</head>
+<body data-zhang-page="notes" data-zhang-guard="user">
+
+  <header class="zhang-header" id="zhangHeader">
+    <div class="zhang-wrap zhang-header-inner">
+      <a class="zhang-brand" href="index.html" aria-label="童游山海首页">
+        <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mountain"></use></svg></span>
+        <span class="zhang-brand-text">童游山海<small>万里有回声</small></span>
+      </a>
+      <nav class="zhang-nav" id="zhangNav" aria-label="主导航">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">课程</a>
+        <a href="reading.html" data-nav="reading">发现之书</a>
+        <a href="studio.html" data-nav="studio">奇幻画坊</a>
+        <a href="gallery.html" data-nav="gallery">作品画廊</a>
+        <a href="notes.html" data-nav="notes">发现笔记</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <div class="zhang-header-tools">
+        <button class="zhang-icon-btn" id="zhangSearchBtn" type="button" aria-label="全站搜索">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+        </button>
+        <a class="zhang-user-chip" href="login.html" id="zhangUserChip">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg><span class="zhang-user-name">登录</span>
+        </a>
+        <button class="zhang-menu-btn" id="zhangMenuBtn" type="button" aria-label="展开导航" aria-expanded="false">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="zhang-page-head">
+      <div class="zhang-wrap">
+        <nav class="zhang-breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a><span>/</span><span>发现笔记</span>
+        </nav>
+        <span class="zhang-kicker">DISCOVERY NOTES</span>
+        <h1 class="zhang-title">把发现留下来</h1>
+        <p class="zhang-subtitle">可以写，也可以录。笔记会自动关联到你选择的故事，之后还能回来修改。</p>
+      </div>
+    </section>
+
+    <section class="zhang-section zhang-section--tight">
+      <div class="zhang-wrap">
+        <div class="zhang-grid zhang-grid--2" style="align-items:start">
+          <div class="zhang-panel">
+            <div class="zhang-panel-head">
+              <h2>录一段或写一段</h2>
+              <span class="zhang-recorder-status">
+                <span class="zhang-rec-dot" id="zhangRecDot"></span>
+                <span id="zhangRecStatus">准备就绪</span>
+              </span>
+            </div>
+            <div class="zhang-recorder">
+              <div class="zhang-row zhang-between">
+                <div class="zhang-wave" id="zhangRecWave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <strong id="zhangRecTimer" style="font-variant-numeric:tabular-nums">00:00</strong>
+                <button class="zhang-btn zhang-btn--sm" type="button" id="zhangRecordBtn">
+                  <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mic"></use></svg>开始录音
+                </button>
+              </div>
+              <audio id="zhangRecAudio" controls hidden style="width:100%;margin-top:12px"></audio>
+              <p class="zhang-help" style="margin-top:10px">录音最长 90 秒；如果浏览器不支持录音，可以直接写文字。</p>
+            </div>
+            <div class="zhang-field" style="margin-top:16px">
+              <label for="zhangNoteText">文字笔记</label>
+              <textarea class="zhang-textarea" id="zhangNoteText" maxlength="2000" placeholder="今天读到哪一句？你在窗边看到了什么？"></textarea>
+            </div>
+            <div class="zhang-form-row">
+              <div class="zhang-field">
+                <label for="zhangNoteContent">关联故事（可选）</label>
+                <select class="zhang-select" id="zhangNoteContent">
+                  <option value="">不关联具体故事</option>
+                </select>
+              </div>
+              <div class="zhang-field" style="justify-content:flex-end">
+                <span class="zhang-help">保存后会出现在右侧列表。</span>
+                <button class="zhang-btn" type="button" id="zhangSaveNote" style="margin-top:6px">保存笔记</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="zhang-panel">
+            <div class="zhang-panel-head">
+              <h2>我的发现笔记</h2>
+              <span class="zhang-small zhang-muted" id="zhangNoteCount">—</span>
+            </div>
+            <div class="zhang-toolbar" style="margin-top:0">
+              <div class="zhang-input-wrap" style="flex:1 1 200px">
+                <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+                <input class="zhang-input" id="zhangNoteSearch" maxlength="40" placeholder="搜索笔记内容…" autocomplete="off" aria-label="搜索笔记">
+              </div>
+              <div class="zhang-tabs" id="zhangNoteTabs" role="tablist" aria-label="笔记类型">
+                <button class="zhang-tab is-active" type="button" data-kind="">全部</button>
+                <button class="zhang-tab" type="button" data-kind="audio">语音</button>
+                <button class="zhang-tab" type="button" data-kind="text">文字</button>
+              </div>
+            </div>
+            <div id="zhangNoteList" style="margin-top:16px">
+              <p class="zhang-loading"><span class="zhang-spinner"></span>正在加载笔记…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 编辑笔记 -->
+  <div class="zhang-modal" id="zhangNoteEditModal" role="dialog" aria-modal="true" aria-label="编辑笔记">
+    <div class="zhang-modal-card">
+      <div class="zhang-modal-head">
+        <h2>编辑笔记</h2>
+        <button class="zhang-icon-btn" type="button" data-zhang-close aria-label="关闭">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="zhang-modal-body">
+        <label class="zhang-label" for="zhangNoteEditText">笔记内容</label>
+        <textarea class="zhang-textarea" id="zhangNoteEditText" maxlength="2000"></textarea>
+      </div>
+      <div class="zhang-modal-foot">
+        <button class="zhang-btn zhang-btn--ghost" type="button" data-zhang-close>取消</button>
+        <button class="zhang-btn" type="button" id="zhangNoteEditSave">保存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="zhang-footer">
+    <div class="zhang-wrap">
+      <div class="zhang-footer-grid">
+        <div>
+          <a class="zhang-brand" href="index.html">
+            <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mountain"></use></svg></span>
+            <span class="zhang-brand-text">童游山海<small>万里有回声</small></span>
+          </a>
+          <p>读古书里的线索，看身边的变化，听不同的想法。再把一个发现，画成自己的一页。</p>
+          <p class="zhang-small" style="margin-top:12px;opacity:.6">面向 4–12 岁儿童 · 亲子共学 · 校园美育</p>
+        </div>
+        <div>
+          <h3>探索</h3>
+          <ul>
+            <li><a href="list.html">全部课程</a></li>
+            <li><a href="list.html?category=shanhaijing">山海探险</a></li>
+            <li><a href="list.html?category=jieqi">四季与节日</a></li>
+            <li><a href="list.html?category=lunyu">友爱故事</a></li>
+            <li><a href="reading.html">发现之书</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>创作</h3>
+          <ul>
+            <li><a href="studio.html">奇幻画坊</a></li>
+            <li><a href="gallery.html">作品画廊</a></li>
+            <li><a href="notes.html">发现笔记</a></li>
+            <li><a href="profile.html">个人中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>关于</h3>
+          <ul>
+            <li><a href="about.html">项目介绍</a></li>
+            <li><a href="about.html#sources">文化来源</a></li>
+            <li><a href="about.html#faq">常见问题</a></li>
+            <li><a href="admin/login.html">后台管理</a></li>
+          </ul>
+          <p class="zhang-small" style="margin-top:12px;opacity:.6">图片、图标、字体均为本地资源，不使用 CDN。</p>
+        </div>
+      </div>
+      <div class="zhang-footer-bottom">
+        <span>© <span data-zhang-year>2026</span> 童游山海：万里有回声 · 高级网页设计 I 三级项目</span>
+        <span>张钧健 · 24001010331 · 大连东软信息学院</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/notes.js"></script>
+</body>
+</html>

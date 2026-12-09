@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--
+  文件：studio.html
+  姓名：张钧健
+  学号：24001010331
+  时间：2026-12-07
+  说明：奇幻画坊页面。Canvas 手绘、笔刷/橡皮/撤销、AI 底图、保存作品与下载 PNG。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>奇幻画坊 · 童游山海：万里有回声</title>
+  <meta name="description" content="在奇幻画坊里，把读到、看到的发现画下来；可以手绘，也可以请 AI 生成一张底图。">
+  <link rel="icon" href="images/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/zhangjunjian.css">
+</head>
+<body data-zhang-page="studio">
+
+  <header class="zhang-header" id="zhangHeader">
+    <div class="zhang-wrap zhang-header-inner">
+      <a class="zhang-brand" href="index.html" aria-label="童游山海首页">
+        <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mountain"></use></svg></span>
+        <span class="zhang-brand-text">童游山海<small>万里有回声</small></span>
+      </a>
+      <nav class="zhang-nav" id="zhangNav" aria-label="主导航">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">课程</a>
+        <a href="reading.html" data-nav="reading">发现之书</a>
+        <a href="studio.html" data-nav="studio">奇幻画坊</a>
+        <a href="gallery.html" data-nav="gallery">作品画廊</a>
+        <a href="notes.html" data-nav="notes">发现笔记</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <div class="zhang-header-tools">
+        <button class="zhang-icon-btn" id="zhangSearchBtn" type="button" aria-label="全站搜索">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+        </button>
+        <a class="zhang-user-chip" href="login.html" id="zhangUserChip">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg><span class="zhang-user-name">登录</span>
+        </a>
+        <button class="zhang-menu-btn" id="zhangMenuBtn" type="button" aria-label="展开导航" aria-expanded="false">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="zhang-page-head">
+      <div class="zhang-wrap">
+        <nav class="zhang-breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a><span>/</span><span>奇幻画坊</span>
+        </nav>
+        <span class="zhang-kicker">CREATE · 把发现画成一页</span>
+        <h1 class="zhang-title">奇幻画坊</h1>
+        <p class="zhang-subtitle">先手绘，也可以请 AI 生成一张底图，再继续画。画好后保存到作品画廊，或下载 PNG。</p>
+      </div>
+    </section>
+
+    <section class="zhang-section zhang-section--tight">
+      <div class="zhang-wrap">
+        <div class="zhang-studio-layout">
+          <div>
+            <div class="zhang-studio-tools">
+              <div class="zhang-row" id="zhangSwatches" style="gap:6px" aria-label="画笔颜色">
+                <button class="zhang-swatch is-active" type="button" data-color="#1d2a26" style="background:#1d2a26" aria-label="墨色"></button>
+                <button class="zhang-swatch" type="button" data-color="#1f5c4a" style="background:#1f5c4a" aria-label="青绿"></button>
+                <button class="zhang-swatch" type="button" data-color="#b5473a" style="background:#b5473a" aria-label="朱砂"></button>
+                <button class="zhang-swatch" type="button" data-color="#bd9336" style="background:#bd9336" aria-label="鎏金"></button>
+                <button class="zhang-swatch" type="button" data-color="#2f7d63" style="background:#2f7d63" aria-label="翠绿"></button>
+                <button class="zhang-swatch" type="button" data-color="#fffdf7" style="background:#fffdf7" aria-label="纸白"></button>
+              </div>
+              <label class="zhang-row zhang-small" style="gap:8px;margin-left:8px">笔刷
+                <input class="zhang-range" type="range" id="zhangBrushSize" min="1" max="30" value="6" aria-label="笔刷大小">
+                <strong id="zhangBrushSizeLabel">6</strong>
+              </label>
+              <button class="zhang-btn zhang-btn--soft zhang-btn--sm" type="button" id="zhangBrushMode">画笔</button>
+              <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangEraserMode">橡皮</button>
+              <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangUndo">撤销</button>
+              <button class="zhang-btn zhang-btn--danger zhang-btn--sm" type="button" id="zhangClear">清空</button>
+            </div>
+            <div class="zhang-canvas-shell">
+              <canvas id="zhangStudioCanvas" width="900" height="600" aria-label="绘画画布"></canvas>
+            </div>
+            <div class="zhang-row" style="margin-top:12px;justify-content:space-between">
+              <span class="zhang-help">提示：可以先用浅色铺一层背景，再用深色画细节。</span>
+              <span class="zhang-row" style="gap:6px">
+                <button class="zhang-tag" type="button" data-bg="#fffdf7">宣纸底</button>
+                <button class="zhang-tag" type="button" data-bg="#e5cf96">暖金底</button>
+                <button class="zhang-tag" type="button" data-bg="#dcebe2">青绿底</button>
+              </span>
+            </div>
+          </div>
+
+          <aside class="zhang-studio-side">
+            <div class="zhang-side-card">
+              <h3>AI 底图</h3>
+              <p class="zhang-help" style="margin-bottom:10px">描述你想画的伙伴或场景，生成一张可以继续画的底图。</p>
+              <textarea class="zhang-textarea" id="zhangAiPrompt" maxlength="300" style="min-height:84px" placeholder="例如：一只住在青丘森林里的小狐狸，青绿色山水，儿童绘本风格"></textarea>
+              <button class="zhang-btn zhang-btn--sm" type="button" id="zhangGenerateImage" style="width:100%;margin-top:10px">
+                <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-sparkles"></use></svg>生成底图
+              </button>
+              <p class="zhang-help" style="margin-top:8px" id="zhangAiStatus">生成需要 10–30 秒；失败时仍可手绘。</p>
+            </div>
+
+            <div class="zhang-side-card">
+              <h3>保存作品</h3>
+              <div class="zhang-field">
+                <label for="zhangArtworkTitle">作品名</label>
+                <input class="zhang-input" id="zhangArtworkTitle" maxlength="60" placeholder="给我的山海伙伴起个名字">
+              </div>
+              <div class="zhang-field">
+                <label for="zhangArtworkIdea">创作说明</label>
+                <textarea class="zhang-textarea" id="zhangArtworkIdea" maxlength="500" style="min-height:72px" placeholder="说说你的灵感来自哪一页…"></textarea>
+              </div>
+              <div class="zhang-row" style="gap:8px">
+                <button class="zhang-btn zhang-btn--sm" type="button" id="zhangSaveArtwork">保存到画廊</button>
+                <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangDownloadArtwork">下载 PNG</button>
+              </div>
+            </div>
+
+            <div class="zhang-side-card">
+              <div class="zhang-row zhang-between" style="margin-bottom:12px">
+                <h3 style="margin:0">我的作品</h3>
+                <a class="zhang-text-link zhang-small" href="gallery.html">全部 <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
+              </div>
+              <div id="zhangMyArtworks" class="zhang-side-list">
+                <p class="zhang-muted zhang-small">登录后可以保存并查看自己的作品。</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zhang-footer">
+    <div class="zhang-wrap">
+      <div class="zhang-footer-grid">
+        <div>
+          <a class="zhang-brand" href="index.html">
+            <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mountain"></use></svg></span>
+            <span class="zhang-brand-text">童游山海<small>万里有回声</small></span>
+          </a>
+          <p>读古书里的线索，看身边的变化，听不同的想法。再把一个发现，画成自己的一页。</p>
+          <p class="zhang-small" style="margin-top:12px;opacity:.6">面向 4–12 岁儿童 · 亲子共学 · 校园美育</p>
+        </div>
+        <div>
+          <h3>探索</h3>
+          <ul>
+            <li><a href="list.html">全部课程</a></li>
+            <li><a href="list.html?category=shanhaijing">山海探险</a></li>
+            <li><a href="list.html?category=jieqi">四季与节日</a></li>
+            <li><a href="list.html?category=lunyu">友爱故事</a></li>
+            <li><a href="reading.html">发现之书</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>创作</h3>
+          <ul>
+            <li><a href="studio.html">奇幻画坊</a></li>
+            <li><a href="gallery.html">作品画廊</a></li>
+            <li><a href="notes.html">发现笔记</a></li>
+            <li><a href="profile.html">个人中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>关于</h3>
+          <ul>
+            <li><a href="about.html">项目介绍</a></li>
+            <li><a href="about.html#sources">文化来源</a></li>
+            <li><a href="about.html#faq">常见问题</a></li>
+            <li><a href="admin/login.html">后台管理</a></li>
+          </ul>
+          <p class="zhang-small" style="margin-top:12px;opacity:.6">图片、图标、字体均为本地资源，不使用 CDN。</p>
+        </div>
+      </div>
+      <div class="zhang-footer-bottom">
+        <span>© <span data-zhang-year>2026</span> 童游山海：万里有回声 · 高级网页设计 I 三级项目</span>
+        <span>张钧健 · 24001010331 · 大连东软信息学院</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

@@ -42,13 +42,13 @@ const IMAGE_TYPES = {
 const audioUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024 },
-  fileFilter: (req, file, callback) => callback(null, !!AUDIO_TYPES[file.mimetype])
+  fileFilter: (req, file, callback) => callback(null, !!AUDIO_TYPES[(file.mimetype || '').split(';')[0]])
 })
 
 const imageUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 6 * 1024 * 1024 },
-  fileFilter: (req, file, callback) => callback(null, !!IMAGE_TYPES[file.mimetype])
+  fileFilter: (req, file, callback) => callback(null, !!IMAGE_TYPES[(file.mimetype || '').split(';')[0]])
 })
 
 /* ============================================================
@@ -122,7 +122,7 @@ router.post('/notes', zhangAuthRequired, audioUpload.single('audio'), async (req
   let audioPath = ''
 
   if (req.file) {
-    const extension = AUDIO_TYPES[req.file.mimetype]
+    const extension = AUDIO_TYPES[(req.file.mimetype || '').split(';')[0]]
     if (!extension) return zhangFail(res, 400, '不支持这种音频格式')
     const filename = randomUUID() + extension
     await writeFile(path.join(audioDirectory, filename), req.file.buffer)
@@ -203,7 +203,7 @@ router.get('/artworks', (req, res) => {
 
 router.post('/artworks', zhangAuthRequired, imageUpload.single('image'), async (req, res) => {
   if (!req.file) return zhangFail(res, 400, '请提供作品图片')
-  const extension = IMAGE_TYPES[req.file.mimetype]
+  const extension = IMAGE_TYPES[(req.file.mimetype || '').split(';')[0]]
   const filename = randomUUID() + extension
   await writeFile(path.join(artworkDirectory, filename), req.file.buffer)
   const imagePath = '/uploads/artworks/' + filename

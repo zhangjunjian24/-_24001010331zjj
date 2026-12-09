@@ -154,6 +154,17 @@ router.post('/contents/:id/like', (req, res) => {
   zhangOk(res, { id, likes: Number(row.likes || 0) + 1 })
 })
 
+router.get('/contents/slug/:slug', (req, res) => {
+  const slug = zhangStringValue(req.params.slug, 80)
+  const row = db
+    .prepare(
+      'SELECT c.*, cat.name AS category_name, cat.slug AS category_slug FROM zhang_contents c JOIN zhang_categories cat ON cat.id = c.category_id WHERE c.slug = ? AND c.status = 1'
+    )
+    .get(slug)
+  if (!row) return zhangFail(res, 404, '内容不存在或已下架')
+  zhangOk(res, zhangMapContent(row, true))
+})
+
 router.get('/contents/:id', (req, res) => {
   const id = Number(req.params.id)
   if (!Number.isFinite(id) || id <= 0) return zhangFail(res, 400, 'id 参数不正确')

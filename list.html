@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+  文件：list.html
+  姓名：张钧健
+  学号：24001010331
+  时间：2026-12-07
+  说明：栏目/列表页（二级页面）。分类筛选、关键词搜索、排序、视图切换与分页，数据来自列表接口。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部课程 · 童游山海：万里有回声</title>
+  <meta name="description" content="浏览童游山海的七条文化探索路线：山海探险、四季与节日、友爱故事、寓言故事屋、有趣的汉字、生活小实践、神石长廊。">
+  <link rel="icon" href="images/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/zhangjunjian.css">
+</head>
+<body data-zhang-page="list">
+
+  <header class="zhang-header" id="zhangHeader">
+    <div class="zhang-wrap zhang-header-inner">
+      <a class="zhang-brand" href="index.html" aria-label="童游山海首页">
+        <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mountain"></use></svg></span>
+        <span class="zhang-brand-text">童游山海<small>万里有回声</small></span>
+      </a>
+      <nav class="zhang-nav" id="zhangNav" aria-label="主导航">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">课程</a>
+        <a href="reading.html" data-nav="reading">发现之书</a>
+        <a href="studio.html" data-nav="studio">奇幻画坊</a>
+        <a href="gallery.html" data-nav="gallery">作品画廊</a>
+        <a href="notes.html" data-nav="notes">发现笔记</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <div class="zhang-header-tools">
+        <button class="zhang-icon-btn" id="zhangSearchBtn" type="button" aria-label="全站搜索">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+        </button>
+        <a class="zhang-user-chip" href="login.html" id="zhangUserChip">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg><span class="zhang-user-name">登录</span>
+        </a>
+        <button class="zhang-menu-btn" id="zhangMenuBtn" type="button" aria-label="展开导航" aria-expanded="false">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="zhang-page-head">
+      <div class="zhang-wrap">
+        <nav class="zhang-breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a><span>/</span><span>全部课程</span>
+        </nav>
+        <span class="zhang-kicker">EXPLORE · 探索路线</span>
+        <h1 class="zhang-title">七条路线，<br>从一个问题开始</h1>
+        <p class="zhang-subtitle">按分类筛选，或输入“九尾狐”“节气”“守株待兔”等关键词，找到适合今天的好奇。</p>
+      </div>
+    </section>
+
+    <section class="zhang-section zhang-section--tight">
+      <div class="zhang-wrap">
+        <div class="zhang-toolbar">
+          <form id="zhangListSearch" class="zhang-input-wrap" role="search">
+            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+            <input class="zhang-input" id="zhangListKeyword" name="kw" maxlength="40" placeholder="搜索故事、成语、节气或汉字…" autocomplete="off" aria-label="搜索课程">
+          </form>
+          <select class="zhang-select" id="zhangSort" aria-label="排序方式">
+            <option value="new">最新发布</option>
+            <option value="hot">最多阅读</option>
+            <option value="liked">最多喜欢</option>
+            <option value="title">标题排序</option>
+          </select>
+          <div class="zhang-view-toggle" role="group" aria-label="视图切换">
+            <button type="button" id="zhangViewGrid" class="is-active" aria-label="网格视图">
+              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-grid"></use></svg>
+            </button>
+            <button type="button" id="zhangViewList" aria-label="列表视图">
+              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-list"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="zhang-tabs" id="zhangCategoryTabs" role="tablist" aria-label="课程分类"></div>
+        <div class="zhang-history" id="zhangHistory"></div>
+
+        <div class="zhang-result-meta">
+          <span id="zhangResultMeta">正在加载课程…</span>
+          <span class="zhang-row" style="gap:8px">
+            <span class="zhang-tag zhang-tag--gold" id="zhangActiveFilter">全部课程</span>
+          </span>
+        </div>
+
+        <div class="zhang-grid" id="zhangCourseGrid" aria-live="polite">
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+        </div>
+
+        <nav class="zhang-pagination" id="zhangPagination" aria-label="分页"></nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zhang-footer">
+    <div class="zhang-wrap">
+      <div class="zhang-footer-grid">
+        <div>
+          <a class="zhang-brand" href="index.html">
+            <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mountain"></use></svg></span>
+            <span class="zhang-brand-text">童游山海<small>万里有回声</small></span>
+          </a>
+          <p>读古书里的线索，看身边的变化，听不同的想法。再把一个发现，画成自己的一页。</p>
+          <p class="zhang-small" style="margin-top:12px;opacity:.6">面向 4–12 岁儿童 · 亲子共学 · 校园美育</p>
+        </div>
+        <div>
+          <h3>探索</h3>
+          <ul>
+            <li><a href="list.html">全部课程</a></li>
+            <li><a href="list.html?category=shanhaijing">山海探险</a></li>
+            <li><a href="list.html?category=jieqi">四季与节日</a></li>
+            <li><a href="list.html?category=lunyu">友爱故事</a></li>
+            <li><a href="reading.html">发现之书</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>创作</h3>
+          <ul>
+            <li><a href="studio.html">奇幻画坊</a></li>
+            <li><a href="gallery.html">作品画廊</a></li>
+            <li><a href="notes.html">发现笔记</a></li>
+            <li><a href="profile.html">个人中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>关于</h3>
+          <ul>
+            <li><a href="about.html">项目介绍</a></li>
+            <li><a href="about.html#sources">文化来源</a></li>
+            <li><a href="about.html#faq">常见问题</a></li>
+            <li><a href="admin/login.html">后台管理</a></li>
+          </ul>
+          <p class="zhang-small" style="margin-top:12px;opacity:.6">图片、图标、字体均为本地资源，不使用 CDN。</p>
+        </div>
+      </div>
+      <div class="zhang-footer-bottom">
+        <span>© <span data-zhang-year>2026</span> 童游山海：万里有回声 · 高级网页设计 I 三级项目</span>
+        <span>张钧健 · 24001010331 · 大连东软信息学院</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>

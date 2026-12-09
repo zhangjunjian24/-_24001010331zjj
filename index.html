@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!--
+  文件：index.html
+  姓名：张钧健
+  学号：24001010331
+  时间：2026-12-07
+  说明：网站首页（一级页面）。含页头、轮播推荐、主题矩阵、课程推荐、阅读之书、AI 伴学与页脚。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>童游山海：万里有回声 · 首页</title>
+  <meta name="description" content="童游山海：万里有回声，面向 4–12 岁儿童的中华优秀传统文化沉浸式学习网站。读古书里的线索，看身边的变化，把发现画成自己的一页。">
+  <meta name="keywords" content="童游山海,儿童,传统文化,山海经,论语,节气,国学,AI伴学">
+  <link rel="icon" href="images/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/zhangjunjian.css">
+</head>
+<body data-zhang-page="index">
+
+  <header class="zhang-header" id="zhangHeader">
+    <div class="zhang-wrap zhang-header-inner">
+      <a class="zhang-brand" href="index.html" aria-label="童游山海首页">
+        <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mountain"></use></svg></span>
+        <span class="zhang-brand-text">童游山海<small>万里有回声</small></span>
+      </a>
+      <nav class="zhang-nav" id="zhangNav" aria-label="主导航">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">课程</a>
+        <a href="reading.html" data-nav="reading">发现之书</a>
+        <a href="studio.html" data-nav="studio">奇幻画坊</a>
+        <a href="gallery.html" data-nav="gallery">作品画廊</a>
+        <a href="notes.html" data-nav="notes">发现笔记</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <div class="zhang-header-tools">
+        <button class="zhang-icon-btn" id="zhangSearchBtn" type="button" aria-label="全站搜索">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+        </button>
+        <a class="zhang-user-chip" href="login.html" id="zhangUserChip">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg><span class="zhang-user-name">登录</span>
+        </a>
+        <button class="zhang-menu-btn" id="zhangMenuBtn" type="button" aria-label="展开导航" aria-expanded="false">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏 -->
+    <section class="zhang-hero">
+      <canvas class="zhang-hero-canvas" id="zhangHeroCanvas" aria-hidden="true"></canvas>
+      <svg class="zhang-hero-cloud zhang-hero-cloud--1" viewBox="0 0 120 60" aria-hidden="true"><use href="images/icons.svg#icon-cloud" width="120" height="60"></use></svg>
+      <svg class="zhang-hero-cloud zhang-hero-cloud--2" viewBox="0 0 86 44" aria-hidden="true"><use href="images/icons.svg#icon-cloud" width="86" height="44"></use></svg>
+      <div class="zhang-wrap zhang-hero-grid">
+        <div>
+          <span class="zhang-kicker">SHANHAI EXPLORERS · 儿童传统文化学习</span>
+          <h1 class="zhang-hero-title">两地故事，<br>你的<em>发现</em>。</h1>
+          <p class="zhang-hero-lead">
+            读古书里的线索，看身边的变化，听不同的想法。再把一个发现，画成属于自己的一页。
+            七条探索路线，一座会回应你的 AI 书院。
+          </p>
+          <div class="zhang-hero-actions">
+            <a class="zhang-btn zhang-btn--lg" href="list.html">
+              开始探索<svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg>
+            </a>
+            <a class="zhang-btn zhang-btn--ghost zhang-btn--lg" href="reading.html">
+              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-book"></use></svg>翻开我的书
+            </a>
+          </div>
+          <div class="zhang-hero-stats">
+            <div class="zhang-hero-stat"><strong id="zhangStatContents">35</strong><span>故事与课程</span></div>
+            <div class="zhang-hero-stat"><strong id="zhangStatCategories">7</strong><span>文化探索路线</span></div>
+            <div class="zhang-hero-stat"><strong id="zhangStatPages">22</strong><span>阅读书页</span></div>
+            <div class="zhang-hero-stat"><strong id="zhangStatArtworks">12</strong><span>儿童作品</span></div>
+          </div>
+        </div>
+        <div class="zhang-hero-art">
+          <div class="zhang-hero-frame">
+            <img src="images/round2/mountain-hero-ai-v1.webp" width="1600" height="1200" alt="青绿山水中的儿童想象旅程插画">
+          </div>
+          <div class="zhang-hero-stamp">山海<br>有回声</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 轮播推荐 -->
+    <section class="zhang-section zhang-section--tight">
+      <div class="zhang-wrap">
+        <div class="zhang-section-head">
+          <div>
+            <span class="zhang-kicker">本期推荐</span>
+            <h2 class="zhang-title">从一卷书，走进一个世界</h2>
+          </div>
+          <a class="zhang-text-link" href="reading.html">查看全部书页 <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
+        </div>
+
+        <div class="zhang-carousel" id="zhangCarousel" aria-roledescription="轮播" aria-label="阅读之书三卷推荐">
+          <div class="zhang-carousel-viewport">
+            <article class="zhang-slide is-active" aria-hidden="false">
+              <img src="images/round2/qingqiu-forest-ai-v1.webp" width="1600" height="900" alt="青丘森林里的九尾狐插画">
+              <div class="zhang-slide-copy">
+                <span class="zhang-kicker">第一卷 · 走进山海</span>
+                <h3 class="zhang-slide-title">九尾狐在青丘等你，<br>一起做山林观察员</h3>
+                <p class="zhang-slide-text">从《山海经》的古老文字出发，辨认神话与现实的边界，再画一张自己的山海图鉴。</p>
+                <a class="zhang-slide-link" href="reading.html?volume=mountains">进入第一卷 <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
+              </div>
+            </article>
+            <article class="zhang-slide" aria-hidden="true">
+              <img src="images/round2/seasons-garden-ai-v1.webp" width="1600" height="900" alt="四季花园与日影模型插画">
+              <div class="zhang-slide-copy">
+                <span class="zhang-kicker">第二卷 · 看见变化</span>
+                <h3 class="zhang-slide-title">太阳升高，<br>影子会怎样变化？</h3>
+                <p class="zhang-slide-text">从节气、日影到刻舟求剑，用模型和真实观察，练习“根据变化调整方法”。</p>
+                <a class="zhang-slide-link" href="reading.html?volume=changes">进入第二卷 <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
+              </div>
+            </article>
+            <article class="zhang-slide" aria-hidden="true">
+              <img src="images/round2/friendship-garden-ai-v1.webp" width="1600" height="900" alt="友谊花园里的儿童故事插画">
+              <div class="zhang-slide-copy">
+                <span class="zhang-kicker">第三卷 · 听见彼此</span>
+                <h3 class="zhang-slide-title">朋友说“暂时不想借”，<br>你会怎样回应？</h3>
+                <p class="zhang-slide-text">在《论语》与现代校园故事之间，练习表达自己、尊重选择、认真守约。</p>
+                <a class="zhang-slide-link" href="reading.html?volume=voices">进入第三卷 <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
+              </div>
+            </article>
+          </div>
+          <button class="zhang-carousel-btn zhang-carousel-btn--prev" type="button" id="zhangCarouselPrev" aria-label="上一张">
+            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-left"></use></svg>
+          </button>
+          <button class="zhang-carousel-btn zhang-carousel-btn--next" type="button" id="zhangCarouselNext" aria-label="下一张">
+            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg>
+          </button>
+          <div class="zhang-carousel-dots" id="zhangCarouselDots" role="tablist" aria-label="轮播指示点"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三维主题矩阵 -->
+    <section class="zhang-section">
+      <div class="zhang-wrap">
+        <div class="zhang-section-head">
+          <div>
+            <span class="zhang-kicker">课程矩阵</span>
+            <h2 class="zhang-title">AI 伴学 · 生活浸润 · 自然启蒙</h2>
+            <p class="zhang-subtitle">三条主线彼此交织：用 AI 讲解经典，把礼仪带回日常，在山川草木中建立环境意识。</p>
+          </div>
+        </div>
+        <div class="zhang-pillars">
+          <article class="zhang-pillar zhang-reveal">
+            <span class="zhang-pillar-icon"><svg class="zhang-icon zhang-icon--lg" aria-hidden="true"><use href="images/icons.svg#icon-sparkles"></use></svg></span>
+            <h3>AI 智能伴学</h3>
+            <p>小书童用儿童能懂的语言讲解经典、回答“为什么”，支持情境对话与观察任务提示。</p>
+            <div class="zhang-pillar-tags">
+              <span class="zhang-tag">白话释经</span><span class="zhang-tag">智能问答</span><span class="zhang-tag">学习记录</span>
+            </div>
+          </article>
+          <article class="zhang-pillar zhang-reveal">
+            <span class="zhang-pillar-icon"><svg class="zhang-icon zhang-icon--lg" aria-hidden="true"><use href="images/icons.svg#icon-home"></use></svg></span>
+            <h3>生活化浸润</h3>
+            <p>把“仁”“礼”“孝”与家庭礼仪、校园相处、节日习俗相连，让孩子在可感可做的场景中理解。</p>
+            <div class="zhang-pillar-tags">
+              <span class="zhang-tag">礼仪小实践</span><span class="zhang-tag">家庭任务卡</span><span class="zhang-tag">节日民俗</span>
+            </div>
+          </article>
+          <article class="zhang-pillar zhang-reveal">
+            <span class="zhang-pillar-icon"><svg class="zhang-icon zhang-icon--lg" aria-hidden="true"><use href="images/icons.svg#icon-leaf"></use></svg></span>
+            <h3>环境自然启蒙</h3>
+            <p>以《山海经》异兽山川为线索，认识山川草木、爱护生态，建立“敬天爱人”的环境意识。</p>
+            <div class="zhang-pillar-tags">
+              <span class="zhang-tag">山川图鉴</span><span class="zhang-tag">异兽科普</span><span class="zhang-tag">节气自然</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 课程推荐 -->
+    <section class="zhang-section">
+      <div class="zhang-wrap">
+        <div class="zhang-section-head">
+          <div>
+            <span class="zhang-kicker">开始阅读</span>
+            <h2 class="zhang-title">七条路线，总有一条适合今天的好奇</h2>
+          </div>
+          <a class="zhang-text-link" href="list.html">浏览全部课程 <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
+        </div>
+        <div class="zhang-grid" id="zhangRecommend">
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 阅读之书 -->
+    <section class="zhang-section">
+      <div class="zhang-wrap">
+        <div class="zhang-book-banner zhang-reveal">
+          <div class="zhang-book-banner-art">
+            <img src="images/round2/mountain-hero-ai-v1.webp" width="1600" height="1200" alt="青绿山水插画">
+          </div>
+          <div class="zhang-book-banner-copy">
+            <span class="zhang-kicker">我的发现之书</span>
+            <h2>把读过的线索，<br>装订成一本自己的书</h2>
+            <p>四卷、二十二页。每一页都可以留下标记、写下发现；读完之后，还能导出属于你的阅读档案。</p>
+            <div class="zhang-book-volumes">
+              <a class="zhang-book-volume" href="reading.html?volume=mountains"><strong>第一卷 · 走进山海</strong><span>九尾狐 / 汉字 / 古籍</span></a>
+              <a class="zhang-book-volume" href="reading.html?volume=changes"><strong>第二卷 · 看见变化</strong><span>节气 / 日影 / 寓言</span></a>
+              <a class="zhang-book-volume" href="reading.html?volume=voices"><strong>第三卷 · 听见彼此</strong><span>论语 / 生活实践</span></a>
+              <a class="zhang-book-volume" href="reading.html?volume=creation"><strong>创作与收尾</strong><span>画坊 / 读者留言 / 我的书</span></a>
+            </div>
+            <a class="zhang-btn" href="reading.html">翻开第一页 <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 伴学 -->
+    <section class="zhang-section">
+      <div class="zhang-wrap">
+        <div class="zhang-ai-band zhang-reveal">
+          <div>
+            <span class="zhang-kicker">小书童 AI</span>
+            <h2 class="zhang-title zhang-title--sm">读不懂的地方，<br>问一句就好</h2>
+            <p class="zhang-subtitle">小书童会结合当前故事回答，不替代原文，也不把神话当成科学结论。适合和家长一起使用。</p>
+            <div class="zhang-row" style="margin-top:24px">
+              <a class="zhang-btn" href="list.html">带着问题去阅读</a>
+              <a class="zhang-btn zhang-btn--ghost" href="about.html#ai">了解 AI 使用边界</a>
+            </div>
+          </div>
+          <div class="zhang-ai-chat-preview" aria-hidden="true">
+            <div class="zhang-bubble zhang-bubble--user">九尾狐是真的动物吗？</div>
+            <div class="zhang-bubble zhang-bubble--ai"><span class="zhang-bubble-label">小书童</span>九尾狐是《山海经》里的神话形象。它让我们看见古人怎样想象世界，但不是现实中的动物图鉴。我们可以一边欣赏故事，一边用观察记录认识真实的森林。</div>
+            <div class="zhang-bubble zhang-bubble--user">给我一个观察任务</div>
+            <div class="zhang-bubble zhang-bubble--ai"><span class="zhang-bubble-label">小书童</span>试着在窗边找一片叶子，记录它的颜色、形状和叶脉。它和神话里的“山”字有什么相似的地方？</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zhang-footer">
+    <div class="zhang-wrap">
+      <div class="zhang-footer-grid">
+        <div>
+          <a class="zhang-brand" href="index.html">
+            <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mountain"></use></svg></span>
+            <span class="zhang-brand-text">童游山海<small>万里有回声</small></span>
+          </a>
+          <p>读古书里的线索，看身边的变化，听不同的想法。再把一个发现，画成自己的一页。</p>
+          <p class="zhang-small" style="margin-top:12px;opacity:.6">面向 4–12 岁儿童 · 亲子共学 · 校园美育</p>
+        </div>
+        <div>
+          <h3>探索</h3>
+          <ul>
+            <li><a href="list.html">全部课程</a></li>
+            <li><a href="list.html?category=shanhaijing">山海探险</a></li>
+            <li><a href="list.html?category=jieqi">四季与节日</a></li>
+            <li><a href="list.html?category=lunyu">友爱故事</a></li>
+            <li><a href="reading.html">发现之书</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>创作</h3>
+          <ul>
+            <li><a href="studio.html">奇幻画坊</a></li>
+            <li><a href="gallery.html">作品画廊</a></li>
+            <li><a href="notes.html">发现笔记</a></li>
+            <li><a href="profile.html">个人中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>关于</h3>
+          <ul>
+            <li><a href="about.html">项目介绍</a></li>
+            <li><a href="about.html#sources">文化来源</a></li>
+            <li><a href="about.html#faq">常见问题</a></li>
+            <li><a href="admin/login.html">后台管理</a></li>
+          </ul>
+          <p class="zhang-small" style="margin-top:12px;opacity:.6">图片、图标、字体均为本地资源，不使用 CDN。</p>
+        </div>
+      </div>
+      <div class="zhang-footer-bottom">
+        <span>© <span data-zhang-year>2026</span> 童游山海：万里有回声 · 高级网页设计 I 三级项目</span>
+        <span>张钧健 · 24001010331 · 大连东软信息学院</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

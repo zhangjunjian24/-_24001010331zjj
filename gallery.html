@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!--
+  文件：gallery.html
+  姓名：张钧健
+  学号：24001010331
+  时间：2026-12-07
+  说明：作品画廊页面。作品筛选、灯箱查看、点赞，以及文化来信与回信记录。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品画廊 · 童游山海：万里有回声</title>
+  <meta name="description" content="看看孩子们把山海故事画成了什么样子；也可以写下自己的文化回信。">
+  <link rel="icon" href="images/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/zhangjunjian.css">
+</head>
+<body data-zhang-page="gallery">
+
+  <header class="zhang-header" id="zhangHeader">
+    <div class="zhang-wrap zhang-header-inner">
+      <a class="zhang-brand" href="index.html" aria-label="童游山海首页">
+        <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mountain"></use></svg></span>
+        <span class="zhang-brand-text">童游山海<small>万里有回声</small></span>
+      </a>
+      <nav class="zhang-nav" id="zhangNav" aria-label="主导航">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">课程</a>
+        <a href="reading.html" data-nav="reading">发现之书</a>
+        <a href="studio.html" data-nav="studio">奇幻画坊</a>
+        <a href="gallery.html" data-nav="gallery">作品画廊</a>
+        <a href="notes.html" data-nav="notes">发现笔记</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <div class="zhang-header-tools">
+        <button class="zhang-icon-btn" id="zhangSearchBtn" type="button" aria-label="全站搜索">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+        </button>
+        <a class="zhang-user-chip" href="login.html" id="zhangUserChip">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg><span class="zhang-user-name">登录</span>
+        </a>
+        <button class="zhang-menu-btn" id="zhangMenuBtn" type="button" aria-label="展开导航" aria-expanded="false">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="zhang-page-head">
+      <div class="zhang-wrap">
+        <nav class="zhang-breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a><span>/</span><span>作品画廊</span>
+        </nav>
+        <span class="zhang-kicker">GALLERY · 儿童作品</span>
+        <h1 class="zhang-title">他们把自己的发现，<br>画成了这个样子</h1>
+        <p class="zhang-subtitle">每一幅作品都来自一次阅读、一次观察或一次想象。点开图片可以看得更清楚。</p>
+      </div>
+    </section>
+
+    <section class="zhang-section zhang-section--tight">
+      <div class="zhang-wrap">
+        <div class="zhang-row zhang-between" style="margin-bottom:20px">
+          <div class="zhang-tabs" id="zhangGalleryTabs" role="tablist" aria-label="作品筛选">
+            <button class="zhang-tab is-active" type="button" data-kind="">全部作品</button>
+            <button class="zhang-tab" type="button" data-kind="handdraw">手绘</button>
+            <button class="zhang-tab" type="button" data-kind="aigc">AI 创作</button>
+          </div>
+          <a class="zhang-btn zhang-btn--sm" href="studio.html">
+            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-palette"></use></svg>我也要画
+          </a>
+        </div>
+
+        <div class="zhang-art-grid" id="zhangArtworkGrid" aria-live="polite">
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+          <div class="zhang-skeleton"></div>
+        </div>
+        <nav class="zhang-pagination" id="zhangGalleryPagination" aria-label="作品分页"></nav>
+      </div>
+    </section>
+
+    <section class="zhang-section">
+      <div class="zhang-wrap">
+        <div class="zhang-section-head">
+          <div>
+            <span class="zhang-kicker">CULTURAL LETTERS</span>
+            <h2 class="zhang-title zhang-title--sm">文化来信</h2>
+            <p class="zhang-subtitle">想象一位古书里的角色给你写信，你会怎样回信？</p>
+          </div>
+        </div>
+        <div class="zhang-grid">
+          <article class="zhang-panel">
+            <span class="zhang-tag zhang-tag--jade">来自《山海经》</span>
+            <h3 class="zhang-card-title" style="margin-top:12px">山林观察员小狐</h3>
+            <p class="zhang-prose">“谢谢你没有靠得太近。我只是想看看，今天的风会把哪一片叶子吹到溪边。”</p>
+            <p class="zhang-small zhang-muted" style="margin-top:12px">— 青丘的一只小狐狸</p>
+          </article>
+          <article class="zhang-panel">
+            <span class="zhang-tag zhang-tag--gold">来自《论语》</span>
+            <h3 class="zhang-card-title" style="margin-top:12px">借船的小禾</h3>
+            <p class="zhang-prose">“我还没做完这只木船。你可以等一等，也可以先和我一起画一张船帆。”</p>
+            <p class="zhang-small zhang-muted" style="margin-top:12px">— 河边的木工桌</p>
+          </article>
+          <article class="zhang-panel">
+            <span class="zhang-tag zhang-tag--red">来自《千字文》</span>
+            <h3 class="zhang-card-title" style="margin-top:12px">一片云</h3>
+            <p class="zhang-prose">“我从海面升起，经过山脊，最后变成一场小雨。你抬头的时候，看见我了吗？”</p>
+            <p class="zhang-small zhang-muted" style="margin-top:12px">— 天空中的云</p>
+          </article>
+        </div>
+
+        <div class="zhang-panel" style="margin-top:22px">
+          <div class="zhang-panel-head">
+            <h2>写下我的回信</h2>
+            <span class="zhang-small zhang-muted">回信保存在本机，可以随时回来看看。</span>
+          </div>
+          <div class="zhang-field">
+            <label for="zhangLetterText">我的回信</label>
+            <textarea class="zhang-textarea" id="zhangLetterText" maxlength="300" placeholder="想对哪一封信说什么？"></textarea>
+          </div>
+          <div class="zhang-row" style="justify-content:flex-end">
+            <button class="zhang-btn zhang-btn--sm" type="button" id="zhangSaveLetter">保存回信</button>
+          </div>
+          <div id="zhangLetterList" class="zhang-side-list" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 作品灯箱 -->
+  <div class="zhang-modal" id="zhangArtworkModal" role="dialog" aria-modal="true" aria-label="作品详情">
+    <div class="zhang-modal-card zhang-modal-card--wide">
+      <div class="zhang-modal-head">
+        <h2 id="zhangArtworkModalTitle">作品</h2>
+        <button class="zhang-icon-btn" type="button" data-zhang-close aria-label="关闭">
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="zhang-modal-body">
+        <img class="zhang-lightbox-img" id="zhangArtworkModalImage" src="images/round2/mountain-hero-ai-v1.webp" alt="作品大图">
+        <div class="zhang-row zhang-between" style="margin-top:14px">
+          <div>
+            <p class="zhang-small zhang-muted" id="zhangArtworkModalAuthor">—</p>
+            <p class="zhang-small zhang-muted" id="zhangArtworkModalDate">—</p>
+          </div>
+          <button class="zhang-btn zhang-btn--soft zhang-btn--sm" type="button" id="zhangArtworkModalLike">
+            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-star"></use></svg><span>喜欢</span>
+          </button>
+        </div>
+        <p class="zhang-prose" id="zhangArtworkModalPrompt" style="margin-top:14px"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="zhang-footer">
+    <div class="zhang-wrap">
+      <div class="zhang-footer-grid">
+        <div>
+          <a class="zhang-brand" href="index.html">
+            <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-mountain"></use></svg></span>
+            <span class="zhang-brand-text">童游山海<small>万里有回声</small></span>
+          </a>
+          <p>读古书里的线索，看身边的变化，听不同的想法。再把一个发现，画成自己的一页。</p>
+          <p class="zhang-small" style="margin-top:12px;opacity:.6">面向 4–12 岁儿童 · 亲子共学 · 校园美育</p>
+        </div>
+        <div>
+          <h3>探索</h3>
+          <ul>
+            <li><a href="list.html">全部课程</a></li>
+            <li><a href="list.html?category=shanhaijing">山海探险</a></li>
+            <li><a href="list.html?category=jieqi">四季与节日</a></li>
+            <li><a href="list.html?category=lunyu">友爱故事</a></li>
+            <li><a href="reading.html">发现之书</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>创作</h3>
+          <ul>
+            <li><a href="studio.html">奇幻画坊</a></li>
+            <li><a href="gallery.html">作品画廊</a></li>
+            <li><a href="notes.html">发现笔记</a></li>
+            <li><a href="profile.html">个人中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>关于</h3>
+          <ul>
+            <li><a href="about.html">项目介绍</a></li>
+            <li><a href="about.html#sources">文化来源</a></li>
+            <li><a href="about.html#faq">常见问题</a></li>
+            <li><a href="admin/login.html">后台管理</a></li>
+          </ul>
+          <p class="zhang-small" style="margin-top:12px;opacity:.6">图片、图标、字体均为本地资源，不使用 CDN。</p>
+        </div>
+      </div>
+      <div class="zhang-footer-bottom">
+        <span>© <span data-zhang-year>2026</span> 童游山海：万里有回声 · 高级网页设计 I 三级项目</span>
+        <span>张钧健 · 24001010331 · 大连东软信息学院</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
