@@ -231,27 +231,45 @@ async function zhangLoadOverview() {
 }
 
 /* ============================================================
-   4. 推荐课程
+   4. 七条探索路线
    ============================================================ */
-function zhangCourseCard(item) {
-  const cover = zhangEscape(item.cover || 'images/round2/mountain-hero-ai-v1.webp')
-  const title = zhangEscape(item.title)
+// 每条路线使用一张代表图；未单独指定的路线使用默认总览图。
+const ZHANG_ROUTE_IMAGES = {
+  shanhaijing: 'images/round2/qingqiu-forest-ai-v1.webp',
+  jieqi: 'images/round2/seasons-garden-ai-v1.webp',
+  lunyu: 'images/round2/friendship-garden-ai-v1.webp',
+  fables: 'images/26.webp',
+  qianziwen: 'images/38.webp',
+  dizigui: 'images/round3/garden-summer-ai-v1.webp',
+  'stone-corridor': 'images/round2/exploration-atlas-ai-v1.webp'
+}
+
+const ZHANG_ROUTE_DEFAULT_IMAGE = 'images/round2/exploration-atlas-ai-v1.webp'
+
+function zhangRouteCard(item) {
+  const slug = String(item.slug || '')
+  const name = zhangEscape(item.name || '探索路线')
+  const description = zhangEscape(item.description || '在这里找到适合今天好奇心的故事与观察任务。')
+  const href = 'list.html?category=' + encodeURIComponent(slug)
+  const cover = zhangEscape(ZHANG_ROUTE_IMAGES[slug] || ZHANG_ROUTE_DEFAULT_IMAGE)
+  const count = Number(item.content_count) || 0
+  // “刻舟求剑”的寓言路线：小船作主图，持剑人物作右下角圆形小图。
+  const overlay = slug === 'fables'
+    ? '<img class="zhang-route-overlay" src="images/21.webp" alt="刻舟求剑人物插画" loading="lazy" width="84" height="84">'
+    : ''
   return (
-    '<article class="zhang-card zhang-reveal">' +
-    '<a class="zhang-card-cover" href="detail.html?id=' + Number(item.id) + '">' +
-    '<img src="' + cover + '" alt="' + title + '配图" loading="lazy" width="640" height="400">' +
-    '<span class="zhang-tag zhang-tag--jade">' + zhangEscape(item.category_name || '课程') + '</span>' +
+    '<article class="zhang-card zhang-route-card zhang-reveal">' +
+    '<a class="zhang-card-cover" href="' + href + '">' +
+    '<img src="' + cover + '" alt="' + name + '路线插画" loading="lazy" width="640" height="400">' +
+    '<span class="zhang-tag zhang-tag--jade">' + name + '</span>' +
+    overlay +
     '</a>' +
     '<div class="zhang-card-body">' +
-    '<h3 class="zhang-card-title"><a href="detail.html?id=' + Number(item.id) + '">' + title + '</a></h3>' +
-    '<p class="zhang-card-sub">' + zhangEscape(item.subtitle || '') + '</p>' +
-    '<p class="zhang-card-text">' + zhangEscape(item.summary || '') + '</p>' +
+    '<h3 class="zhang-card-title"><a href="' + href + '">' + name + '</a></h3>' +
+    '<p class="zhang-card-text">' + description + '</p>' +
     '<div class="zhang-card-foot">' +
-    '<span class="zhang-row" style="gap:14px">' +
-    '<span>' + zhangIcon('eye') + ' ' + Number(item.views || 0) + '</span>' +
-    '<span>' + zhangIcon('star') + ' ' + Number(item.likes || 0) + '</span>' +
-    '</span>' +
-    '<a class="zhang-text-link" href="detail.html?id=' + Number(item.id) + '">开始阅读 ' + zhangIcon('arrow-right') + '</a>' +
+    '<span class="zhang-row" style="gap:8px">' + zhangIcon('book') + ' ' + count + ' 门课程</span>' +
+    '<a class="zhang-text-link" href="' + href + '">进入路线 ' + zhangIcon('arrow-right') + '</a>' +
     '</div></div></article>'
   )
 }
@@ -260,15 +278,14 @@ async function zhangLoadRecommend() {
   const host = document.getElementById('zhangRecommend')
   if (!host) return
   try {
-    const data = await zhangApi('/contents', { params: { page: 1, size: 6, sort: 'hot' }, timeout: 15000 })
-    const list = (data && data.list) || []
-    host.innerHTML = list.length
-      ? list.map(zhangCourseCard).join('')
-      : '<div class="zhang-empty" style="grid-column:1/-1">' + zhangIcon('book') + '<h3>课程正在准备中</h3><p>请先运行 npm run db:init 初始化数据。</p></div>'
+    const list = await zhangApi('/categories', { timeout: 15000 })
+    host.innerHTML = Array.isArray(list) && list.length
+      ? list.map(zhangRouteCard).join('')
+      : '<div class="zhang-empty" style="grid-column:1/-1">' + zhangIcon('book') + '<h3>路线正在准备中</h3><p>请先运行 npm run db:init 初始化数据。</p></div>'
     host.querySelectorAll('.zhang-reveal').forEach((node) => node.classList.add('is-in'))
   } catch (error) {
     host.innerHTML = '<div class="zhang-empty" style="grid-column:1/-1">' + zhangIcon('cloud') +
-      '<h3>暂时无法加载课程</h3><p>' + zhangEscape(error.message) + '</p>' +
+      '<h3>暂时无法加载路线</h3><p>' + zhangEscape(error.message) + '</p>' +
       '<a class="zhang-btn zhang-btn--sm" href="list.html" style="margin-top:14px">直接进入课程列表</a></div>'
   }
 }

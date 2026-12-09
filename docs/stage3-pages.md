@@ -14,7 +14,7 @@
 
 | 序号 | 页面文件 | 页面名称 | 层级 | 主要功能 | 主要接口 | 截图 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `index.html` | 首页 | 一级 | 首屏青绿山水、推荐轮播、主题矩阵、热门课程、阅读之书、AI 伴学入口、站点统计、Canvas 粒子背景 | `/api/overview`、`/api/contents?sort=hot` | `docs/screenshots/index.png` |
+| 1 | `index.html` | 首页 | 一级 | 首屏青绿山水、推荐轮播、主题矩阵、七条路线分类卡片、阅读之书、AI 伴学入口、站点统计、Canvas 粒子背景 | `/api/overview`、`/api/categories` | `docs/screenshots/index.png`、`docs/screenshots/index-routes.png` |
 | 2 | `list.html` | 课程列表 | 二级 | 七类筛选、关键词搜索、搜索历史、排序、网格/列表视图、分页、收藏 | `/api/categories`、`/api/contents`、`/api/favorites` | `docs/screenshots/list.png` |
 | 3 | `detail.html` | 课程详情 | 三级 | URL `id` 取数、故事/发现/任务/讨论四个选项卡、选择反馈、任务清单、想法草稿、点赞、收藏、评论、相关推荐 | `/api/contents/:id`、`/api/contents/:id/like`、`/api/comments`、`/api/favorites`、`/api/notes` | `docs/screenshots/detail.png` |
 | 4 | `reading.html` | 发现之书 | 自选 | 四卷 22 页阅读、卷/页切换、进度条、标记已读、发现记录、阅读档案导出（JSON） | `/api/reading/volumes`、`/api/reading/pages`、`/api/contents/slug/:slug`、`/api/notes` | `docs/screenshots/reading.png` |
@@ -66,8 +66,8 @@
 | --- | --- | --- |
 | `GET /api/health` | — | 服务健康检查，供自查脚本使用 |
 | `GET /api/overview` | 首页、关于 | 课程、分类、阅读页、作品数量 |
-| `GET /api/categories` | 列表、关于 | 七条路线与内容数量 |
-| `GET /api/contents` | 首页、列表、详情、笔记 | 分页、分类、关键词、排序 |
+| `GET /api/categories` | 首页、列表、关于 | 七条路线、代表图与内容数量 |
+| `GET /api/contents` | 列表、详情、笔记 | 分页、分类、关键词、排序 |
 | `GET /api/contents/:id` | 详情 | 按 URL `id` 取完整内容，含 `meta` |
 | `POST /api/contents/:id/like` | 详情 | 点赞 +1 |
 | `GET /api/contents/slug/:slug` | 发现之书 | 阶段 3 新增：按 slug 取书页关联故事 |
@@ -109,6 +109,7 @@
 | 文件 | 页面 | 尺寸 | 说明 |
 | --- | --- | --- | --- |
 | `index.png` | 首页 | 1440×1200 | 首屏山水、印章、统计数字与推荐区 |
+| `index-routes.png` | 首页 · 七条路线 | 1440×1100 | 七张路线分类卡片与代表图（寓言路线含圆形人物小图） |
 | `list.png` | 课程列表 | 1440×1400 | 分类、搜索、排序、卡片网格与分页 |
 | `detail.png` | 课程详情 | 1440×1500 | 故事、选项卡、选择反馈、任务与讨论 |
 | `reading.png` | 发现之书 | 1440×1200 | 四卷目录、书页、进度与发现记录 |

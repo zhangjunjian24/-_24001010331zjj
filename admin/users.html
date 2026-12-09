@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  文件：admin/users.html
+  姓名：张钧健
+  学号：24001010331
+  时间：2026-12-07
+  说明：后台用户管理。用户分页、搜索、角色筛选、新增、编辑昵称/角色/状态、重置密码与删除。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 · 童游山海后台</title>
+  <meta name="description" content="童游山海后台用户管理：维护读者与管理员账号、角色、状态和密码。">
+  <link rel="icon" href="../images/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/zhangjunjian.css">
+</head>
+<body data-zhang-admin="users" data-ai="off">
+
+  <div class="zhang-admin">
+    <aside class="zhang-admin-side">
+      <a class="zhang-brand" href="dashboard.html" aria-label="童游山海后台首页">
+        <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-mountain"></use></svg></span>
+        <span class="zhang-brand-text">童游山海<small>管理后台</small></span>
+      </a>
+      <nav class="zhang-admin-nav" id="zhangAdminNav" aria-label="后台导航"></nav>
+      <div class="zhang-admin-user" id="zhangAdminUser"></div>
+    </aside>
+
+    <div class="zhang-admin-main">
+      <header class="zhang-admin-top">
+        <h1>用户管理</h1>
+        <span class="zhang-muted zhang-small" id="zhangAdminDate"></span>
+        <div class="zhang-row" style="margin-left:auto">
+          <a class="zhang-btn zhang-btn--ghost zhang-btn--sm" href="../register.html">前台注册页</a>
+        </div>
+      </header>
+
+      <main class="zhang-admin-content">
+        <div class="zhang-admin-toolbar">
+          <div class="zhang-input-wrap">
+            <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-search"></use></svg>
+            <input class="zhang-input" id="zhangUserSearch" maxlength="40" placeholder="搜索用户名、昵称或邮箱" autocomplete="off">
+          </div>
+          <select class="zhang-select" id="zhangUserRoleFilter" aria-label="按角色筛选">
+            <option value="">全部角色</option>
+            <option value="user">读者</option>
+            <option value="admin">管理员</option>
+          </select>
+          <button class="zhang-btn zhang-btn--sm" type="button" id="zhangUserAdd">
+            <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-plus"></use></svg> 新增用户
+          </button>
+        </div>
+        <p class="zhang-muted zhang-small" id="zhangUserMeta" style="margin-bottom:12px"></p>
+
+        <div class="zhang-table-wrap">
+          <table class="zhang-table">
+            <thead>
+              <tr>
+                <th>用户名</th>
+                <th>昵称</th>
+                <th>邮箱</th>
+                <th>角色</th>
+                <th>状态</th>
+                <th>内容</th>
+                <th>注册时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhangUserTableBody">
+              <tr><td colspan="8"><p class="zhang-loading"><span class="zhang-spinner"></span>正在加载用户…</p></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="zhang-pagination" id="zhangUserPagination" aria-label="用户分页"></nav>
+        <p class="zhang-help" style="margin-top:12px">不能删除或停用当前登录的管理员账号；编辑时密码留空表示不修改。</p>
+      </main>
+    </div>
+  </div>
+
+  <div class="zhang-modal" id="zhangUserModal" role="dialog" aria-modal="true" aria-labelledby="zhangUserModalTitle">
+    <div class="zhang-modal-card">
+      <div class="zhang-modal-head">
+        <h2 id="zhangUserModalTitle">新增用户</h2>
+        <button class="zhang-icon-btn" type="button" data-zhang-close aria-label="关闭">
+          <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <form id="zhangUserForm">
+        <div class="zhang-modal-body">
+          <div class="zhang-form-row">
+            <div class="zhang-field">
+              <label for="zhangUserUsername">用户名</label>
+              <input class="zhang-input" id="zhangUserUsername" maxlength="20" autocomplete="off" placeholder="3–20 位字母、数字、下划线或汉字" required>
+            </div>
+            <div class="zhang-field">
+              <label for="zhangUserNickname">昵称</label>
+              <input class="zhang-input" id="zhangUserNickname" maxlength="20" placeholder="显示在评论与作品旁" required>
+            </div>
+          </div>
+          <div class="zhang-field">
+            <label for="zhangUserEmail">邮箱</label>
+            <input class="zhang-input" id="zhangUserEmail" type="email" maxlength="80" placeholder="选填">
+          </div>
+          <div class="zhang-form-row">
+            <div class="zhang-field">
+              <label for="zhangUserRole">角色</label>
+              <select class="zhang-select" id="zhangUserRole">
+                <option value="user">读者</option>
+                <option value="admin">管理员</option>
+              </select>
+            </div>
+            <div class="zhang-field">
+              <label for="zhangUserStatus">状态</label>
+              <select class="zhang-select" id="zhangUserStatus">
+                <option value="1">正常</option>
+                <option value="0">停用</option>
+              </select>
+            </div>
+          </div>
+          <div class="zhang-field">
+            <label for="zhangUserPassword">密码</label>
+            <input class="zhang-input" id="zhangUserPassword" type="password" maxlength="32" autocomplete="new-password" placeholder="至少 6 位字符">
+            <span class="zhang-help" id="zhangUserPasswordHelp">至少 6 位字符。</span>
+          </div>
+        </div>
+        <div class="zhang-modal-foot">
+          <button class="zhang-btn zhang-btn--ghost" type="button" data-zhang-close>取消</button>
+          <button class="zhang-btn" type="submit" id="zhangUserSave">保存用户</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

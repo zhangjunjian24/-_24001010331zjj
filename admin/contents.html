@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!--
+  文件：admin/contents.html
+  姓名：张钧健
+  学号：24001010331
+  时间：2026-12-07
+  说明：后台内容管理。分页列表、关键词搜索、分类与状态筛选、新增、编辑、上下架与删除。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>内容管理 · 童游山海后台</title>
+  <meta name="description" content="童游山海后台内容管理：新增、编辑、上下架与删除课程内容。">
+  <link rel="icon" href="../images/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/zhangjunjian.css">
+</head>
+<body data-zhang-admin="contents" data-ai="off">
+
+  <div class="zhang-admin">
+    <aside class="zhang-admin-side">
+      <a class="zhang-brand" href="dashboard.html" aria-label="童游山海后台首页">
+        <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-mountain"></use></svg></span>
+        <span class="zhang-brand-text">童游山海<small>管理后台</small></span>
+      </a>
+      <nav class="zhang-admin-nav" id="zhangAdminNav" aria-label="后台导航"></nav>
+      <div class="zhang-admin-user" id="zhangAdminUser"></div>
+    </aside>
+
+    <div class="zhang-admin-main">
+      <header class="zhang-admin-top">
+        <h1>内容管理</h1>
+        <span class="zhang-muted zhang-small" id="zhangAdminDate"></span>
+        <div class="zhang-row" style="margin-left:auto">
+          <a class="zhang-btn zhang-btn--ghost zhang-btn--sm" href="../list.html">前台课程列表</a>
+        </div>
+      </header>
+
+      <main class="zhang-admin-content">
+        <div class="zhang-admin-toolbar">
+          <div class="zhang-input-wrap">
+            <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-search"></use></svg>
+            <input class="zhang-input" id="zhangContentSearch" maxlength="60" placeholder="搜索标题、副标题或摘要" autocomplete="off">
+          </div>
+          <select class="zhang-select" id="zhangContentCategory" aria-label="按分类筛选"></select>
+          <select class="zhang-select" id="zhangContentStatus" aria-label="按状态筛选">
+            <option value="">全部状态</option>
+            <option value="1">已上架</option>
+            <option value="0">已下架</option>
+          </select>
+          <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangContentReset">重置</button>
+          <button class="zhang-btn zhang-btn--sm" type="button" id="zhangContentAdd">
+            <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-plus"></use></svg> 新增内容
+          </button>
+        </div>
+        <p class="zhang-muted zhang-small" id="zhangContentMeta" style="margin-bottom:12px"></p>
+
+        <div class="zhang-table-wrap">
+          <table class="zhang-table">
+            <thead>
+              <tr>
+                <th>封面</th>
+                <th>标题</th>
+                <th>分类</th>
+                <th>适龄</th>
+                <th>数据</th>
+                <th>状态</th>
+                <th>更新时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhangContentTableBody">
+              <tr><td colspan="8"><p class="zhang-loading"><span class="zhang-spinner"></span>正在加载内容…</p></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="zhang-pagination" id="zhangContentPagination" aria-label="内容分页"></nav>
+      </main>
+    </div>
+  </div>
+
+  <div class="zhang-modal" id="zhangContentModal" role="dialog" aria-modal="true" aria-labelledby="zhangContentModalTitle">
+    <div class="zhang-modal-card zhang-modal-card--wide">
+      <div class="zhang-modal-head">
+        <h2 id="zhangContentModalTitle">新增内容</h2>
+        <button class="zhang-icon-btn" type="button" data-zhang-close aria-label="关闭">
+          <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <form id="zhangContentForm">
+        <div class="zhang-modal-body">
+          <div class="zhang-form-row">
+            <div class="zhang-field">
+              <label for="zhangContentTitle">标题</label>
+              <input class="zhang-input" id="zhangContentTitle" maxlength="100" placeholder="例如：九尾狐 · 山林观察员" required>
+            </div>
+            <div class="zhang-field">
+              <label for="zhangContentCategoryField">分类</label>
+              <select class="zhang-select" id="zhangContentCategoryField" required></select>
+            </div>
+          </div>
+          <div class="zhang-form-row">
+            <div class="zhang-field">
+              <label for="zhangContentSubtitle">英文副标题</label>
+              <input class="zhang-input" id="zhangContentSubtitle" maxlength="160" placeholder="Nine-tailed fox · A forest observer">
+            </div>
+            <div class="zhang-field">
+              <label for="zhangContentCover">封面路径</label>
+              <input class="zhang-input" id="zhangContentCover" maxlength="200" placeholder="/images/round2/mountain-hero-ai-v1.webp">
+            </div>
+          </div>
+          <div class="zhang-form-row">
+            <div class="zhang-field">
+              <label for="zhangContentAge">适龄范围</label>
+              <input class="zhang-input" id="zhangContentAge" maxlength="40" placeholder="6–10 岁">
+            </div>
+            <div class="zhang-field">
+              <label for="zhangContentTheme">主题</label>
+              <input class="zhang-input" id="zhangContentTheme" maxlength="60" placeholder="山海探险">
+            </div>
+          </div>
+          <div class="zhang-form-row">
+            <div class="zhang-field">
+              <label for="zhangContentSkills">能力标签</label>
+              <input class="zhang-input" id="zhangContentSkills" maxlength="200" placeholder="观察力,自然科普,想象力">
+            </div>
+            <div class="zhang-field">
+              <label for="zhangContentStatusField">状态</label>
+              <select class="zhang-select" id="zhangContentStatusField">
+                <option value="1">上架</option>
+                <option value="0">下架</option>
+              </select>
+            </div>
+          </div>
+          <div class="zhang-field">
+            <label for="zhangContentSummary">列表摘要</label>
+            <textarea class="zhang-textarea" id="zhangContentSummary" maxlength="300" style="min-height:80px" placeholder="显示在课程卡片上的短摘要"></textarea>
+          </div>
+          <div class="zhang-form-row">
+            <div class="zhang-field">
+              <label for="zhangContentClassic">经典原句</label>
+              <input class="zhang-input" id="zhangContentClassic" maxlength="200" placeholder="有兽焉，其状如狐而九尾。">
+            </div>
+            <div class="zhang-field">
+              <label for="zhangContentPinyin">拼音</label>
+              <input class="zhang-input" id="zhangContentPinyin" maxlength="100" placeholder="yǒu shòu yān">
+            </div>
+          </div>
+          <div class="zhang-form-row">
+            <div class="zhang-field">
+              <label for="zhangContentSourceTitle">文化来源标题</label>
+              <input class="zhang-input" id="zhangContentSourceTitle" maxlength="160" placeholder="《山海经·南山经》">
+            </div>
+            <div class="zhang-field">
+              <label for="zhangContentSourceUrl">文化来源链接</label>
+              <input class="zhang-input" id="zhangContentSourceUrl" maxlength="300" placeholder="https://ctext.org/...">
+            </div>
+          </div>
+          <div class="zhang-field">
+            <label for="zhangContentBody">故事正文</label>
+            <textarea class="zhang-textarea" id="zhangContentBody" maxlength="6000" placeholder="讲给孩子听的故事正文"></textarea>
+          </div>
+          <div class="zhang-field">
+            <label for="zhangContentDetail">发现解释</label>
+            <textarea class="zhang-textarea" id="zhangContentDetail" maxlength="6000" placeholder="神话与现实的边界、观察方法或研究解释"></textarea>
+          </div>
+          <p class="zhang-admin-note">提示：新增内容会自动生成稳定 slug；编辑时若未修改 meta 字段，原有选项、任务与反思信息会保留。</p>
+        </div>
+        <div class="zhang-modal-foot">
+          <button class="zhang-btn zhang-btn--ghost" type="button" data-zhang-close>取消</button>
+          <button class="zhang-btn" type="submit" id="zhangContentSave">保存内容</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

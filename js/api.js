@@ -216,7 +216,9 @@ function zhangThrottle(fn, delay = 200) {
 }
 
 function zhangIcon(name, extraClass = '') {
-  return '<svg class="zhang-icon ' + extraClass + '" aria-hidden="true"><use href="images/icons.svg#icon-' + name + '"></use></svg>'
+  // 后台页面位于 admin/ 子目录，通过 ZHANG_ICON_BASE 指定图标精灵的相对前缀。
+  const base = window.ZHANG_ICON_BASE || 'images'
+  return '<svg class="zhang-icon ' + extraClass + '" aria-hidden="true"><use href="' + base + '/icons.svg#icon-' + name + '"></use></svg>'
 }
 
 function zhangIconPath(name, prefix = 'images', extraClass = '') {

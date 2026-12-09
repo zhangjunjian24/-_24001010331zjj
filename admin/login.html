@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  文件：admin/login.html
+  姓名：张钧健
+  学号：24001010331
+  时间：2026-12-07
+  说明：后台登录页。管理员账号密码 + 图形验证码，登录后校验 role=admin 并保存 token。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台登录 · 童游山海：万里有回声</title>
+  <meta name="description" content="童游山海后台管理登录，仅限管理员账号。">
+  <link rel="icon" href="../images/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/zhangjunjian.css">
+</head>
+<body data-zhang-admin="login" data-ai="off">
+
+  <main class="zhang-admin-login">
+    <section class="zhang-admin-login-card">
+      <a class="zhang-brand" href="../index.html" aria-label="返回童游山海首页">
+        <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-mountain"></use></svg></span>
+        <span class="zhang-brand-text">童游山海<small>管理后台</small></span>
+      </a>
+
+      <h1>后台管理登录</h1>
+      <p>仅限管理员账号。普通读者请前往前台登录，继续阅读与创作。</p>
+
+      <form id="zhangAdminLoginForm" novalidate>
+        <div class="zhang-field">
+          <label for="zhangAdminLoginName">管理员用户名</label>
+          <div class="zhang-input-wrap">
+            <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-user"></use></svg>
+            <input class="zhang-input" id="zhangAdminLoginName" name="username" maxlength="20" autocomplete="username" placeholder="请输入管理员用户名" required>
+          </div>
+        </div>
+        <div class="zhang-field">
+          <label for="zhangAdminLoginPassword">密码</label>
+          <div class="zhang-input-wrap">
+            <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-lock"></use></svg>
+            <input class="zhang-input" id="zhangAdminLoginPassword" name="password" type="password" maxlength="32" autocomplete="current-password" placeholder="请输入密码" required>
+          </div>
+        </div>
+        <div class="zhang-field">
+          <label for="zhangAdminCaptcha">图形验证码</label>
+          <div class="zhang-captcha-row">
+            <input class="zhang-input" id="zhangAdminCaptcha" name="captcha" maxlength="4" autocomplete="off" placeholder="输入右侧四位字符" required>
+            <button class="zhang-captcha" type="button" id="zhangAdminCaptchaImg" title="点击刷新验证码" aria-label="点击刷新验证码"></button>
+          </div>
+        </div>
+
+        <span class="zhang-error" id="zhangAdminLoginError" style="display:block;min-height:18px;margin-bottom:10px"></span>
+        <button class="zhang-btn" type="submit" id="zhangAdminLoginSubmit" style="width:100%">登录后台</button>
+      </form>
+
+      <div class="zhang-demo-hint">
+        演示管理员：<strong>admin / admin123</strong>
+        <button class="zhang-text-link" type="button" id="zhangAdminFillDemo" style="margin-left:8px">填入账号</button>
+      </div>
+
+      <div class="zhang-admin-login-foot">
+        <span>© 2026 童游山海 · 张钧健 24001010331</span>
+        <span><a href="../index.html">返回首页</a> · <a href="../login.html">读者登录</a></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!--
+  文件：admin/categories.html
+  姓名：张钧健
+  学号：24001010331
+  时间：2026-12-07
+  说明：后台分类管理。七条探索路线的新增、编辑、搜索与删除；分类下有内容时禁止删除。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类管理 · 童游山海后台</title>
+  <meta name="description" content="童游山海后台分类管理：维护七条探索路线的名称、slug、图标与排序。">
+  <link rel="icon" href="../images/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/zhangjunjian.css">
+</head>
+<body data-zhang-admin="categories" data-ai="off">
+
+  <div class="zhang-admin">
+    <aside class="zhang-admin-side">
+      <a class="zhang-brand" href="dashboard.html" aria-label="童游山海后台首页">
+        <span class="zhang-brand-mark"><svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-mountain"></use></svg></span>
+        <span class="zhang-brand-text">童游山海<small>管理后台</small></span>
+      </a>
+      <nav class="zhang-admin-nav" id="zhangAdminNav" aria-label="后台导航"></nav>
+      <div class="zhang-admin-user" id="zhangAdminUser"></div>
+    </aside>
+
+    <div class="zhang-admin-main">
+      <header class="zhang-admin-top">
+        <h1>分类管理</h1>
+        <span class="zhang-muted zhang-small" id="zhangAdminDate"></span>
+        <div class="zhang-row" style="margin-left:auto">
+          <a class="zhang-btn zhang-btn--ghost zhang-btn--sm" href="../list.html">前台分类筛选</a>
+        </div>
+      </header>
+
+      <main class="zhang-admin-content">
+        <div class="zhang-admin-toolbar">
+          <div class="zhang-input-wrap">
+            <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-search"></use></svg>
+            <input class="zhang-input" id="zhangCategorySearch" maxlength="40" placeholder="搜索分类名称或 slug" autocomplete="off">
+          </div>
+          <button class="zhang-btn zhang-btn--sm" type="button" id="zhangCategoryAdd">
+            <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-plus"></use></svg> 新增分类
+          </button>
+        </div>
+        <p class="zhang-muted zhang-small" id="zhangCategoryMeta" style="margin-bottom:12px"></p>
+
+        <div class="zhang-table-wrap">
+          <table class="zhang-table">
+            <thead>
+              <tr>
+                <th>分类</th>
+                <th>slug</th>
+                <th>图标</th>
+                <th>排序</th>
+                <th>内容数</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhangCategoryTableBody">
+              <tr><td colspan="6"><p class="zhang-loading"><span class="zhang-spinner"></span>正在加载分类…</p></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="zhang-help" style="margin-top:12px">分类下仍有内容时，删除会返回 409 冲突提示；请先移动或删除内容。</p>
+      </main>
+    </div>
+  </div>
+
+  <div class="zhang-modal" id="zhangCategoryModal" role="dialog" aria-modal="true" aria-labelledby="zhangCategoryModalTitle">
+    <div class="zhang-modal-card">
+      <div class="zhang-modal-head">
+        <h2 id="zhangCategoryModalTitle">新增分类</h2>
+        <button class="zhang-icon-btn" type="button" data-zhang-close aria-label="关闭">
+          <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <form id="zhangCategoryForm">
+        <div class="zhang-modal-body">
+          <div class="zhang-field">
+            <label for="zhangCategoryName">分类名称</label>
+            <input class="zhang-input" id="zhangCategoryName" maxlength="40" placeholder="例如：山海探险" required>
+          </div>
+          <div class="zhang-field">
+            <label for="zhangCategorySlug">slug</label>
+            <input class="zhang-input" id="zhangCategorySlug" maxlength="40" placeholder="例如：shanhaijing（小写字母、数字、短横线）" required>
+          </div>
+          <div class="zhang-field">
+            <label for="zhangCategoryDescription">简介</label>
+            <textarea class="zhang-textarea" id="zhangCategoryDescription" maxlength="200" style="min-height:80px" placeholder="一句话说明这条路线适合孩子探索什么"></textarea>
+          </div>
+          <div class="zhang-form-row">
+            <div class="zhang-field">
+              <label for="zhangCategoryIcon">图标</label>
+              <select class="zhang-select" id="zhangCategoryIcon">
+                <option value="book">书 · book</option>
+                <option value="paw">爪印 · paw</option>
+                <option value="leaf">叶子 · leaf</option>
+                <option value="heart">爱心 · heart</option>
+                <option value="palette">画板 · palette</option>
+                <option value="character">汉字 · character</option>
+                <option value="home">家 · home</option>
+                <option value="archive">档案 · archive</option>
+                <option value="star">星星 · star</option>
+                <option value="mountain">山 · mountain</option>
+              </select>
+            </div>
+            <div class="zhang-field">
+              <label for="zhangCategorySort">排序</label>
+              <input class="zhang-input" id="zhangCategorySort" type="number" min="0" max="999" step="1" value="0">
+            </div>
+          </div>
+        </div>
+        <div class="zhang-modal-foot">
+          <button class="zhang-btn zhang-btn--ghost" type="button" data-zhang-close>取消</button>
+          <button class="zhang-btn" type="submit" id="zhangCategorySave">保存分类</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

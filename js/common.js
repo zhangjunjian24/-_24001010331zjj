@@ -163,7 +163,7 @@ function zhangInitScroll() {
     backtop.className = 'zhang-backtop'
     backtop.type = 'button'
     backtop.setAttribute('aria-label', '返回顶部')
-    backtop.innerHTML = '<svg class="zhang-icon" style="transform:rotate(90deg)" aria-hidden="true"><use href="images/icons.svg#icon-arrow-left"></use></svg>'
+    backtop.innerHTML = zhangIcon('arrow-left', 'zhang-backtop-icon')
     document.body.appendChild(backtop)
   }
   backtop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))

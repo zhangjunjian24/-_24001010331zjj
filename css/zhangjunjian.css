@@ -672,6 +672,7 @@ ol {
 }
 
 .zhang-card-cover {
+  display: block;
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -685,6 +686,12 @@ ol {
   transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
+/* 封面主图脱离文档流，避免图片固有比例把卡片撑高并挤压正文。 */
+.zhang-card-cover > img:not(.zhang-route-overlay) {
+  position: absolute;
+  inset: 0;
+}
+
 .zhang-card:hover .zhang-card-cover img {
   transform: scale(1.06);
 }
@@ -694,6 +701,26 @@ ol {
   top: 12px;
   left: 12px;
   backdrop-filter: blur(6px);
+}
+
+/* 寓言路线：小船主图 + 持剑人物圆形小图，呼应“刻舟求剑”。 */
+.zhang-card-cover .zhang-route-overlay {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 3px solid rgba(255, 253, 247, 0.92);
+  background: #eaf4f6;
+  box-shadow: var(--zhang-shadow-sm);
+  transition: transform 0.32s ease;
+}
+
+.zhang-card:hover .zhang-card-cover .zhang-route-overlay {
+  transform: scale(1.04);
 }
 
 .zhang-card-title {
@@ -3042,6 +3069,10 @@ ol {
   color: var(--zhang-white);
 }
 
+.zhang-backtop .zhang-icon {
+  transform: rotate(90deg);
+}
+
 /* 滚动进入动画 */
 .zhang-reveal {
   opacity: 0;
@@ -3294,6 +3325,105 @@ ol {
 .zhang-status--off {
   background: rgba(181, 71, 58, 0.12);
   color: var(--zhang-vermilion);
+}
+
+.zhang-admin-user strong {
+  color: var(--zhang-white);
+  font-size: 14px;
+}
+
+.zhang-admin-user .zhang-text-link {
+  color: #e5cf96;
+  font-size: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.zhang-admin-user .zhang-text-link:hover {
+  color: var(--zhang-white);
+  text-decoration: underline;
+}
+
+.zhang-admin-toolbar .zhang-select {
+  width: auto;
+  min-width: 140px;
+}
+
+.zhang-admin-toolbar .zhang-btn {
+  flex: none;
+}
+
+.zhang-admin-chart {
+  height: 280px;
+}
+
+.zhang-admin-chart--sm {
+  height: 240px;
+}
+
+.zhang-admin-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(800px 420px at 82% 12%, rgba(189, 147, 54, 0.2), transparent 62%),
+    radial-gradient(720px 460px at 8% 88%, rgba(47, 125, 99, 0.18), transparent 66%),
+    var(--zhang-paper);
+}
+
+.zhang-admin-login-card {
+  width: min(430px, 100%);
+  padding: 34px 34px 28px;
+  border-radius: 22px;
+  border: 1px solid var(--zhang-line);
+  background: rgba(255, 253, 247, 0.94);
+  box-shadow: var(--zhang-shadow);
+}
+
+.zhang-admin-login-card .zhang-brand {
+  margin-bottom: 22px;
+}
+
+.zhang-admin-login-card h1 {
+  font-family: var(--zhang-serif);
+  font-size: 27px;
+  color: var(--zhang-jade);
+  margin-bottom: 6px;
+}
+
+.zhang-admin-login-card > p {
+  font-size: 13.5px;
+  color: var(--zhang-ink-mute);
+  margin-bottom: 22px;
+  line-height: 1.7;
+}
+
+.zhang-admin-login-card .zhang-auth-foot {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.zhang-admin-login-foot {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--zhang-line);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--zhang-ink-mute);
+}
+
+.zhang-admin-note {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(189, 147, 54, 0.12);
+  color: #7a5a16;
+  font-size: 12.5px;
+  line-height: 1.7;
 }
 
 /* ============================================================
@@ -3635,6 +3765,15 @@ ol {
 
   .zhang-admin-top {
     padding: 12px 16px;
+  }
+
+  .zhang-admin-login-card {
+    padding: 26px 20px 22px;
+  }
+
+  .zhang-admin-toolbar .zhang-select {
+    flex: 1 1 100%;
+    width: 100%;
   }
 
   .zhang-footer-grid {
