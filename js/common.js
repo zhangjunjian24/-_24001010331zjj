@@ -213,7 +213,7 @@ function zhangInitSearch() {
       '<div class="zhang-modal-body">' +
       '<form id="zhangSearchForm">' +
       '<div class="zhang-input-wrap">' + zhangIcon('search') +
-      '<input class="zhang-input" id="zhangSearchInput" name="kw" maxlength="40" placeholder="搜索故事、成语、节气或汉字…" autocomplete="off">' +
+      '<input class="zhang-input" id="zhangSearchInput" name="kw" maxlength="40" placeholder="搜索故事、成语或寓言…" autocomplete="off">' +
       '</div>' +
       '<div class="zhang-history" id="zhangSearchHistory" style="margin-top:14px"></div>' +
       '<div class="zhang-row" style="justify-content:flex-end;margin-top:8px">' +

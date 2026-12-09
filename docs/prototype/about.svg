@@ -27,20 +27,18 @@
   <text class="t red s" x="80" y="166">ABOUT · 项目介绍</text>
   <text class="t h1" x="80" y="214">让孩子在故事里，</text>
   <text class="t h1" x="80" y="258">学会观察与关心。</text>
-  <text class="t muted b" x="80" y="300">童游山海面向 4–12 岁儿童，把中国古籍、节气、寓言与生活实践，</text>
+  <text class="t muted b" x="80" y="300">童游山海面向 4–12 岁儿童，把中国古籍、寓言与生活故事，</text>
   <text class="t muted b" x="80" y="324">设计成可以读、可以做、可以画的探索路线。</text>
   <rect class="ph" x="820" y="140" width="540" height="240" rx="20"/>
   <rect class="dash" x="820" y="140" width="540" height="240" rx="20"/>
   <text class="t muted s" x="1010" y="266">项目主视觉（本地插画）</text>
 
-  <!-- 五条路线 -->
-  <text class="t red s" x="80" y="440">五条路线</text>
+  <!-- 三条路线 -->
+  <text class="t red s" x="80" y="440">三条路线</text>
   <text class="t h2" x="80" y="474">从一个问题，走到一次行动</text>
   <rect class="paper" x="80" y="500" width="176" height="110" rx="12"/><text class="t h3" x="100" y="540">山海探险</text><text class="t muted s" x="100" y="564">神话与自然观察</text>
-  <rect class="paper" x="272" y="500" width="176" height="110" rx="12"/><text class="t h3" x="292" y="540">四季与节日</text><text class="t muted s" x="292" y="564">节气与真实观察</text>
-  <rect class="paper" x="464" y="500" width="176" height="110" rx="12"/><text class="t h3" x="484" y="540">友爱故事</text><text class="t muted s" x="484" y="564">论语与校园情境</text>
-  <rect class="paper" x="656" y="500" width="176" height="110" rx="12"/><text class="t h3" x="676" y="540">寓言故事屋</text><text class="t muted s" x="676" y="564">成语与思辨</text>
-  <rect class="paper" x="848" y="500" width="176" height="110" rx="12"/><text class="t h3" x="868" y="540">有趣的汉字</text><text class="t muted s" x="868" y="564">千字文与识字</text>
+  <rect class="paper" x="272" y="500" width="176" height="110" rx="12"/><text class="t h3" x="292" y="540">友爱故事</text><text class="t muted s" x="292" y="564">论语与校园情境</text>
+  <rect class="paper" x="464" y="500" width="176" height="110" rx="12"/><text class="t h3" x="484" y="540">寓言故事屋</text><text class="t muted s" x="484" y="564">成语与思辨</text>
 
   <!-- 文化来源 -->
   <text class="t red s" x="80" y="680">文化来源</text>
@@ -50,7 +48,7 @@
   <line class="line" x1="104" y1="824" x2="676" y2="824"/>
   <text class="t b" x="104" y="856">《论语 · 颜渊》</text><text class="t muted s" x="104" y="880">经典原句用于文化认识；校园故事为现代创编。</text>
   <line class="line" x1="104" y1="902" x2="676" y2="902"/>
-  <text class="t b" x="104" y="934">《千字文》 / 《韩非子》</text>
+  <text class="t b" x="104" y="934">《韩非子》 / 《吕氏春秋》</text>
 
   <!-- FAQ -->
   <rect class="paper" x="740" y="740" width="620" height="220" rx="14"/>

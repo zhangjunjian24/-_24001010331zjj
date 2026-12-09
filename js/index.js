@@ -236,10 +236,8 @@ async function zhangLoadOverview() {
 // 每条路线使用一张代表图；未单独指定的路线使用默认总览图。
 const ZHANG_ROUTE_IMAGES = {
   shanhaijing: 'images/round2/qingqiu-forest-ai-v1.webp',
-  jieqi: 'images/round2/seasons-garden-ai-v1.webp',
   lunyu: 'images/round2/friendship-garden-ai-v1.webp',
-  fables: 'images/26.webp',
-  qianziwen: 'images/38.webp'
+  fables: 'images/26.webp'
 }
 
 const ZHANG_ROUTE_DEFAULT_IMAGE = 'images/round2/exploration-atlas-ai-v1.webp'

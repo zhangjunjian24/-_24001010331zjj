@@ -10,19 +10,19 @@ export const volumeTransitions = {
     emptyTitle:b('图鉴可以以后再补','You can add a field guide later'),
     emptyText:b('这里还没有保留的图鉴。可以回看青丘，也可以先去花园。','There is no saved field guide here yet. Revisit Qingqiu or continue to the garden.'),
     returnLabel:b('回看我的发现图鉴','Revisit the field guide'),
-    question:b('世界变化时，我们怎样观察？','How can we notice a changing world?'),
-    introduction:b('可以比较四季、日影与船上记号，想一想：眼前的线索能说明什么？','Compare seasons, shadows and a boat mark. What can a clue tell us?'),
+    question:b('线索变了，我们怎样重新判断？','When clues change, how do we judge again?'),
+    introduction:b('跟着刻舟求剑，比较船上的记号与岸边的参照物，想一想：眼前的线索能说明什么？','Follow the boat-and-sword story and compare the boat mark with a riverside landmark. What can a clue tell us?'),
     invitation:b('先找一个不会移动的地标，再留意它周围的变化。','Start with a landmark that stays put. What changes around it?'),
-    stops:[b('四季、日影与船上记号','Seasons, shadows and a boat mark'),b('看见的线索与我的判断','Seen clues and my judgment')],
-    imageAlt:b('四季花园的现代插画，有池塘、亭子和石径','Modern garden illustration with a pond, pavilion and stone path'),
-    caption:b('现代想象花园 · 图中季节不代表你所在地','An imagined garden · Its season is not your local weather'),
+    stops:[b('刻舟求剑与船上记号','The boat-and-sword story and its mark'),b('看见的线索与我的判断','Seen clues and my judgment')],
+    imageAlt:b('现代绘本插画：小船、刻下的记号与岸边的树','Modern picture-book art: a boat, a carved mark and a riverside tree'),
+    caption:b('团队现代创编 · 图中的记号跟着船移动','A modern team-created story · The mark moves with the boat'),
     action:b('开启第二卷 · 看见变化','Open Volume II · Notice change'),
   },
   'to-voices': {
     from:'changes', to:'voices', previous:'boat-words', next:'friend-story',
     recapTitle:b('留意变化，也留意参照','Notice change. Keep a reference.'),
-    recap:b('你比较了同一处风景、直杆的影子，也试过两种找剑办法。变化的时候，选什么作对照很重要。','You compared one garden, a stick’s shadow and two ways to find a sword. When things change, what can help you compare?'),
-    reminder:b('模型里的发现与身边的实际观察，分别保留。','Keep model findings separate from real-world observations.'),
+    recap:b('你比较了船上的记号与岸边的参照物，也试过两种找剑办法。变化的时候，选什么作对照很重要。','You compared a boat mark with a riverside landmark and tried two ways to find a sword. When things change, what can help you compare?'),
+    reminder:b('故事里的判断与身边的实际观察，分别保留。','Keep the story’s judgment separate from real-world observations.'),
     savedTitle:b('我保留的变化线索','Discoveries about change I kept'),
     emptyTitle:b('带着问题，也能继续','A question can be a starting point'),
     emptyText:b('这里还没有保留的变化记录。可以回看模型，也可以先听听两个人的想法。','There are no saved findings about change here yet. Revisit a model or continue to hear two views.'),
@@ -47,8 +47,6 @@ export function transitionRecords(id, evidence = []) {
   }
   if (id !== 'to-voices') return []
   return [
-    {kind:'model',page:'shadow',record:latest(r => r.unitId === 'lichun' && r.value.recordType === 'model-expression')},
-    {kind:'observation',page:'nature',record:latest(r => r.unitId === 'lichun' && (r.value.recordType === 'real-observation' || r.value.stage === 'phase-two' && r.value.observation && r.value.comparison))},
     {kind:'explanation',page:'boat-words',record:latest(r => r.unitId === 'keZhouQiuJian')},
   ].filter(item => item.record)
 }

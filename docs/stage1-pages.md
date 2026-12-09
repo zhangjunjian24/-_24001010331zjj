@@ -14,11 +14,11 @@
 | 4 | `login.html` | 登录 | — | 必选 | 账号密码校验、图形验证码、token 保存、返回地址 | `/api/auth/login`、`/api/auth/captcha` | `auth.svg` |
 | 5 | `register.html` | 注册 | — | 必选 | 用户名/昵称/邮箱/密码校验、密码强度、图形验证码、注册后登录 | `/api/auth/register`、`/api/auth/captcha` | `auth.svg` |
 | 6 | `profile.html` | 个人中心 | — | 必选 | 用户信息、收藏、笔记、作品、学习记录图表、昵称/密码设置、退出 | `/api/auth/me`、`/api/favorites`、`/api/notes`、`/api/artworks`、`/api/learning/summary` | `profile.svg` |
-| 7 | `reading.html` | 发现之书 | — | 自选 | 四卷 22 页阅读、卷/页切换、进度、标记已读、阅读档案导出 | `/api/reading/volumes`、`/api/reading/pages`、`/api/contents/:id` | `reading.svg` |
+| 7 | `reading.html` | 发现之书 | — | 自选 | 四卷 19 页阅读、卷/页切换、进度、标记已读、阅读档案导出 | `/api/reading/volumes`、`/api/reading/pages`、`/api/contents/:id` | `reading.svg` |
 | 8 | `studio.html` | 奇幻画坊 | — | 自选 | Canvas 手绘、笔刷/橡皮/撤销、模板、AI 生成、保存作品 | `/api/artworks`、`/api/ai/image` | `studio.svg` |
 | 9 | `gallery.html` | 作品画廊 | — | 自选 | 作品筛选、灯箱查看、点赞、文化来信 | `/api/artworks`、`/api/artworks/:id/like` | `list.svg` |
 | 10 | `notes.html` | 发现笔记 | — | 自选 | 文字笔记、录音、检索、编辑、删除、按故事筛选 | `/api/notes` | `profile.svg` |
-| 11 | `about.html` | 关于/帮助 | — | 自选 | 项目介绍、五条路线、文化来源、AI 使用边界、FAQ 手风琴、隐私说明 | 静态内容 + `/api/categories` | `about.svg` |
+| 11 | `about.html` | 关于/帮助 | — | 自选 | 项目介绍、三条路线、文化来源、AI 使用边界、FAQ 手风琴、隐私说明 | 静态内容 + `/api/categories` | `about.svg` |
 
 > 说明：`reading.html`、`studio.html`、`gallery.html`、`notes.html`、`about.html` 属于指导书允许的「其余页面自选」。后台页面单独计算，不计入前台 11 页。
 
@@ -33,7 +33,7 @@
 | 5 | `admin/users.html` | 用户管理 | 列表、搜索、新增、编辑昵称/角色/状态、重置密码、删除 | 用户 | `/api/admin/users` |
 | 6 | `admin/comments.html` | 评论管理 | 列表、搜索、审核状态、编辑内容、删除 | 评论 | `/api/admin/comments` |
 
-后台实体覆盖前台列表与详情的主要内容：内容表包含标题、副标题、分类、封面、故事、发现、经典原句、年龄、主题、技能、来源、浏览量、点赞数、状态；分类表对应前台五条路线；用户表对应登录与个人中心；评论表对应详情页讨论区。
+后台实体覆盖前台列表与详情的主要内容：内容表包含标题、副标题、分类、封面、故事、发现、经典原句、年龄、主题、技能、来源、浏览量、点赞数、状态；分类表对应前台三条路线；用户表对应登录与个人中心；评论表对应详情页讨论区。
 
 ## 3. 页面跳转关系
 

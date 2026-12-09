@@ -52,10 +52,10 @@
   <text class="t white b" x="118" y="384">开始探索 →</text>
   <rect class="ghost" x="246" y="356" width="160" height="46" rx="23"/>
   <text class="t jade b" x="284" y="384">翻开我的书</text>
-  <text class="t jade h2" x="80" y="452">35</text><text class="t muted s" x="80" y="470">故事与课程</text>
-  <text class="t jade h2" x="190" y="452">7</text><text class="t muted s" x="190" y="470">探索路线</text>
-  <text class="t jade h2" x="300" y="452">22</text><text class="t muted s" x="300" y="470">阅读书页</text>
-  <text class="t jade h2" x="410" y="452">12</text><text class="t muted s" x="410" y="470">儿童作品</text>
+  <text class="t jade h2" x="80" y="452">11</text><text class="t muted s" x="80" y="470">故事与课程</text>
+  <text class="t jade h2" x="190" y="452">3</text><text class="t muted s" x="190" y="470">探索路线</text>
+  <text class="t jade h2" x="300" y="452">19</text><text class="t muted s" x="300" y="470">阅读书页</text>
+  <text class="t jade h2" x="410" y="452">5</text><text class="t muted s" x="410" y="470">儿童作品</text>
 
   <rect class="ph" x="880" y="140" width="480" height="360" rx="220"/>
   <rect class="dash" x="880" y="140" width="480" height="360" rx="220"/>
@@ -91,11 +91,11 @@
   <text class="t h3" x="984" y="1040">环境自然启蒙</text>
   <text class="t muted s" x="104" y="1060">白话释经 / 智能问答 / 学习记录</text>
   <text class="t muted s" x="544" y="1060">礼仪实践 / 家庭任务 / 节日民俗</text>
-  <text class="t muted s" x="984" y="1060">山川图鉴 / 异兽科普 / 节气自然</text>
+  <text class="t muted s" x="984" y="1060">山川图鉴 / 异兽科普 / 山林观察</text>
 
   <!-- 课程推荐 -->
   <text class="t red s" x="80" y="1130">开始阅读</text>
-  <text class="t h2" x="80" y="1162">五条路线，总有一条适合今天的好奇</text>
+  <text class="t h2" x="80" y="1162">三条路线，总有一条适合今天的好奇</text>
   <rect class="paper" x="80" y="1180" width="400" height="70" rx="12"/>
   <rect class="paper" x="520" y="1180" width="400" height="70" rx="12"/>
   <rect class="paper" x="960" y="1180" width="400" height="70" rx="12"/>
@@ -103,10 +103,10 @@
   <rect class="ph" x="536" y="1192" width="70" height="46" rx="8"/>
   <rect class="ph" x="976" y="1192" width="70" height="46" rx="8"/>
   <text class="t h3" x="180" y="1214">山海探险</text>
-  <text class="t h3" x="620" y="1214">四季与节日</text>
+  <text class="t h3" x="620" y="1214">寓言故事屋</text>
   <text class="t h3" x="1060" y="1214">友爱故事</text>
   <text class="t muted s" x="180" y="1232">和神兽一起发现自然</text>
-  <text class="t muted s" x="620" y="1232">从节气观察身边世界</text>
+  <text class="t muted s" x="620" y="1232">替故事人物想个办法</text>
   <text class="t muted s" x="1060" y="1232">在故事里学会关心彼此</text>
 
   <!-- 页脚 -->

@@ -38,9 +38,9 @@
 | 27 | 后台评论列表 | GET | `/api/admin/comments?page=1&size=5` | 200 | 0 | 通过 |
 | 28 | 后台新增分类 | POST | `/api/admin/categories` | 200 | 0 | 通过 |
 | 29 | 后台新增内容 | POST | `/api/admin/contents` | 200 | 0 | 通过 |
-| 30 | 后台修改内容 | PUT | `/api/admin/contents/52` | 200 | 0 | 通过 |
-| 31 | 后台删除内容 | DELETE | `/api/admin/contents/52` | 200 | 0 | 通过 |
-| 32 | 后台删除测试分类 | DELETE | `/api/admin/categories/8` | 200 | 0 | 通过 |
+| 30 | 后台修改内容 | PUT | `/api/admin/contents/12` | 200 | 0 | 通过 |
+| 31 | 后台删除内容 | DELETE | `/api/admin/contents/12` | 200 | 0 | 通过 |
+| 32 | 后台删除测试分类 | DELETE | `/api/admin/categories/4` | 200 | 0 | 通过 |
 
 - 通过：32
 - 未通过：0
@@ -83,12 +83,12 @@ Host: 127.0.0.1:3003
   "code": 0,
   "message": "ok",
   "data": {
-    "contents": 42,
-    "categories": 5,
-    "readingPages": 22,
+    "contents": 11,
+    "categories": 3,
+    "readingPages": 19,
     "artworks": 5,
     "users": 5,
-    "comments": 28
+    "comments": 22
   }
 }
 ```
@@ -118,36 +118,24 @@ Host: 127.0.0.1:3003
     },
     {
       "id": 2,
-      "name": "四季与节日",
-      "slug": "jieqi",
-      "description": "听中国的节气与节日故事，记录你生活的地方有什么不同。",
-      "icon": "leaf",
-      "sort_order": 2,
-      "content_count": 26
-    },
-    {
-      "id": 3,
       "name": "友爱故事",
       "slug": "lunyu",
       "description": "用《论语》里的智慧，想一想怎样尊重朋友、学习与守约。",
       "icon": "heart",
-      "sort_order": 3,
+      "sort_order": 2,
       "content_count": 5
     },
     {
-      "id": 4,
+      "id": 3,
       "name": "寓言故事屋",
       "slug": "fables",
       "description": "读三个中国寓言，预测结果，把故事里的智慧用到新问题中。",
       "icon": "book",
-      "sort_order": 4,
+      "sort_order": 3,
       "content_count": 3
-    },
-    {
-      "id": 5,
-      "name": "有趣的汉字",
-      "slug": "qianziw
-…（已截断）
+    }
+  ]
+}
 ```
 
 ### 4. 内容分页列表
@@ -166,34 +154,33 @@ Host: 127.0.0.1:3003
   "data": {
     "list": [
       {
-        "id": 31,
-        "category_id": 3,
+        "id": 1,
+        "category_id": 2,
         "category_name": "友爱故事",
         "category_slug": "lunyu",
-        "slug": "respect-choice",
-        "title": "朋友的选择 · 尊重意愿",
-        "subtitle": "A friend’s choice · Respect wishes",
-        "summary": "小雨今天不想把新玩具借出去。小伙伴有点失望。你能既理解失望，也尊重小雨的选择吗？",
+        "slug": "friend-boundaries",
+        "title": "小船可以借我吗？",
+        "subtitle": "May I borrow the boat?",
+        "summary": "小林想借小禾还没做好的木船。小禾现在不想借。先听听两个人的想法，再尝试一种尊重彼此的回应。",
         "classic": "",
         "pinyin": "",
-        "cover": "/images/7.webp",
+        "cover": "/images/round2/friendship-garden-ai-v1.webp",
         "age_range": "7–12 岁",
         "theme": "友爱故事",
         "skills": "品德修养,语言表达,社交礼仪",
         "source_title": "",
         "source_url": "",
-        "views": 330,
-        "likes": 78,
+        "views": 120,
+        "likes": 8,
         "status": 1,
-        "created_at": "2026-12-07T07:00:00.000Z",
-        "updated_at": "2026-12-07T07:00:00.000Z"
+        "created_at": "2026-12-09T01:00:00.000Z",
+        "updated_at": "2026-12-09T01:00:00.000Z"
       },
       {
-        "id": 1,
-        "category_id": 2,
-        "category_name": "四季与节日",
-        "category_slug": "jieqi",
-        "slug": 
+        "id": 2,
+        "category_id": 1,
+        "category_name": "山海探险",
+        "category_slug": "shanha
 …（已截断）
 ```
 
@@ -213,33 +200,29 @@ Host: 127.0.0.1:3003
   "data": {
     "id": 1,
     "category_id": 2,
-    "category_name": "四季与节日",
-    "category_slug": "jieqi",
-    "slug": "yushui",
-    "title": "雨水",
-    "subtitle": "Rain Water",
-    "summary": "雨水的名字把注意力带向雨。你最近看到过降雨吗？记录雨前雨后的一处变化。",
-    "classic": "",
-    "pinyin": "yǔ shuǐ",
-    "cover": "/images/round2/seasons-garden-ai-v1.webp",
-    "age_range": "4–8 岁",
-    "theme": "四季与节日",
-    "skills": "节气认知,民俗体验,自然观察",
-    "source_title": "联合国教科文组织 · 二十四节气",
-    "source_url": "https://ich.unesco.org/en/RL/00647",
+    "category_name": "友爱故事",
+    "category_slug": "lunyu",
+    "slug": "friend-boundaries",
+    "title": "小船可以借我吗？",
+    "subtitle": "May I borrow the boat?",
+    "summary": "小林想借小禾还没做好的木船。小禾现在不想借。先听听两个人的想法，再尝试一种尊重彼此的回应。",
+    "classic": "己所不欲，勿施于人。",
+    "pinyin": "shù",
+    "cover": "/images/round2/friendship-garden-ai-v1.webp",
+    "age_range": "7–12 岁",
+    "theme": "友爱故事",
+    "skills": "品德修养,语言表达,社交礼仪",
+    "source_title": "《论语·颜渊》12.2",
+    "source_url": "https://ctext.org/analects/yan-yuan/zh",
     "views": 121,
     "likes": 8,
     "status": 1,
-    "created_at": "2026-12-07T01:00:00.000Z",
-    "updated_at": "2026-12-07T01:00:00.000Z",
-    "body": "雨水的名字把注意力带向雨。你最近看到过降雨吗？记录雨前雨后的一处变化。",
-    "detail": "雨水的名字把注意力带向雨。你最近看到过降雨吗？记录雨前雨后的一处变化。",
+    "created_at": "2026-12-09T01:00:00.000Z",
+    "updated_at": "2026-12-09T01:00:00.000Z",
+    "body": "小林想借小禾还没做好的木船。小禾现在不想借。先听听两个人的想法，再尝试一种尊重彼此的回应。",
+    "detail": "古句可以启发体谅他人的思考。这是现代借物情境的延伸，不是原文中的故事。拒绝借出自己的物品可以被尊重；失望也可以好好表达。",
     "meta": {
-      "keyword": {
-        "text": "雨水",
-        "pinyin": "yǔ shuǐ",
-        "meaning": {
-     
+      "keyword"
 …（已截断）
 ```
 
@@ -259,7 +242,7 @@ Host: 127.0.0.1:3003
   "data": {
     "list": [
       {
-        "id": 22,
+        "id": 2,
         "category_id": 1,
         "category_name": "山海探险",
         "category_slug": "shanhaijing",
@@ -275,11 +258,11 @@ Host: 127.0.0.1:3003
         "skills": "观察力,自然科普,想象力",
         "source_title": "",
         "source_url": "",
-        "views": 897,
-        "likes": 41,
+        "views": 157,
+        "likes": 21,
         "status": 1,
-        "created_at": "2026-11-16T06:00:00.000Z",
-        "updated_at": "2026-11-16T06:00:00.000Z"
+        "created_at": "2026-12-08T02:00:00.000Z",
+        "updated_at": "2026-12-08T02:00:00.000Z"
       }
     ],
     "total": 1,
@@ -328,7 +311,7 @@ Host: 127.0.0.1:3003
       "username": "小读者",
       "body": "读完这一页，我想去窗边看看真正的树叶。",
       "rating": 4,
-      "created_at": "2026-12-07T03:00:00.000Z"
+      "created_at": "2026-12-09T03:00:00.000Z"
     },
     {
       "id": 2,
@@ -337,7 +320,7 @@ Host: 127.0.0.1:3003
       "username": "小禾",
       "body": "原来神话里的九尾狐不是现实动物，观察的时候要保持距离。",
       "rating": 5,
-      "created_at": "2026-12-06T04:00:00.000Z"
+      "created_at": "2026-12-08T04:00:00.000Z"
     }
   ]
 }
@@ -361,8 +344,8 @@ Host: 127.0.0.1:3003
       "id": "mountains",
       "title": "第一卷 · 走进山海",
       "title_en": "Volume I · Into Shanhai",
-      "subtitle": "青丘九尾狐与汉字里的自然",
-      "subtitle_en": "The Qingqiu fox and nature in Chinese characters",
+      "subtitle": "青丘九尾狐与山林观察",
+      "subtitle_en": "The Qingqiu fox and forest observation",
       "cover": "/images/round2/qingqiu-forest-ai-v1.webp",
       "sort_order": 1
     },
@@ -370,9 +353,9 @@ Host: 127.0.0.1:3003
       "id": "changes",
       "title": "第二卷 · 看见变化",
       "title_en": "Volume II · Notice change",
-      "subtitle": "四季、日影与刻舟求剑里的线索",
-      "subtitle_en": "Clues in seasons, shadows and the boat-and-sword story",
-      "cover": "/images/round2/seasons-garden-ai-v1.webp",
+      "subtitle": "刻舟求剑与身边的线索",
+      "subtitle_en": "The boat-and-sword story and clues around us",
+      "cover": "/images/storybook-refresh/boat-river-ai-v1.webp",
       "sort_order": 2
     },
     {
@@ -381,7 +364,7 @@ Host: 127.0.0.1:3003
       "title_en": "Volume III · Hear each other",
       "subtitle": "中国故事里的体谅、选择与信任",
       "subtitle_en": "Care, choice and trust in Chinese stories",
-      "cover": "/i
+      "cover": "/images/round2/friendship-garden-ai-v1.w
 …（已截断）
 ```
 
@@ -505,7 +488,7 @@ Content-Type: application/json
       "role": "user",
       "status": 1,
       "avatar": "",
-      "created_at": "2026-12-04T00:00:00.000Z"
+      "created_at": "2026-12-06T00:00:00.000Z"
     }
   }
 }
@@ -533,7 +516,7 @@ Host: 127.0.0.1:3003
       "role": "user",
       "status": 1,
       "avatar": "",
-      "created_at": "2026-12-04T00:00:00.000Z"
+      "created_at": "2026-12-06T00:00:00.000Z"
     }
   }
 }
@@ -556,33 +539,31 @@ Host: 127.0.0.1:3003
     {
       "id": 1,
       "category_id": 2,
-      "slug": "yushui",
-      "title": "雨水",
-      "subtitle": "Rain Water",
-      "summary": "雨水的名字把注意力带向雨。你最近看到过降雨吗？记录雨前雨后的一处变化。",
-      "cover": "/images/round2/seasons-garden-ai-v1.webp",
-      "age_range": "4–8 岁",
-      "theme": "四季与节日",
+      "slug": "friend-boundaries",
+      "title": "小船可以借我吗？",
+      "subtitle": "May I borrow the boat?",
+      "summary": "小林想借小禾还没做好的木船。小禾现在不想借。先听听两个人的想法，再尝试一种尊重彼此的回应。",
+      "cover": "/images/round2/friendship-garden-ai-v1.webp",
+      "age_range": "7–12 岁",
+      "theme": "友爱故事",
       "views": 121,
       "likes": 9,
-      "created_at": "2026-12-07T01:00:00.000Z",
-      "category_name": "四季与节日",
-      "category_slug": "jieqi",
-      "favorited_at": "2026-12-07T07:00:00.000Z"
+      "created_at": "2026-12-09T01:00:00.000Z",
+      "category_name": "友爱故事",
+      "category_slug": "lunyu",
+      "favorited_at": "2026-12-09T07:00:00.000Z"
     },
     {
       "id": 3,
-      "category_id": 2,
-      "slug": "chunfen",
-      "title": "春分",
-      "subtitle": "Spring Equinox",
-      "summary": "春分是太阳周年运动中的一个标记，此时全球多地昼夜长度接近。观察你所在地的天亮与天黑。",
-      "cover": "/images/round2/seasons-garden-ai-v1.webp",
-      "age_range": "4–8 岁",
-      "theme": "四季与节日",
-      "views": 194,
-      "likes": 34,
-      "created_at":
+      "category_id": 1,
+      "slug": "bifang-forest",
+      "title": "毕方 · 山林守护者",
+      "subtitle": "Bifang · A forest guardian",
+      "summary": "古籍里的毕方是一种像鹤、只有一只脚的神话鸟。本平台把它创编为山林守护者：它想请你帮忙，让山里的树木和动物安心生活。",
+      "cover": "/images/4.webp",
+      "age_range": "6–10 岁",
+      "theme": "山海探险",
+
 …（已截断）
 ```
 
@@ -649,8 +630,8 @@ Host: 127.0.0.1:3003
       "content_id": 1,
       "text": "我想把九尾狐画成一只安静观察森林的小狐狸，而不是会抓小动物的狐狸。",
       "audio_path": "",
-      "created_at": "2026-12-07T08:00:00.000Z",
-      "content_title": "雨水",
+      "created_at": "2026-12-09T08:00:00.000Z",
+      "content_title": "小船可以借我吗？",
       "url": ""
     },
     {
@@ -659,8 +640,8 @@ Host: 127.0.0.1:3003
       "content_id": 2,
       "text": "立春这天，我在窗边找到一片新叶子，颜色比冬天浅。",
       "audio_path": "",
-      "created_at": "2026-12-06T08:00:00.000Z",
-      "content_title": "惊蛰",
+      "created_at": "2026-12-08T08:00:00.000Z",
+      "content_title": "九尾狐 · 山林观察员",
       "url": ""
     },
     {
@@ -669,8 +650,8 @@ Host: 127.0.0.1:3003
       "content_id": 3,
       "text": "“己所不欲，勿施于人”可以用于借东西：先问一问朋友愿不愿意。",
       "audio_path": "",
-      "created_at": "2026-12-05T08:00:00.000Z",
-      "content_title": "春分",
+      "created_at": "2026-12-07T08:00:00.000Z",
+      "content_title": "毕方 · 山林守护者",
       "url": ""
     }
   ]
@@ -702,7 +683,7 @@ Content-Type: application/json
     "content_id": 1,
     "text": "阶段 2 接口测试笔记",
     "audio_path": "",
-    "created_at": "2026-12-07T06:48:52.829Z",
+    "created_at": "2026-12-09T06:29:31.510Z",
     "url": ""
   }
 }
@@ -743,16 +724,6 @@ Host: 127.0.0.1:3003
   "data": {
     "last7Days": [
       {
-        "date": "2026-12-01",
-        "views": 1,
-        "minutes": 3
-      },
-      {
-        "date": "2026-12-02",
-        "views": 1,
-        "minutes": 3
-      },
-      {
         "date": "2026-12-03",
         "views": 1,
         "minutes": 3
@@ -760,12 +731,12 @@ Host: 127.0.0.1:3003
       {
         "date": "2026-12-04",
         "views": 1,
-        "minutes": 2
+        "minutes": 3
       },
       {
         "date": "2026-12-05",
         "views": 1,
-        "minutes": 2
+        "minutes": 3
       },
       {
         "date": "2026-12-06",
@@ -776,20 +747,30 @@ Host: 127.0.0.1:3003
         "date": "2026-12-07",
         "views": 1,
         "minutes": 2
+      },
+      {
+        "date": "2026-12-08",
+        "views": 1,
+        "minutes": 2
+      },
+      {
+        "date": "2026-12-09",
+        "views": 1,
+        "minutes": 2
       }
     ],
     "totals": {
       "views": 7,
       "minutes": 17,
-      "contents": 7,
+      "contents": 1,
       "favorites": 4,
       "notes": 3,
       "artworks": 5
     },
     "categories": [
       {
-        "name": "四季与节日",
-        "slug": "
+        "name": "山海探险",
+        "slug": "s
 …（已截断）
 ```
 
@@ -841,7 +822,7 @@ Content-Type: application/json
       "role": "admin",
       "status": 1,
       "avatar": "",
-      "created_at": "2026-12-07T00:00:00.000Z"
+      "created_at": "2026-12-09T00:00:00.000Z"
     }
   }
 }
@@ -862,23 +843,18 @@ Host: 127.0.0.1:3003
   "message": "ok",
   "data": {
     "totals": {
-      "contents": 42,
-      "categories": 5,
+      "contents": 11,
+      "categories": 3,
       "users": 5,
-      "comments": 28,
+      "comments": 22,
       "artworks": 5,
-      "views": 28096
+      "views": 3356
     },
     "byCategory": [
       {
         "name": "山海探险",
         "slug": "shanhaijing",
         "count": 3
-      },
-      {
-        "name": "四季与节日",
-        "slug": "jieqi",
-        "count": 26
       },
       {
         "name": "友爱故事",
@@ -889,16 +865,31 @@ Host: 127.0.0.1:3003
         "name": "寓言故事屋",
         "slug": "fables",
         "count": 3
-      },
-      {
-        "name": "有趣的汉字",
-        "slug": "qianziwen",
-        "count": 5
       }
     ],
     "last7Days": [
       {
-        "date": "2026-11-30",
+        "date": "2026-12-02",
+        "users": 0,
+        "comments": 0,
+        "views": 0
+      },
+      {
+        "date": "2026-12-03",
+        "users": 0,
+        "comments": 2,
+        "views": 3
+      },
+      {
+        "date": "2026-12-04",
+        "users": 1,
+        "comments": 2,
+        "views": 3
+      },
+      {
+        "date": "2026-12-05",
+        "users": 0,
+        "com
 …（已截断）
 ```
 
@@ -918,21 +909,21 @@ Host: 127.0.0.1:3003
   "data": {
     "list": [
       {
-        "id": 31,
-        "category_id": 3,
-        "slug": "respect-choice",
-        "title": "朋友的选择 · 尊重意愿",
-        "subtitle": "A friend’s choice · Respect wishes",
-        "summary": "小雨今天不想把新玩具借出去。小伙伴有点失望。你能既理解失望，也尊重小雨的选择吗？",
-        "body": "小雨今天不想把新玩具借出去。小伙伴有点失望。你能既理解失望，也尊重小雨的选择吗？",
-        "detail": "经典原句提供思考的起点，现代校园故事由团队创编。表达礼貌的动作可能不同，关心、尊重和认真沟通可以用适合彼此的方式实践。",
+        "id": 1,
+        "category_id": 2,
+        "slug": "friend-boundaries",
+        "title": "小船可以借我吗？",
+        "subtitle": "May I borrow the boat?",
+        "summary": "小林想借小禾还没做好的木船。小禾现在不想借。先听听两个人的想法，再尝试一种尊重彼此的回应。",
+        "body": "小林想借小禾还没做好的木船。小禾现在不想借。先听听两个人的想法，再尝试一种尊重彼此的回应。",
+        "detail": "古句可以启发体谅他人的思考。这是现代借物情境的延伸，不是原文中的故事。拒绝借出自己的物品可以被尊重；失望也可以好好表达。",
         "classic": "己所不欲，勿施于人。",
-        "pinyin": "rén",
-        "cover": "/images/7.webp",
+        "pinyin": "shù",
+        "cover": "/images/round2/friendship-garden-ai-v1.webp",
         "age_range": "7–12 岁",
         "theme": "友爱故事",
         "skills": "品德修养,语言表达,社交礼仪",
-        "meta_json": "{\"keyword\":{\"text\":\"仁\",\"pinyin\":\"rén\",\"meaning\":{\"zh\":\"关心别人，也考虑别人的感受。\",\"en\":\"Care for others and consider their feelings.\"}},\"question\":{\"zh\":\"朋友说「暂时不想借」，你会怎样回应？\",\"en\":\"How would you respond when a friend does not want to l
+        "meta_json": "{\"keyword\":{\"text\":\"恕\",\"pinyin\":\"shù\",\"meaning\":{\"zh\":\"试着从对方的处境想一想。\",\"en\":\"Try to consider the other person’s situation.\"}},\"question\":{\"zh\":\"你怎样既说出自己的想法，又尊重朋友？\",\"en\":\"How can you express yourself
 …（已截断）
 ```
 
@@ -959,7 +950,7 @@ Host: 127.0.0.1:3003
         "role": "admin",
         "status": 1,
         "avatar": "",
-        "created_at": "2026-12-07T00:00:00.000Z",
+        "created_at": "2026-12-09T00:00:00.000Z",
         "note_count": 0,
         "artwork_count": 0
       },
@@ -971,9 +962,9 @@ Host: 127.0.0.1:3003
         "role": "user",
         "status": 1,
         "avatar": "",
-        "created_at": "2026-12-04T00:00:00.000Z",
+        "created_at": "2026-12-06T00:00:00.000Z",
         "note_count": 3,
-        "artwork_count": 6
+        "artwork_count": 5
       },
       {
         "id": 3,
@@ -983,9 +974,9 @@ Host: 127.0.0.1:3003
         "role": "user",
         "status": 1,
         "avatar": "",
-        "created_at": "2026-12-02T00:00:00.000Z",
+        "created_at": "2026-12-04T00:00:00.000Z",
         "note_count": 0,
-    
+
 …（已截断）
 ```
 
@@ -1005,26 +996,15 @@ Host: 127.0.0.1:3003
   "data": {
     "list": [
       {
-        "id": 28,
-        "content_id": 14,
-        "user_id": 5,
-        "username": "张同学",
-        "body": "刻舟求剑提醒我，情况变了就要换一种方法。",
-        "rating": 4,
-        "status": 1,
-        "created_at": "2026-12-07T04:00:00.000Z",
-        "content_title": "寒露"
-      },
-      {
         "id": 14,
         "content_id": 7,
         "user_id": 4,
         "username": "林老师",
-        "body": "小书童讲得很清楚，我还想问一个关于节气的问题。",
+        "body": "小书童讲得很清楚，我还想问一个关于这个故事的问题。",
         "rating": 5,
         "status": 1,
-        "created_at": "2026-12-07T04:00:00.000Z",
-        "content_title": "芒种"
+        "created_at": "2026-12-09T04:00:00.000Z",
+        "content_title": "每个人有长处 · 互相学习"
       },
       {
         "id": 15,
@@ -1034,11 +1014,20 @@ Host: 127.0.0.1:3003
         "body": "这个任务可以在家里完成，我打算和家人一起做。",
         "rating": 5,
         "status": 1,
-        "created_at": "2026-12-07T03:00:00.000Z",
-        "content_title": "夏至"
+        "created_at": "2026-12-09T03:00:00.000Z",
+        "content_title": "答应的事情 · 诚实守约"
       },
       {
-        "id":
+        "id": 1,
+        "content_id": 1,
+        "user_id": 2,
+        "username": "小读者",
+        "body": "读完这一页，我想去窗边看看真正的树叶。",
+        "rating": 4,
+        "status": 1,
+        "created_at": "2026-12-09T03:00:00.000Z",
+        "content_title": "小船可以借我吗？"
+
 …（已截断）
 ```
 
@@ -1062,7 +1051,7 @@ Content-Type: application/json
   "code": 0,
   "message": "分类已创建",
   "data": {
-    "id": 8,
+    "id": 4,
     "name": "接口测试分类",
     "slug": "test-stage2",
     "description": "阶段 2 测试临时分类",
@@ -1082,7 +1071,7 @@ Content-Type: application/json
 
 {
   "title": "接口测试内容",
-  "category_id": 8
+  "category_id": 4
 }
 ```
 
@@ -1093,9 +1082,9 @@ Content-Type: application/json
   "code": 0,
   "message": "内容已创建",
   "data": {
-    "id": 52,
-    "category_id": 8,
-    "slug": "custom-470304d8",
+    "id": 12,
+    "category_id": 4,
+    "slug": "custom-3fa13fdf",
     "title": "接口测试内容",
     "subtitle": "",
     "summary": "用于验证后台 CRUD",
@@ -1113,8 +1102,8 @@ Content-Type: application/json
     "views": 0,
     "likes": 0,
     "status": 1,
-    "created_at": "2026-12-07T06:48:53.017Z",
-    "updated_at": "2026-12-07T06:48:53.017Z",
+    "created_at": "2026-12-09T06:29:31.760Z",
+    "updated_at": "2026-12-09T06:29:31.760Z",
     "category_name": "接口测试分类",
     "category_slug": "test-stage2",
     "meta": {}
@@ -1125,7 +1114,7 @@ Content-Type: application/json
 ### 30. 后台修改内容
 
 ```http
-PUT /api/admin/contents/52 HTTP/1.1
+PUT /api/admin/contents/12 HTTP/1.1
 Host: 127.0.0.1:3003
 Content-Type: application/json
 
@@ -1141,9 +1130,9 @@ Content-Type: application/json
   "code": 0,
   "message": "内容已更新",
   "data": {
-    "id": 52,
-    "category_id": 8,
-    "slug": "custom-470304d8",
+    "id": 12,
+    "category_id": 4,
+    "slug": "custom-3fa13fdf",
     "title": "接口测试内容（已更新）",
     "subtitle": "",
     "summary": "用于验证后台 CRUD",
@@ -1161,8 +1150,8 @@ Content-Type: application/json
     "views": 0,
     "likes": 0,
     "status": 1,
-    "created_at": "2026-12-07T06:48:53.017Z",
-    "updated_at": "2026-12-07T06:48:53.032Z",
+    "created_at": "2026-12-09T06:29:31.760Z",
+    "updated_at": "2026-12-09T06:29:31.774Z",
     "category_name": "接口测试分类",
     "category_slug": "test-stage2",
     "meta": {}
@@ -1173,7 +1162,7 @@ Content-Type: application/json
 ### 31. 后台删除内容
 
 ```http
-DELETE /api/admin/contents/52 HTTP/1.1
+DELETE /api/admin/contents/12 HTTP/1.1
 Host: 127.0.0.1:3003
 ```
 
@@ -1184,7 +1173,7 @@ Host: 127.0.0.1:3003
   "code": 0,
   "message": "内容已删除",
   "data": {
-    "id": 52
+    "id": 12
   }
 }
 ```
@@ -1192,7 +1181,7 @@ Host: 127.0.0.1:3003
 ### 32. 后台删除测试分类
 
 ```http
-DELETE /api/admin/categories/8 HTTP/1.1
+DELETE /api/admin/categories/4 HTTP/1.1
 Host: 127.0.0.1:3003
 ```
 
@@ -1203,7 +1192,7 @@ Host: 127.0.0.1:3003
   "code": 0,
   "message": "分类已删除",
   "data": {
-    "id": 8
+    "id": 4
   }
 }
 ```

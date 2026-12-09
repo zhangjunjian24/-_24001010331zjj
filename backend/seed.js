@@ -15,26 +15,20 @@ import { volumes, readingPages } from '../shared/readingBook.js'
 
 const ICONS = {
   shanhaijing: 'paw',
-  jieqi: 'leaf',
   lunyu: 'heart',
-  fables: 'book',
-  qianziwen: 'character'
+  fables: 'book'
 }
 
 const AGE_RANGES = {
   shanhaijing: '6–10 岁',
-  jieqi: '4–8 岁',
   lunyu: '7–12 岁',
-  fables: '6–10 岁',
-  qianziwen: '4–8 岁'
+  fables: '6–10 岁'
 }
 
 const SKILLS = {
   shanhaijing: '观察力,自然科普,想象力',
-  jieqi: '节气认知,民俗体验,自然观察',
   lunyu: '品德修养,语言表达,社交礼仪',
-  fables: '阅读理解,成语积累,思辨能力',
-  qianziwen: '识字,朗读,文化启蒙'
+  fables: '阅读理解,成语积累,思辨能力'
 }
 
 const FALLBACK_COVER = '/images/round2/mountain-hero-ai-v1.webp'
@@ -205,7 +199,7 @@ export function zhangSeedDatabase({ reset = false, ifEmpty = false, quiet = fals
       '我喜欢“己所不欲，勿施于人”这句话，也想试着尊重朋友的选择。',
       '刻舟求剑提醒我，情况变了就要换一种方法。',
       '我把这一页的想法画下来了，准备带到画坊继续创作。',
-      '小书童讲得很清楚，我还想问一个关于节气的问题。',
+      '小书童讲得很清楚，我还想问一个关于这个故事的问题。',
       '这个任务可以在家里完成，我打算和家人一起做。',
       '读完之后，我更想了解古人是怎样记录山川的。'
     ]
@@ -265,10 +259,11 @@ export function zhangSeedDatabase({ reset = false, ifEmpty = false, quiet = fals
     const insertLearning = db.prepare(
       'INSERT INTO zhang_learning (user_id, action, page, title, content_id, duration_ms, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
     )
+    const foxContentId = contentIds[units.findIndex((unit) => unit.id === 'fox-observe')] || null
     const learningPages = [
       ['index.html', '首页'],
       ['list.html', '全部课程'],
-      ['detail.html?id=1', '九尾狐 · 山林观察员'],
+      ['detail.html?id=' + foxContentId, '九尾狐 · 山林观察员'],
       ['reading.html', '发现之书'],
       ['studio.html', '奇幻画坊']
     ]
@@ -276,12 +271,13 @@ export function zhangSeedDatabase({ reset = false, ifEmpty = false, quiet = fals
     for (let day = 0; day < 7; day += 1) {
       learners.forEach((username, learnerIndex) => {
         const [page, title] = learningPages[(day + learnerIndex) % learningPages.length]
+        const contentId = page.startsWith('detail.html?id=') ? Number(page.split('=').pop()) : null
         insertLearning.run(
           userIds.get(username),
           'page_view',
           page,
           title,
-          contentIds[(day + learnerIndex) % contentIds.length] || null,
+          Number.isFinite(contentId) ? contentId : null,
           90000 + day * 18000 + learnerIndex * 26000,
           zhangIsoDaysAgo(day, 9 + learnerIndex)
         )

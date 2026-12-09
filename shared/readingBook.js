@@ -1,8 +1,8 @@
 const bi = (zh, en) => ({ zh, en })
 export const bookVersion = 1
 export const volumes = [
-  { id:'mountains', title:bi('第一卷 · 走进山海','Volume I · Into Shanhai'), subtitle:bi('青丘九尾狐与汉字里的自然','The Qingqiu fox and nature in Chinese characters'), image:'/images/round2/qingqiu-forest-ai-v1.webp', modules:['shanhaijing','qianziwen'] },
-  { id:'changes', title:bi('第二卷 · 看见变化','Volume II · Notice change'), subtitle:bi('四季、日影与刻舟求剑里的线索','Clues in seasons, shadows and the boat-and-sword story'), image:'/images/round2/seasons-garden-ai-v1.webp', modules:['jieqi','fables'] },
+  { id:'mountains', title:bi('第一卷 · 走进山海','Volume I · Into Shanhai'), subtitle:bi('青丘九尾狐与山林观察','The Qingqiu fox and forest observation'), image:'/images/round2/qingqiu-forest-ai-v1.webp', modules:['shanhaijing'] },
+  { id:'changes', title:bi('第二卷 · 看见变化','Volume II · Notice change'), subtitle:bi('刻舟求剑与身边的线索','The boat-and-sword story and clues around us'), image:'/images/storybook-refresh/boat-river-ai-v1.webp', modules:['fables'] },
   { id:'voices', title:bi('第三卷 · 听见彼此','Volume III · Hear each other'), subtitle:bi('中国故事里的体谅、选择与信任','Care, choice and trust in Chinese stories'), image:'/images/round2/friendship-garden-ai-v1.webp', modules:['lunyu'] },
   { id:'creation', title:bi('创作与收尾','Create & look back'), image:'/images/round2/mountain-hero-ai-v1.webp', modules:[] },
 ]
@@ -14,9 +14,6 @@ export const readingPages = [
   page('sources','mountains','哪些特点来自原句，哪些来自插画？','Which details come from the text or the picture?','fox-observe','fox',2),
   page('field-guide','mountains','做一张自己的山海图鉴','Make your own Shanhai field guide','fox-observe','fox',3),
   page('to-changes','mountains','故事怎样展开想象？','How does a story open our imagination?','','transition'),
-  page('garden','changes','世界变化时，我们怎样观察？','How can we notice a changing world?','lichun','seasons','garden'),
-  page('shadow','changes','太阳升高，影子会怎样？','A higher sun. What about the shadow?','lichun','seasons','shadow'),
-  page('nature','changes','模型发现与身边的自然','Model findings and nature near me','lichun','seasons','observation'),
   page('boat','changes','船走了，记号还管用吗？','The boat moved. Does the mark still help?','keZhouQiuJian','boat','stage'),
   page('boat-words','changes','记号失效之后','When the mark stops helping','keZhouQiuJian','boat','explanation'),
   page('to-voices','changes','两条线索，怎样帮助判断？','How do clues help us judge?','','transition'),

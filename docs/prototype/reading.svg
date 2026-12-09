@@ -27,24 +27,24 @@
   <rect class="paper" x="80" y="150" width="280" height="640" rx="18"/>
   <text class="t h3" x="104" y="188">选择一卷</text>
   <rect class="jade" x="104" y="208" width="232" height="76" rx="12"/>
-  <text class="t white b" x="124" y="238">第一卷 · 走进山海</text><text class="t white s" x="124" y="262">九尾狐 / 汉字 / 古籍</text>
+  <text class="t white b" x="124" y="238">第一卷 · 走进山海</text><text class="t white s" x="124" y="262">九尾狐 / 山林观察</text>
   <rect class="dash" x="104" y="296" width="232" height="76" rx="12"/>
-  <text class="t b" x="124" y="326">第二卷 · 看见变化</text><text class="t muted s" x="124" y="350">节气 / 日影 / 寓言</text>
+  <text class="t b" x="124" y="326">第二卷 · 看见变化</text><text class="t muted s" x="124" y="350">刻舟求剑 / 寓言</text>
   <rect class="dash" x="104" y="384" width="232" height="76" rx="12"/>
-  <text class="t b" x="124" y="414">第三卷 · 听见彼此</text><text class="t muted s" x="124" y="438">论语 / 生活实践</text>
+  <text class="t b" x="124" y="414">第三卷 · 听见彼此</text><text class="t muted s" x="124" y="438">论语 / 借船故事</text>
   <rect class="dash" x="104" y="472" width="232" height="76" rx="12"/>
   <text class="t b" x="124" y="502">创作与收尾</text><text class="t muted s" x="124" y="526">画坊 / 读者留言 / 我的书</text>
 
   <text class="t h3" x="104" y="600">阅读进度</text>
   <rect fill="#e7dcc3" x="104" y="616" width="232" height="10" rx="5"/>
   <rect class="jade" x="104" y="616" width="150" height="10" rx="5"/>
-  <text class="t muted s" x="104" y="650">已读 12 / 22 页</text>
+  <text class="t muted s" x="104" y="650">已读 12 / 19 页</text>
   <rect class="btn" x="104" y="676" width="232" height="40" rx="20"/><text class="t white s" x="158" y="701">导出阅读档案</text>
 
   <!-- 右侧书页 -->
   <rect class="paper" x="400" y="150" width="960" height="640" rx="18"/>
   <line class="line" x1="880" y1="180" x2="880" y2="760"/>
-  <text class="t muted s" x="440" y="200">第一卷 · 第 4 页 / 22</text>
+  <text class="t muted s" x="440" y="200">第一卷 · 第 4 页 / 19</text>
   <text class="t h1" x="440" y="258">到青丘，</text>
   <text class="t h1" x="440" y="304">找三条线索</text>
   <text class="t muted b" x="440" y="348">古书写了九尾狐的哪些特点？</text>
