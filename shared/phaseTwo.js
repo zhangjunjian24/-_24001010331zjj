@@ -55,57 +55,34 @@ export const friendshipChoices = [
   { id: 'later', text: p('你想什么时候再谈借船的事？现在不方便也没关系。', 'When could we talk about borrowing it? It is okay if now is not a good time.'), reply: p('小禾：等我做完再商量吧。我现在还不能答应。', 'Xiaohe: Let’s talk when I finish. I cannot promise yet.'), why: p('你说出了借船的愿望，也留给小禾再次选择的空间。体谅朋友，不等于替朋友答应。', 'You shared your wish to borrow and left Xiaohe room to decide again. Caring does not mean deciding for a friend.') },
   { id: 'feelings', text: p('我有点失望，因为很想试试。不过我会等你愿意。', 'I feel disappointed because I wanted to try it. I will wait until you want to share.'), reply: p('小禾：谢谢你告诉我。我还是想先做好，但我们可以一起看看图纸。', 'Xiaohe: Thanks for telling me. I still want to finish it first, but we can look at the plan together.'), why: p('你没有藏起失望，也没有把自己的愿望强加给小禾。体谅别人，也可以说出自己的感受。', 'You did not hide your disappointment or force your wish on Xiaohe. You can consider others and express your feelings too.') },
 ]
-export const tanzaniaFriendshipChoices = [
-  { id: 'return', text: p('我现在不想继续去海里，请先带我回岸边。', 'I do not want to go farther into the sea. Please take me back to shore.'), reply: p('Kima 回到岸边，安全地爬上树。', 'Kima returns to shore and climbs safely into the tree.'), why: p('先离开让自己不安的情境，再决定下一步，是一种保护自己的办法。', 'Leaving a situation that feels unsafe before deciding what to do next can help protect you.') },
-  { id: 'ask', text: p('你刚才说要带我去做什么？请把真实的原因告诉我。', 'What did you really want to take me there for? Please tell me honestly.'), reply: p('Kima 听见了 Papa 的真实打算，决定先回到安全的岸边。', 'Kima hears Papa’s real plan and decides to return to the safety of the shore.'), why: p('你先问清楚发生了什么，也保留了自己决定是否继续的空间。', 'You asked what was happening and kept the choice about what to do next.') },
-  { id: 'pause', text: p('我先回到树上。等我觉得安全了，再决定要不要继续谈。', 'I will go back to the tree first. I can decide whether to talk more when I feel safe.'), reply: p('Kima 回到树上，和 Papa 拉开了一段安全距离。', 'Kima returns to the tree and keeps a safe distance from Papa.'), why: p('先停下来、照顾自己的安全，再考虑怎样沟通，也是一种回应。', 'Pausing to take care of your safety before deciding how to communicate is also a response.') },
-]
 export const freshSolar = () => ({ selected: 'lichun', altitude: 45, experiments: [], journals: {}, savedSignatures: {} })
-export const freshFriend = () => ({ page: 0, track: 'china', trackPages: {china:0,tanzania:0}, tracksVisited: [], openedPages: {china:[],tanzania:[]}, seen: [], choice: '', text: '', savedSignature: '', tanzania: { seen: [], choice: '', text: '', savedSignature: '' }, comparison: { similar: '', different: '', savedSignature: '' } })
+export const freshFriend = () => ({ page: 0, track: 'china', trackPages: {china:0}, tracksVisited: [], openedPages: {china:[]}, seen: [], choice: '', text: '', savedSignature: '' })
 export const freshBoat = () => ({ dropped: false, position: 180, moved: false, probes: [], text: '', savedSignature: '' })
 export function shadowLength(altitude, height = 70) { return height / Math.tan(Math.min(75, Math.max(15, Number(altitude) || 45)) * Math.PI / 180) }
 export function boatCoordinates(position) { return { boat: Math.max(180, Math.min(680, Number(position) || 180)), sword: 180 } }
 export function solarReady(d) { const j = d.journals[d.selected]; return d.experiments.includes(d.selected) && !!j?.observation?.trim() && !!j?.comparison?.trim() }
 export function friendReady(d) { return ['lin', 'he'].every(id => d.seen.includes(id)) && friendshipChoices.some(c => c.id === d.choice) && !!d.text.trim() }
-export function tanzaniaFriendReady(d) { return ['kima', 'papa'].every(id => d.seen.includes(id)) && tanzaniaFriendshipChoices.some(c => c.id === d.choice) && !!d.text.trim() }
 export function restoreFriend(raw) {
   const state = freshFriend()
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return state
-  const restoreLine = (value, people, choices) => {
-    if (!value || typeof value !== 'object' || Array.isArray(value)) return { ...state.tanzania }
-    return {
-      seen: [...new Set((Array.isArray(value.seen) ? value.seen : []).filter(id => people.includes(id)))],
-      choice: choices.some(choice => choice.id === value.choice) ? value.choice : '',
-      text: typeof value.text === 'string' ? value.text : '',
-      savedSignature: typeof value.savedSignature === 'string' ? value.savedSignature : '',
-    }
-  }
   const legacyVisited = ['page','seen','choice','text','savedSignature'].some(key => Object.hasOwn(raw, key)) ? ['china'] : []
-  const visited = [...new Set((Array.isArray(raw.tracksVisited) ? raw.tracksVisited : legacyVisited).filter(id => ['china', 'tanzania'].includes(id)))]
-  const track = raw.track === 'tanzania' ? 'tanzania' : 'china'
+  const visited = [...new Set((Array.isArray(raw.tracksVisited) ? raw.tracksVisited : legacyVisited).filter(id => id === 'china'))]
   const legacyPage = Number.isInteger(raw.page) && raw.page >= 0 && raw.page < 4 ? raw.page : 0
   const rawTrackPages = raw.trackPages && typeof raw.trackPages === 'object' && !Array.isArray(raw.trackPages) ? raw.trackPages : {}
-  const trackPages = Object.fromEntries(['china','tanzania'].map(id => [id,Number.isInteger(rawTrackPages[id]) && rawTrackPages[id] >= 0 && rawTrackPages[id] < 4 ? rawTrackPages[id] : id === track ? legacyPage : 0]))
-  const comparison = raw.comparison && typeof raw.comparison === 'object' && !Array.isArray(raw.comparison) ? raw.comparison : {}
+  const page = Number.isInteger(rawTrackPages.china) && rawTrackPages.china >= 0 && rawTrackPages.china < 4 ? rawTrackPages.china : legacyPage
   const audio=value=>value&&typeof value.noteId==='string'&&value.noteId.length>0&&value.noteId.length<=100&&typeof value.path==='string'&&/^\/uploads\/audio\/[a-zA-Z0-9-]+\.(webm|ogg|mp4|wav)$/.test(value.path)?{audio:{noteId:value.noteId,path:value.path}}:{}
   return {
     ...state,
-    page: trackPages[track],
-    track,
-    trackPages,
+    page,
+    track: 'china',
+    trackPages: {china: page},
     tracksVisited: visited,
-    openedPages: Object.fromEntries(['china','tanzania'].map(track => [track,[...new Set((Array.isArray(raw.openedPages?.[track]) ? raw.openedPages[track] : []).filter(index => Number.isInteger(index) && index >= 0 && index < 4))]])),
+    openedPages: {china: [...new Set((Array.isArray(raw.openedPages?.china) ? raw.openedPages.china : []).filter(index => Number.isInteger(index) && index >= 0 && index < 4))]},
     seen: [...new Set((Array.isArray(raw.seen) ? raw.seen : []).filter(id => ['lin', 'he'].includes(id)))],
     choice: friendshipChoices.some(choice => choice.id === raw.choice) ? raw.choice : '',
     text: typeof raw.text === 'string' ? raw.text : '',
     savedSignature: typeof raw.savedSignature === 'string' ? raw.savedSignature : '',
     ...audio(raw.audio),
-    tanzania: {...restoreLine(raw.tanzania, ['kima', 'papa'], tanzaniaFriendshipChoices),...audio(raw.tanzania?.audio)},
-    comparison: {
-      similar: typeof comparison.similar === 'string' ? comparison.similar : '',
-      different: typeof comparison.different === 'string' ? comparison.different : '',
-      savedSignature: typeof comparison.savedSignature === 'string' ? comparison.savedSignature : '',
-    },
   }
 }
 export function boatReady(d) { return d.dropped && d.moved && ['mark', 'river'].every(id => d.probes.includes(id)) && !!d.text.trim() }

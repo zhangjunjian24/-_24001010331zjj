@@ -231,7 +231,7 @@ async function zhangLoadOverview() {
 }
 
 /* ============================================================
-   4. 七条探索路线
+   4. 探索路线
    ============================================================ */
 // 每条路线使用一张代表图；未单独指定的路线使用默认总览图。
 const ZHANG_ROUTE_IMAGES = {
@@ -239,9 +239,7 @@ const ZHANG_ROUTE_IMAGES = {
   jieqi: 'images/round2/seasons-garden-ai-v1.webp',
   lunyu: 'images/round2/friendship-garden-ai-v1.webp',
   fables: 'images/26.webp',
-  qianziwen: 'images/38.webp',
-  dizigui: 'images/round3/garden-summer-ai-v1.webp',
-  'stone-corridor': 'images/round2/exploration-atlas-ai-v1.webp'
+  qianziwen: 'images/38.webp'
 }
 
 const ZHANG_ROUTE_DEFAULT_IMAGE = 'images/round2/exploration-atlas-ai-v1.webp'

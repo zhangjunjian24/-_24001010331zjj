@@ -21,7 +21,7 @@
 | `profile.svg` | `profile.html` | 个人信息卡、分区标签、学习图表、最近记录 |
 | `reading.svg` | `reading.html` | 左侧卷目录、右侧书页、翻页与进度 |
 | `studio.svg` | `studio.html` | 画笔工具栏、Canvas 画布、AI 底图与保存面板 |
-| `about.svg` | `about.html` | 项目介绍、七条路线、文化来源、FAQ |
+| `about.svg` | `about.html` | 项目介绍、五条路线、文化来源、FAQ |
 | `admin-dashboard.svg` | `admin/dashboard.html` | 后台侧栏、统计卡、ECharts 图表、评论表格 |
 
 `gallery.html` 与 `notes.html` 沿用 `list.svg` / `profile.svg` 的卡片与列表信息结构，不单独绘制。

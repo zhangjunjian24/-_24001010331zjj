@@ -22,13 +22,13 @@ const zhangReadingState = {
 
 const ZHANG_READING_PROMPTS = {
   mountain: '「山」字有三座并排的山峰。你见过哪一座山？可以写下它的名字，或画一个「山」的形状。',
-  'to-changes': '从山海走向四季：接下来的两则故事，会让我们练习观察身边的变化。',
-  'to-voices': '从变化走向彼此：接下来的两则故事，会让我们练习倾听与回应。',
+  'to-changes': '从山海走向四季：接下来的故事，会让我们练习观察身边的变化。',
+  'to-voices': '从变化走向彼此：接下来的借船故事，会让我们练习倾听与回应。',
   inspiration: '选一个你最想留下的发现：可以是一句话、一个画面，或一个还想追问的问题。',
   studio: '把刚才选中的发现画成一页。可以手绘，也可以请 AI 生成一张底图。',
   reader: '画面之外，你还想对读者说什么？写一句作品说明，让它和画一起留下来。',
   'my-book': '翻一翻你标记过的书页和写下的发现，看看这本书已经长成什么样子。',
-  next: '下一次好奇，想从哪里开始？从七条路线里选一个，或问小书童一个问题。'
+  next: '下一次好奇，想从哪里开始？从五条路线里选一个，或问小书童一个问题。'
 }
 
 const ZHANG_READING_KIND = {
@@ -38,7 +38,7 @@ const ZHANG_READING_KIND = {
   shadow: '日影模型',
   boat: '船与剑',
   friend: '朋友故事',
-  practice: '生活实践',
+  practice: '故事回顾',
   transition: '过渡',
   inspiration: '选一个发现',
   studio: '画一页',

@@ -44,7 +44,7 @@
 
   <!-- 首屏 -->
   <text class="t red s" x="80" y="160">SHANHAI EXPLORERS · 儿童传统文化学习</text>
-  <text class="t h1" x="80" y="220">两地故事，</text>
+  <text class="t h1" x="80" y="220">山海故事，</text>
   <text class="t h1" x="80" y="266">你的<text class="jade">发现</text>。</text>
   <text class="t muted b" x="80" y="306">读古书里的线索，看身边的变化，听不同的想法。</text>
   <text class="t muted b" x="80" y="328">再把一个发现，画成属于自己的一页。</text>
@@ -95,7 +95,7 @@
 
   <!-- 课程推荐 -->
   <text class="t red s" x="80" y="1130">开始阅读</text>
-  <text class="t h2" x="80" y="1162">七条路线，总有一条适合今天的好奇</text>
+  <text class="t h2" x="80" y="1162">五条路线，总有一条适合今天的好奇</text>
   <rect class="paper" x="80" y="1180" width="400" height="70" rx="12"/>
   <rect class="paper" x="520" y="1180" width="400" height="70" rx="12"/>
   <rect class="paper" x="960" y="1180" width="400" height="70" rx="12"/>

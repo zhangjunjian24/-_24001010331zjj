@@ -27,7 +27,7 @@
   <!-- 页面标题 -->
   <text class="t muted s" x="80" y="146">首页 / 全部课程</text>
   <text class="t red s" x="80" y="178">EXPLORE · 探索路线</text>
-  <text class="t h1" x="80" y="224">七条路线，</text>
+  <text class="t h1" x="80" y="224">五条路线，</text>
   <text class="t h1" x="80" y="266">从一个问题开始</text>
   <text class="t muted b" x="80" y="300">按分类筛选，或输入“九尾狐”“节气”“守株待兔”等关键词。</text>
 
@@ -46,8 +46,6 @@
   <rect class="paper" x="426" y="416" width="100" height="34" rx="17"/><text class="t muted s" x="454" y="438">友爱故事</text>
   <rect class="paper" x="538" y="416" width="110" height="34" rx="17"/><text class="t muted s" x="564" y="438">寓言故事屋</text>
   <rect class="paper" x="660" y="416" width="110" height="34" rx="17"/><text class="t muted s" x="686" y="438">有趣的汉字</text>
-  <rect class="paper" x="782" y="416" width="110" height="34" rx="17"/><text class="t muted s" x="808" y="438">生活小实践</text>
-  <rect class="paper" x="904" y="416" width="110" height="34" rx="17"/><text class="t muted s" x="930" y="438">神石长廊</text>
   <text class="t muted s" x="80" y="480">最近搜索：九尾狐　节气　守株待兔　清空</text>
 
   <!-- 课程卡片 3 × 2 -->

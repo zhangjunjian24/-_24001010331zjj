@@ -18,9 +18,7 @@ const ICONS = {
   jieqi: 'leaf',
   lunyu: 'heart',
   fables: 'book',
-  qianziwen: 'character',
-  dizigui: 'home',
-  'stone-corridor': 'archive'
+  qianziwen: 'character'
 }
 
 const AGE_RANGES = {
@@ -28,9 +26,7 @@ const AGE_RANGES = {
   jieqi: '4–8 岁',
   lunyu: '7–12 岁',
   fables: '6–10 岁',
-  qianziwen: '4–8 岁',
-  dizigui: '4–8 岁',
-  'stone-corridor': '7–12 岁'
+  qianziwen: '4–8 岁'
 }
 
 const SKILLS = {
@@ -38,9 +34,7 @@ const SKILLS = {
   jieqi: '节气认知,民俗体验,自然观察',
   lunyu: '品德修养,语言表达,社交礼仪',
   fables: '阅读理解,成语积累,思辨能力',
-  qianziwen: '识字,朗读,文化启蒙',
-  dizigui: '品德启蒙,家庭礼仪,好习惯',
-  'stone-corridor': '资料检索,证据意识,文化理解'
+  qianziwen: '识字,朗读,文化启蒙'
 }
 
 const FALLBACK_COVER = '/images/round2/mountain-hero-ai-v1.webp'
@@ -258,12 +252,11 @@ export function zhangSeedDatabase({ reset = false, ifEmpty = false, quiet = fals
       'INSERT INTO zhang_artworks (user_id, title, prompt, image_path, kind, likes, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
     )
     const artworks = [
-      ['我的九尾狐伙伴', '青丘森林里一只安静的小狐狸', '/images/round5/voices-drawing-ai-v1.webp', 'handdraw', 12],
-      ['会说话的小船', '一艘在河上旅行的小木船', '/images/round5/voices-boat-ai-v1.webp', 'aigc', 9],
-      ['山谷里的回声', '青绿山水之间传来回声', '/images/round5/voices-drawing-ai-v2.webp', 'aigc', 18],
-      ['读信的孩子', '一个坐在窗前读信的孩子', '/images/storybook-refresh/reader-paper-ai-v1.webp', 'handdraw', 7],
-      ['河边的树', '小河旁的一棵树和一只小鸟', '/images/storybook-refresh/boat-river-ai-v1.webp', 'aigc', 15],
-      ['兔子门前的线索', '雪地里的脚印和一间小房子', '/images/storybook-refresh/hare-house-outside-ai-v1.webp', 'handdraw', 11]
+      ['山海同桌', '两个孩子在木桌旁展示山峰与海浪的画', '/images/round5/voices-drawing-ai-v1.webp', 'aigc', 12],
+      ['一起造小船', '孩子们在院子里看一只木船模型', '/images/round5/voices-boat-ai-v1.webp', 'aigc', 9],
+      ['九尾狐伙伴', '青丘山间的九尾狐插画', '/images/31.webp', 'handdraw', 18],
+      ['一页空白', '画纸、毛笔与彩色铅笔的静物', '/images/storybook-refresh/reader-paper-ai-v1.webp', 'handdraw', 7],
+      ['湖山远望', '青绿山水与湖岸柳树', '/images/storybook-refresh/boat-river-ai-v1.webp', 'aigc', 15]
     ]
     artworks.forEach(([title, prompt, imagePath, kind, likes], index) => {
       insertArtwork.run(demoId, title, prompt, imagePath, kind, likes, 1, zhangIsoDaysAgo(index, 17))

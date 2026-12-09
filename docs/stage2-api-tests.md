@@ -83,10 +83,10 @@ Host: 127.0.0.1:3003
   "code": 0,
   "message": "ok",
   "data": {
-    "contents": 51,
-    "categories": 7,
+    "contents": 42,
+    "categories": 5,
     "readingPages": 22,
-    "artworks": 6,
+    "artworks": 5,
     "users": 5,
     "comments": 28
   }
@@ -361,8 +361,8 @@ Host: 127.0.0.1:3003
       "id": "mountains",
       "title": "第一卷 · 走进山海",
       "title_en": "Volume I · Into Shanhai",
-      "subtitle": "青丘九尾狐与会说话的故事动物",
-      "subtitle_en": "The Qingqiu fox and speaking story animals",
+      "subtitle": "青丘九尾狐与汉字里的自然",
+      "subtitle_en": "The Qingqiu fox and nature in Chinese characters",
       "cover": "/images/round2/qingqiu-forest-ai-v1.webp",
       "sort_order": 1
     },
@@ -370,8 +370,8 @@ Host: 127.0.0.1:3003
       "id": "changes",
       "title": "第二卷 · 看见变化",
       "title_en": "Volume II · Notice change",
-      "subtitle": "四季、日影、船剑与兔子门前的线索",
-      "subtitle_en": "Seasons, shadows, a boat mark and clues at a hare’s door",
+      "subtitle": "四季、日影与刻舟求剑里的线索",
+      "subtitle_en": "Clues in seasons, shadows and the boat-and-sword story",
       "cover": "/images/round2/seasons-garden-ai-v1.webp",
       "sort_order": 2
     },
@@ -379,8 +379,8 @@ Host: 127.0.0.1:3003
       "id": "voices",
       "title": "第三卷 · 听见彼此",
       "title_en": "Volume III · Hear each other",
-      "subtitle": "中国与坦桑尼亚故事里的体谅、选择与信任",
-      "subtitle_en": "Care, choice and trust in Chinese and Tanzanian stories",
+      "subtitle": "中国故事里的体谅、选择与信任",
+      "subtitle_en": "Care, choice and trust in Chinese stories",
       "cover": "/i
 …（已截断）
 ```
@@ -784,7 +784,7 @@ Host: 127.0.0.1:3003
       "contents": 7,
       "favorites": 4,
       "notes": 3,
-      "artworks": 6
+      "artworks": 5
     },
     "categories": [
       {
@@ -862,11 +862,11 @@ Host: 127.0.0.1:3003
   "message": "ok",
   "data": {
     "totals": {
-      "contents": 51,
-      "categories": 7,
+      "contents": 42,
+      "categories": 5,
       "users": 5,
       "comments": 28,
-      "artworks": 6,
+      "artworks": 5,
       "views": 28096
     },
     "byCategory": [
@@ -893,16 +893,6 @@ Host: 127.0.0.1:3003
       {
         "name": "有趣的汉字",
         "slug": "qianziwen",
-        "count": 5
-      },
-      {
-        "name": "生活小实践",
-        "slug": "dizigui",
-        "count": 4
-      },
-      {
-        "name": "神石长廊",
-        "slug": "stone-corridor",
         "count": 5
       }
     ],
