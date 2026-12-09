@@ -68,8 +68,8 @@ project/
 │   ├── index.js / list.js / detail.js ...
 │   └── vendor/echarts.min.js  # 本地 ECharts
 ├── images/                    # 本地图片与 icons.svg
-├── fonts/                     # 本地字体（如使用）
-├── data/                      # 路径 A 的种子数据/导出 JSON
+├── shared/                    # 课程与阅读内容源（生成种子数据）
+├── database/                  # SQLite 数据库导出 SQL
 ├── backend/
 │   ├── server.js              # Express 入口
 │   ├── db.js                  # SQLite 连接与初始化

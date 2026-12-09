@@ -87,9 +87,9 @@ SQLite 数据库（backend/data/zhangjunjian.db）
 ├── css/zhangjunjian.css       # 全站唯一外部样式表
 ├── js/                        # 公共脚本、页面脚本、echarts 本地文件
 ├── images/                    # 本地图片与自绘 SVG 图标
-├── fonts/                     # 本地字体（如使用）
-├── data/                      # 种子数据 / 导出 JSON
 ├── backend/                   # Express + SQLite
+├── database/                  # SQLite 数据库导出 SQL
+├── shared/                    # 课程与阅读内容源（生成种子数据）
 ├── docs/                      # 阶段文档、接口文档、数据库文档、原型稿
 ├── agents.md                  # 项目规则
 └── README.md
@@ -97,7 +97,7 @@ SQLite 数据库（backend/data/zhangjunjian.db）
 
 ## 六、本地运行步骤
 
-> 当前处于阶段 1（选题与规划）。后端与页面脚本将在阶段 2、3 完成后按以下步骤运行；阶段 1 的文档与原型可直接查看。
+> 当前处于阶段 2（数据与接口设计）。后端、SQLite 数据库与接口测试已可运行；前台页面脚本将在阶段 3 完成后按以下步骤访问。
 
 ### 1. 环境要求
 
@@ -134,7 +134,17 @@ npm start
 
 后台入口：<http://localhost:3003/admin/login.html>
 
-### 5. 演示账号
+### 5. 接口测试与数据库导出
+
+```bash
+# 另开一个终端，确认服务已启动
+npm run test:api
+
+# 重新导出 database/zhangjunjian.sql
+npm run export:db
+```
+
+### 6. 演示账号
 
 | 角色 | 用户名 | 密码 | 说明 |
 | --- | --- | --- | --- |
@@ -175,8 +185,10 @@ npm start
 | 阶段 1 选题说明 | `docs/stage1-topic.md` |
 | 阶段 1 页面清单 | `docs/stage1-pages.md` |
 | 原创原型稿 | `docs/prototype/` |
-| 接口文档 | `docs/24001010331-张钧健-interface.md`（阶段 2） |
-| 数据库文档 | `docs/24001010331-张钧健-database.md`（阶段 2） |
+| 接口文档 | `docs/24001010331-张钧健-interface.md` |
+| 数据库文档 | `docs/24001010331-张钧健-database.md` |
+| 接口测试记录 | `docs/stage2-api-tests.md` |
+| 数据库导出 | `database/zhangjunjian.sql` |
 | 提示词记录 | `docs/24001010331-张钧健-prompt.md`（阶段 5） |
 | 项目报告 | `docs/24001010331-张钧健-report.docx`（阶段 7） |
 
@@ -184,8 +196,8 @@ npm start
 
 | 阶段 | 状态 | 提交 |
 | --- | --- | --- |
-| 1 选题与规划 | 待检查 | 第 1 次 |
-| 2 数据与接口设计 | 未开始 | 第 2 次 |
+| 1 选题与规划 | 已提交 `bdfd0f8` | 第 1 次 |
+| 2 数据与接口设计 | 待检查 | 第 2 次 |
 | 3 前台页面开发 | 未开始 | 第 3 次 |
 | 4 登录注册与后台管理 | 未开始 | 第 4 次 |
 | 5 AI 辅助开发与 LLM 调用 | 未开始 | 第 5 次 |

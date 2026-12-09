@@ -1,0 +1,28 @@
+{
+  "name": "shanhai-explorers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "童游山海：万里有回声 —— 儿童中华优秀传统文化沉浸式学习网站（原生 HTML/CSS/JS + Express + SQLite）",
+  "author": "张钧健 <24001010331>",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "db:init": "node backend/seed.js --reset",
+    "db:seed": "node backend/seed.js",
+    "test:api": "node backend/test-api.mjs",
+    "export:db": "node backend/export.js"
+  },
+  "dependencies": {
+    "axios": "^1.17.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "echarts": "^5.6.0",
+    "express": "^5.2.1",
+    "multer": "^2.1.1"
+  }
+}
