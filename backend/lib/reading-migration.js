@@ -3,7 +3,7 @@
   姓名：张钧健
   学号：24001010331
   时间：2026-12-13
-  说明：旧阅读表添加内容字段并补齐空数据，幂等执行，保留ID和非空编辑内容。
+  说明：旧阅读表补齐内容，移除撤销页并重排，保留其余页与非空编辑内容。
 */
 import { zhangReadingContents } from '../../shared/reading-content.js'
 import { readingPages as zhangReadingPages } from '../../shared/readingBook.js'
@@ -34,7 +34,7 @@ export function zhangMigrateReading(zhangDb) {
       if (!zhangContent || !Array.isArray(zhangContent.paragraphs)) continue
       zhangContent.paragraphs = zhangContent.paragraphs.map(zhangText => zhangCorrections.get(zhangText) || zhangText)
       zhangContent.action = zhangCorrections.get(zhangContent.action) || zhangContent.action
-      if (zhangRow.id === 'sources' && zhangContent.goal === zhangReadingContents.sources.goal && !zhangContent.image) {
+      if (zhangRow.id === 'sources' && zhangContent.goal === zhangReadingContents.sources.goal) {
         zhangContent.image = zhangReadingContents.sources.image
         zhangContent.imageAlt = zhangReadingContents.sources.imageAlt
       }
@@ -42,6 +42,9 @@ export function zhangMigrateReading(zhangDb) {
       const zhangJson = JSON.stringify(zhangContent)
       if (zhangJson !== zhangRow.content_json) zhangSave.run(zhangJson, zhangRow.id)
     }
+    zhangDb.exec("DELETE FROM zhang_reading_pages WHERE id IN ('forest', 'to-changes')")
+    const zhangSort = zhangDb.prepare('UPDATE zhang_reading_pages SET sort_order = ? WHERE id = ?')
+    zhangReadingPages.forEach((zhangPage, zhangIndex) => zhangSort.run(zhangIndex + 1, zhangPage.id))
     zhangDb.exec('RELEASE zhang_reading_migration')
   } catch (zhangError) {
     zhangDb.exec('ROLLBACK TO zhang_reading_migration')

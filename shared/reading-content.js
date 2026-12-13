@@ -3,7 +3,7 @@
   姓名：张钧健
   学号：24001010331
   时间：2026-12-13
-  说明：19页专属正文和活动，经种子与兼容迁移写入SQLite。
+  说明：17页专属正文和活动，经种子与兼容迁移写入SQLite。
 */
 import { analectsLines as zhangAnalectsLines } from './thirdVolume.js'
 
@@ -21,17 +21,13 @@ export const zhangReadingContents = {
     '看看「山」三个竖起的部分：像不像高低不同的山峰？文字可以帮助我们把看到的形状留下来。',
     '这是现代识字观察活动。你可以说说见过的山，也可以只观察书中的图，不必外出寻找。'
   ], { quote: '山', gloss: '山 · shān：表示山。这里观察字形与山峰的相似之处。', image: '/images/storybook-refresh/mountain-peaks-ai-v1.webp', imageAlt: '层叠山峰的现代插画', label: '现代识字活动', tasks: ['看看三个竖起部分的高低', '用手指在桌面描一个山字'], prompt: '哪一笔最像山峰？', action: '描一个山形，再解释。' }),
-  forest: zhangPageContent('scene', '先观察，再提出问题', [
-    '翻开青丘画卷：层叠的山、蜿蜒的小路和多尾狐狸出现在眼前。先慢慢看，不急着给细节下结论。',
-    '找颜色变化、重复形状和想问的问题。插画展开想象，不能单凭它证明真实动物的样子。'
-  ], { image: '/images/round2/qingqiu-forest-ai-v1.webp', imageAlt: '青丘森林的现代想象插画', label: '神话想象 · 现代插画', source: ZHANG_SHANHAI_SOURCE, tasks: ['找颜色变化和重复形状', '提出一个问题'], prompt: '我看到……还想问……', action: '指出线索，说一个问题。' }),
   'old-text': zhangPageContent('classic', '用原句核对特点', [
     '「其状如狐」说形状像狐狸，「而九尾」说有九条尾巴。先找原句直接写出的特点，再看插画。',
     '这是古人的神话想象，可以作为阅读材料，不能当作现代野生动物调查记录。'
   ], { quote: '有兽焉，其状如狐而九尾。', gloss: '状：样子。如：像。九尾：九条尾巴。', label: '神话想象 · 原句节选', source: ZHANG_SHANHAI_SOURCE, tasks: ['找到原句里的「狐」', '解释「九尾」'], prompt: '原句直接告诉我……', action: '用原句支持判断。' }),
   sources: zhangPageContent('compare', '区分文字证据与插画创作', [
     '把「原句写到了」和「画家补充了」分开。图中既可能有文字线索，也可能有画家设计的颜色、姿势和环境。'
-  ], { image: '/images/round2/qingqiu-forest-ai-v1.webp', imageAlt: '青丘森林的现代想象插画，供对照文字与画面', label: '来源辨认', source: ZHANG_SHANHAI_SOURCE, columns: [
+  ], { image: '/images/round2/nine-tailed-fox-ai-v1.webp', imageAlt: 'Nine-tailed fox illustration for comparing text and image', label: '来源辨认', source: ZHANG_SHANHAI_SOURCE, columns: [
     { title: '古籍文字', text: '节选写形状像狐狸、有九条尾巴，没有说明画面的具体颜色和姿势。' },
     { title: '现代插画', text: '画家可以设计姿势、配色和背景，不能全说成古籍记载。' }
   ], choices: [
@@ -42,10 +38,6 @@ export const zhangReadingContents = {
     '画图鉴时，写下形象特点、证据来源和自己的设计。标明原句、插画或我的创作，让别人读懂。',
     '现实观察可用窗外叶子或已有照片，与神话形象分别记录。'
   ], { label: '现代创作活动', source: ZHANG_SHANHAI_SOURCE, safety: ZHANG_SAFE, tasks: ['选原句里的特点', '描述自己的设计', '分别标明来源'], prompt: '特点……来源……设计……', action: '去画坊画图鉴，补上来源说明。', link: { page: 'studio.html', label: '制作我的图鉴' } }),
-  'to-changes': zhangPageContent('scene', '带着证据意识进入寓言', [
-    '刚才把原句与插画分开了。现在带着找线索的眼睛，来到前行的小船上。',
-    '旅客用船边记号记住物品落点。记号跟着船走后，还表示原来的地方吗？先预测，下一卷检验。'
-  ], { image: '/images/storybook-refresh/boat-river-ai-v1.webp', imageAlt: '河面小船的故事插画', label: '现代导读 · 通往寓言', source: ZHANG_BOAT_SOURCE, safety: '只做纸面推想，不去河边实验。远离危险、告知可信赖的大人。', tasks: ['回想一个文字线索', '预测船移动后的变化'], prompt: '我预测……准备这样核对……', action: '留下预测，进入第二卷。' }),
   boat: zhangPageContent('scene', '追踪船、剑与记号', [
     '剑落水，旅客在船边刻记号。船继续前行，记号随船走，剑却没有随船移动。',
     '到岸后仍按记号找剑，会有什么问题？把船在动与剑留在原处一起想。'

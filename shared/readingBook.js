@@ -9,11 +9,9 @@ export const volumes = [
 const page = (id,volume,title,en,unitId='',kind='reading',part=null) => ({id,volume,title:bi(title,en),unitId,kind,part})
 export const readingPages = [
   page('mountain','mountains','「山」字，哪里像山峰？','Which parts of 山 resemble the peaks?'),
-  page('forest','mountains','到青丘，找三条线索','Find three clues in Qingqiu','fox-observe','fox',0),
   page('old-text','mountains','古书写了九尾狐的哪些特点？','Which fox features does the text describe?','fox-observe','fox',1),
   page('sources','mountains','哪些特点来自原句，哪些来自插画？','Which details come from the text or the picture?','fox-observe','fox',2),
   page('field-guide','mountains','做一张自己的山海图鉴','Make your own Shanhai field guide','fox-observe','fox',3),
-  page('to-changes','mountains','故事怎样展开想象？','How does a story open our imagination?','','transition'),
   page('boat','changes','船走了，记号还管用吗？','The boat moved. Does the mark still help?','keZhouQiuJian','boat','stage'),
   page('boat-words','changes','记号失效之后','When the mark stops helping','keZhouQiuJian','boat','explanation'),
   page('to-voices','changes','两条线索，怎样帮助判断？','How do clues help us judge?','','transition'),

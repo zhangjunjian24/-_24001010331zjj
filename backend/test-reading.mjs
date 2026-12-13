@@ -2,7 +2,7 @@
   文件：backend/test-reading.mjs
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-09
+  时间：2026-12-13
   说明：阅读数据、旧表兼容迁移、幂等、导出重建和真实接口专项，不写演示库。
 */
 import assert from 'node:assert/strict'
@@ -32,13 +32,16 @@ export async function zhangTestReading(zhangBase, zhangDb, zhangRunRoot) {
   assert.equal(zhangResponse.status, 200)
   assert.equal(zhangJson.code, 0)
   const zhangPages = zhangJson.data
-  await zhangCheck('19页、4卷、5类模板与稳定标识', () => {
-    assert.equal(zhangPages.length, 19)
-    assert.equal(new Set(zhangPages.map(zhangPage => zhangPage.id)).size, 19)
+  await zhangCheck('17页、4卷、5类模板与稳定标识', async () => {
+    assert.equal(zhangPages.length, 17)
+    assert.equal(new Set(zhangPages.map(zhangPage => zhangPage.id)).size, 17)
     assert.equal(new Set(zhangPages.map(zhangPage => zhangPage.volume_id)).size, 4)
     assert.equal(new Set(zhangPages.map(zhangPage => zhangPage.content.type)).size, 5)
     assert.deepEqual(zhangPages.map(zhangPage => zhangPage.id), zhangPageSources.map(zhangPage => zhangPage.id))
-    assert.equal(zhangPages.find(zhangPage => zhangPage.id === 'forest').part, '0')
+    assert.deepEqual(zhangPages.map(zhangPage => zhangPage.sort_order), zhangPages.map((zhangPage, zhangIndex) => zhangIndex + 1))
+    assert.ok(!zhangPages.some(zhangPage => ['forest', 'to-changes'].includes(zhangPage.id)))
+    assert.equal(zhangPages.find(zhangPage => zhangPage.id === 'sources').content.image, '/images/round2/nine-tailed-fox-ai-v1.webp')
+    assert.equal((await (await fetch(zhangBase + '/api/reading/pages?volume=mountains')).json()).data.length, 4)
   })
   for (const zhangPage of zhangPages) {
     await zhangCheck('专属内容与课程引用 ' + zhangPage.id, async () => {
@@ -60,7 +63,7 @@ export async function zhangTestReading(zhangBase, zhangDb, zhangRunRoot) {
     })
   }
   await zhangCheck('正文不重复，按卷筛选顺序正确', async () => {
-    assert.equal(new Set(zhangPages.map(zhangPage => zhangPage.content.paragraphs.join(''))).size, 19)
+    assert.equal(new Set(zhangPages.map(zhangPage => zhangPage.content.paragraphs.join(''))).size, 17)
     const zhangFiltered = await (await fetch(zhangBase + '/api/reading/pages?volume=voices')).json()
     assert.equal(zhangFiltered.data.length, 5)
     assert.ok(zhangFiltered.data.every(zhangPage => zhangPage.volume_id === 'voices'))
@@ -73,18 +76,22 @@ export async function zhangTestReading(zhangBase, zhangDb, zhangRunRoot) {
     if (zhangLegacyDb.prepare('PRAGMA table_info(zhang_reading_pages)').all().some(zhangColumn => zhangColumn.name === 'content_json')) {
       zhangLegacyDb.exec('ALTER TABLE zhang_reading_pages DROP COLUMN content_json')
     }
+    zhangLegacyDb.exec("INSERT INTO zhang_reading_pages (id, volume_id, title, unit_id, kind, part, sort_order) VALUES ('forest', 'mountains', 'old', 'fox-observe', 'fox', '0', 98), ('to-changes', 'mountains', 'old', '', 'transition', '', 99)")
     const zhangNotesBefore = JSON.stringify(zhangLegacyDb.prepare('SELECT * FROM zhang_notes ORDER BY id').all())
     const zhangCoursesBefore = JSON.stringify(zhangLegacyDb.prepare('SELECT * FROM zhang_contents ORDER BY id').all())
-    await zhangCheck('旧表升级补内容与part=0，不改课程和笔记', () => {
+    await zhangCheck('旧表升级补内容并删除撤销页，不改课程和笔记', () => {
       zhangMigrateReading(zhangLegacyDb)
-      assert.equal(zhangLegacyDb.prepare("SELECT COUNT(*) AS total FROM zhang_reading_pages WHERE content_json <> '{}'").get().total, 19)
-      assert.equal(zhangLegacyDb.prepare('SELECT part FROM zhang_reading_pages WHERE id=?').get('forest').part, '0')
+      assert.equal(zhangLegacyDb.prepare("SELECT COUNT(*) AS total FROM zhang_reading_pages WHERE content_json <> '{}'").get().total, 17)
+      assert.equal(zhangLegacyDb.prepare('SELECT COUNT(*) AS total FROM zhang_reading_pages WHERE id IN (?, ?)').get('forest', 'to-changes').total, 0)
+      zhangLegacyDb.prepare('UPDATE zhang_reading_pages SET content_json=? WHERE id=?').run(JSON.stringify({ ...zhangReadingContents.sources, image: '/images/round2/qingqiu-forest-ai-v1.webp' }), 'sources')
+      zhangMigrateReading(zhangLegacyDb)
+      assert.equal(JSON.parse(zhangLegacyDb.prepare('SELECT content_json FROM zhang_reading_pages WHERE id=?').get('sources').content_json).image, '/images/round2/nine-tailed-fox-ai-v1.webp')
       assert.equal(JSON.stringify(zhangLegacyDb.prepare('SELECT * FROM zhang_notes ORDER BY id').all()), zhangNotesBefore)
       assert.equal(JSON.stringify(zhangLegacyDb.prepare('SELECT * FROM zhang_contents ORDER BY id').all()), zhangCoursesBefore)
       assert.equal(zhangLegacyDb.prepare('PRAGMA foreign_key_check').all().length, 0)
     })
     await zhangCheck('反复迁移幂等且保留非空定制内容', () => {
-      zhangLegacyDb.prepare('UPDATE zhang_reading_pages SET content_json=? WHERE id=?').run('{"custom":"已有内容"}', 'forest')
+      zhangLegacyDb.prepare('UPDATE zhang_reading_pages SET content_json=? WHERE id=?').run('{"custom":"existing"}', 'boat')
       const zhangBefore = JSON.stringify(zhangLegacyDb.prepare('SELECT * FROM zhang_reading_pages ORDER BY id').all())
       zhangMigrateReading(zhangLegacyDb)
       zhangMigrateReading(zhangLegacyDb)
@@ -98,7 +105,7 @@ export async function zhangTestReading(zhangBase, zhangDb, zhangRunRoot) {
     zhangInitSchema()
     assert.equal(JSON.stringify(zhangDb.prepare('SELECT * FROM zhang_reading_pages ORDER BY id').all()), zhangBefore)
   })
-  await zhangCheck('导出SQL可独立重建19页完整内容与外键', async () => {
+  await zhangCheck('导出SQL可独立重建17页完整内容与外键', async () => {
     const zhangExport = path.resolve(zhangRunRoot, 'reading-export.sql')
     const zhangChild = spawn(process.execPath, ['backend/export.js'], { env: { ...process.env, ZHANG_EXPORT_PATH: zhangExport }, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] })
     let zhangErrorText = ''
@@ -108,7 +115,7 @@ export async function zhangTestReading(zhangBase, zhangDb, zhangRunRoot) {
     const zhangRebuilt = new DatabaseSync(':memory:')
     try {
       zhangRebuilt.exec(readFileSync(zhangExport, 'utf8'))
-      assert.equal(zhangRebuilt.prepare('SELECT COUNT(*) AS total FROM zhang_reading_pages').get().total, 19)
+      assert.equal(zhangRebuilt.prepare('SELECT COUNT(*) AS total FROM zhang_reading_pages').get().total, 17)
       assert.equal(zhangRebuilt.prepare('PRAGMA foreign_key_check').all().length, 0)
       assert.deepEqual(zhangRebuilt.prepare('SELECT content_json FROM zhang_reading_pages ORDER BY id').all(), zhangDb.prepare('SELECT content_json FROM zhang_reading_pages ORDER BY id').all())
     } finally { zhangRebuilt.close() }

@@ -6,7 +6,6 @@ export const readingHints={
  'old-text':b('在原句里找出形态与尾巴数量的依据，不用插画代替原文。','Look for written clues about shape and tail count. Keep the picture separate from the text.'),
  sources:b('对照原句与插画：九尾来自文字，毛色来自插画设计。现实观察建议可另行回看。','Compare the passage and picture: nine tails come from the words; fur color comes from the illustration. Real observation advice is optional.'),
  'field-guide':b('保留有原文依据的特征，再加自己的颜色和说明；现实观察可以以后补。','Keep features supported by the text, then add your own color and thought. Real observation can wait.'),
- 'to-changes':b('回看九尾狐的文字与画法，记录一条自己的发现，再开启第二卷。没有保存也能继续。','Review the words and pictures of the fox, keep one discovery if you wish, then open Volume II. Saving is optional.'),
  boat:b('先让剑落下，再移动船，比较船上记号和岸边参照物的找法。','Drop the sword, move the boat, and compare searching by the boat mark and the riverside landmark.'),
  'boat-words':b('比较船、记号和剑的位置，用自己的话解释两种找法。','Compare the positions of the boat, mark and sword. Explain the two search methods in your own words.'),
  'to-voices':b('模型发现与现实观察分开回顾。接下来听听中国故事里的角色怎样表达需要、作出选择。','Review model findings and real observations separately. Next, hear how characters in the Chinese story express needs and make choices.'),
