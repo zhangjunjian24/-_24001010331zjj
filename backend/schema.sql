@@ -2,7 +2,7 @@
 -- 文件：backend/schema.sql
 -- 姓名：张钧健
 -- 学号：24001010331
--- 时间：2026-12-07
+-- 时间：2026-12-11
 -- 说明：童游山海 SQLite 建表脚本（路径 A）。按本文件顺序执行即可重建数据库。
 -- ============================================================
 
@@ -143,6 +143,7 @@ CREATE TABLE IF NOT EXISTS zhang_reading_pages (
   unit_id TEXT NOT NULL DEFAULT '',
   kind TEXT NOT NULL DEFAULT 'reading',
   part TEXT NOT NULL DEFAULT '',
+  content_json TEXT NOT NULL DEFAULT '{}',
   sort_order INTEGER NOT NULL DEFAULT 0,
   FOREIGN KEY (volume_id) REFERENCES zhang_reading_volumes(id) ON DELETE CASCADE
 );

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  文件：docs/prototype/review.html
+  姓名：张钧健
+  学号：24001010331
+  时间：2026-12-09
+  说明：步骤 06 本地原型审阅入口，可单稿查看和并排比较，不修改实际页面。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原型审阅 · 童游山海</title>
+  <link rel="stylesheet" href="../../css/zhangjunjian.css">
+</head>
+<body>
+  <header class="zhang-wrap zhang-section">
+    <span class="zhang-kicker">步骤 06 · 待本人审阅</span>
+    <h1 class="zhang-title">每个页面，有自己的任务和结构。</h1>
+    <p class="zhang-subtitle">16 张 SVG 原型。保留统一品牌，调整内容顺序、区域比例和操作方式。当前网站尚未按这些稿件改版，AI 绘图仍为待办。</p>
+    <p>先看画廊、笔记和个人中心，再比较登录与注册、三条路线详情、五类书页。小屏会单列展示比较稿，可点击“打开完整 SVG”放大查看。</p>
+    <a class="zhang-btn zhang-btn--ghost" href="revision-spec.md">查看详细设计说明</a>
+  </header>
+  <main class="zhang-wrap">
+    <section aria-labelledby="zhangReviewHeading">
+      <h2 id="zhangReviewHeading" class="zhang-title zhang-title--sm">查看与比较</h2>
+      <div class="zhang-toolbar">
+        <div class="zhang-field"><label for="zhangReviewSelectA">主稿</label><select class="zhang-select" id="zhangReviewSelectA"></select></div>
+        <label class="zhang-check"><input type="checkbox" id="zhangReviewCompare" checked>并排比较</label>
+        <div class="zhang-field" id="zhangReviewSecondField"><label for="zhangReviewSelectB">比较稿</label><select class="zhang-select" id="zhangReviewSelectB"></select></div>
+      </div>
+      <p id="zhangReviewStatus" role="status" class="zhang-help"></p>
+      <div id="zhangReviewPanes" class="zhang-grid zhang-grid--2">
+        <article class="zhang-card" id="zhangReviewPaneA"></article>
+        <article class="zhang-card" id="zhangReviewPaneB"></article>
+      </div>
+    </section>
+    <section class="zhang-section" aria-labelledby="zhangReviewIndex">
+      <h2 id="zhangReviewIndex" class="zhang-title zhang-title--sm">全部原型</h2>
+      <div class="zhang-grid" id="zhangReviewCards"></div>
+    </section>
+    <noscript><p>可直接进入 revision 文件夹，逐个打开 SVG；说明见 revision-spec.md。</p></noscript>
+  </main>
+  <footer class="zhang-wrap zhang-section"><p>张钧健 · 24001010331 · 原创结构原型 · 2026-12-09。SVG 中的数据和文案为示例，实际数据通过接口读取。</p></footer>
+  <script src="revision-data.js"></script>
+  <script src="review-controls.js"></script>
+</body>
+</html>

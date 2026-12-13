@@ -15,6 +15,7 @@
     "db:init": "node backend/seed.js --reset",
     "db:seed": "node backend/seed.js",
     "test:api": "node backend/test-api.mjs",
+    "test:isolated": "node backend/test-isolated.mjs",
     "export:db": "node backend/export.js"
   },
   "dependencies": {

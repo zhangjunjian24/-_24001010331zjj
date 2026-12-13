@@ -1,8 +1,14 @@
 # 原创原型稿说明
 
-> 姓名：张钧健　学号：24001010331　时间：2026-12-07
+> 姓名：张钧健　学号：24001010331　时间：2026-12-09
 >
 > 对应指导书「页面相似度」评分项：本项目选择 **原创原型路径**，不还原任何已有商业网站。
+
+## 本轮审阅入口（步骤 06）
+
+请用浏览器直接打开 [review.html](review.html)：16 张新 SVG 可单稿查看、并排比较。详细方案见 [revision-spec.md](revision-spec.md)，执行记录见 [步骤06说明](../step06-prototypes.md)。revision/ 为本轮待审稿，revision-manifest.json / revision-data.js 为清单，review-controls.js 为交互脚本。复用全站唯一 CSS，没有 CDN 或在线资源。
+
+新稿分别设计画廊和笔记，登录、注册分开，新增三类路线详情、五类阅读书页与窄屏代表稿。当前只完成原型，实际页面改版将在审阅后按步骤07—13进行。既有根层SVG保留为阶段1历史资料；以下原型清单与实现顺序描述属于历史版本，以本轮详细方案为后续开发依据，不能把历史稿和新稿混作最终实现证明。
 
 ## 1. 为什么选择原创原型
 
@@ -24,7 +30,7 @@
 | `about.svg` | `about.html` | 项目介绍、三条路线、文化来源、FAQ |
 | `admin-dashboard.svg` | `admin/dashboard.html` | 后台侧栏、统计卡、ECharts 图表、评论表格 |
 
-`gallery.html` 与 `notes.html` 沿用 `list.svg` / `profile.svg` 的卡片与列表信息结构，不单独绘制。
+阶段1时 `gallery.html` 与 `notes.html` 沿用卡片/列表信息结构。步骤06已为两页分别新增 revision/gallery.svg 和 revision/notes.svg；不再以复用历史稿代替独立原型。
 
 ## 3. 视觉规范
 

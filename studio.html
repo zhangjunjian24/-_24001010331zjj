@@ -3,7 +3,7 @@
   文件：studio.html
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：奇幻画坊页面。Canvas 手绘、笔刷/橡皮/撤销、AI 底图、保存作品与下载 PNG。
 -->
 <html lang="zh-CN">
@@ -58,11 +58,20 @@
       </div>
     </section>
 
-    <section class="zhang-section zhang-section--tight">
+    <section class="zhang-section zhang-section--tight zhang-studio-workspace-section">
       <div class="zhang-wrap">
+        <div class="zhang-studio-toolbar" aria-label="作品操作">
+          <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangUndo">撤销</button>
+          <button class="zhang-btn zhang-btn--danger zhang-btn--sm" type="button" id="zhangClear">清空</button>
+          <span class="zhang-studio-toolbar-spacer"></span>
+          <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangDownloadArtwork">下载 PNG</button>
+          <button class="zhang-btn zhang-btn--sm" type="button" id="zhangSaveArtwork">保存作品</button>
+        </div>
         <div class="zhang-studio-layout">
-          <div>
-            <div class="zhang-studio-tools">
+          <aside class="zhang-studio-palette">
+            <details class="zhang-studio-panel" open>
+              <summary>画具</summary>
+              <div class="zhang-studio-tools">
               <div class="zhang-row" id="zhangSwatches" style="gap:6px" aria-label="画笔颜色">
                 <button class="zhang-swatch is-active" type="button" data-color="#1d2a26" style="background:#1d2a26" aria-label="墨色"></button>
                 <button class="zhang-swatch" type="button" data-color="#1f5c4a" style="background:#1f5c4a" aria-label="青绿"></button>
@@ -77,9 +86,10 @@
               </label>
               <button class="zhang-btn zhang-btn--soft zhang-btn--sm" type="button" id="zhangBrushMode">画笔</button>
               <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangEraserMode">橡皮</button>
-              <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangUndo">撤销</button>
-              <button class="zhang-btn zhang-btn--danger zhang-btn--sm" type="button" id="zhangClear">清空</button>
-            </div>
+              </div>
+            </details>
+          </aside>
+          <div class="zhang-studio-canvas-column">
             <div class="zhang-canvas-shell">
               <canvas id="zhangStudioCanvas" width="900" height="600" aria-label="绘画画布"></canvas>
             </div>
@@ -94,18 +104,22 @@
           </div>
 
           <aside class="zhang-studio-side">
-            <div class="zhang-side-card">
-              <h3>AI 底图</h3>
-              <p class="zhang-help" style="margin-bottom:10px">描述你想画的伙伴或场景，生成一张可以继续画的底图。</p>
+            <details class="zhang-side-card zhang-studio-panel" open>
+              <summary>AI 底图</summary>
+              <div class="zhang-studio-panel-body">
+              <p class="zhang-help" style="margin-bottom:10px">绘图模型暂未接入；当前可以手绘、保存和下载。文字小书童可以帮你整理创作想法。</p>
+              <label for="zhangAiPrompt">底图描述（绘图接入后可用）</label>
               <textarea class="zhang-textarea" id="zhangAiPrompt" maxlength="300" style="min-height:84px" placeholder="例如：一只住在青丘森林里的小狐狸，青绿色山水，儿童绘本风格"></textarea>
-              <button class="zhang-btn zhang-btn--sm" type="button" id="zhangGenerateImage" style="width:100%;margin-top:10px">
+              <button class="zhang-btn zhang-btn--sm" type="button" id="zhangGenerateImage" style="width:100%;margin-top:10px" disabled>
                 <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-sparkles"></use></svg>生成底图
               </button>
-              <p class="zhang-help" style="margin-top:8px" id="zhangAiStatus">生成需要 10–30 秒；失败时仍可手绘。</p>
-            </div>
+              <p class="zhang-help" style="margin-top:8px" id="zhangAiStatus" role="status">绘图模型尚未接入，仍可正常手绘。</p>
+              </div>
+            </details>
 
-            <div class="zhang-side-card">
-              <h3>保存作品</h3>
+            <details class="zhang-side-card zhang-studio-panel" open>
+              <summary>作品信息</summary>
+              <div class="zhang-studio-panel-body">
               <div class="zhang-field">
                 <label for="zhangArtworkTitle">作品名</label>
                 <input class="zhang-input" id="zhangArtworkTitle" maxlength="60" placeholder="给我的山海伙伴起个名字">
@@ -115,12 +129,14 @@
                 <textarea class="zhang-textarea" id="zhangArtworkIdea" maxlength="500" style="min-height:72px" placeholder="说说你的灵感来自哪一页…"></textarea>
               </div>
               <div class="zhang-row" style="gap:8px">
-                <button class="zhang-btn zhang-btn--sm" type="button" id="zhangSaveArtwork">保存到画廊</button>
-                <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangDownloadArtwork">下载 PNG</button>
+                <p class="zhang-help">登录后保存的作品会出现在个人中心和画廊。</p>
               </div>
-            </div>
+              </div>
+            </details>
 
-            <div class="zhang-side-card">
+            <details class="zhang-side-card zhang-studio-panel">
+              <summary>我的作品</summary>
+              <div class="zhang-studio-panel-body">
               <div class="zhang-row zhang-between" style="margin-bottom:12px">
                 <h3 style="margin:0">我的作品</h3>
                 <a class="zhang-text-link zhang-small" href="gallery.html">全部 <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
@@ -128,7 +144,8 @@
               <div id="zhangMyArtworks" class="zhang-side-list">
                 <p class="zhang-muted zhang-small">登录后可以保存并查看自己的作品。</p>
               </div>
-            </div>
+              </div>
+            </details>
           </aside>
         </div>
       </div>

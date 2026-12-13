@@ -3,7 +3,7 @@
   文件：list.html
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-09
   说明：栏目/列表页（二级页面）。分类筛选、关键词搜索、排序、视图切换与分页，数据来自列表接口。
 -->
 <html lang="zh-CN">
@@ -46,25 +46,49 @@
     </div>
   </header>
 
-  <main>
-    <section class="zhang-page-head">
-      <div class="zhang-wrap">
+  <main class="zhang-catalog zhang-wrap">
         <nav class="zhang-breadcrumb" aria-label="面包屑">
-          <a href="index.html">首页</a><span>/</span><span>全部课程</span>
+          <a href="index.html">首页</a><span>/</span><a href="list.html">全部课程</a><span>/</span><span id="zhangCrumbCurrent">全部课程</span>
         </nav>
-        <span class="zhang-kicker">EXPLORE · 探索路线</span>
-        <h1 class="zhang-title">三条路线，<br>从一个问题开始</h1>
-        <p class="zhang-subtitle">按分类筛选，或输入“九尾狐”“刻舟求剑”“守株待兔”等关键词，找到适合今天的好奇。</p>
-      </div>
-    </section>
-
-    <section class="zhang-section zhang-section--tight">
-      <div class="zhang-wrap">
-        <div class="zhang-toolbar">
+    <div class="zhang-catalog-layout">
+      <aside class="zhang-catalog-sidebar" aria-label="课程筛选">
+        <button class="zhang-catalog-toggle" id="zhangRouteToggle" type="button" aria-expanded="true" aria-controls="zhangRoutePanel">
+          <span>探索路线 · <strong id="zhangRouteCurrent">全部课程</strong></span>
+          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg>
+        </button>
+        <div id="zhangRoutePanel">
+          <h2 class="zhang-catalog-label">选择一条路线</h2>
+          <div class="zhang-catalog-routes" id="zhangCategoryTabs" role="group" aria-label="路线筛选"></div>
+          <p class="zhang-help" id="zhangCategoryStatus" role="status"></p>
+          <button class="zhang-text-link" id="zhangRetryCategories" type="button" hidden>重试加载路线</button>
+          <div class="zhang-history" id="zhangHistory"></div>
+          <a class="zhang-catalog-reading" href="reading.html">
+            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-book"></use></svg>
+            <span>想慢慢读？<strong>翻开发现之书 →</strong></span>
+          </a>
+        </div>
+      </aside>
+      <section class="zhang-catalog-results" aria-labelledby="zhangPageTitle">
+        <div class="zhang-catalog-heading">
+          <div>
+        <span class="zhang-kicker" id="zhangPageKicker">EXPLORE · 探索路线</span>
+        <h1 class="zhang-title" id="zhangPageTitle">课程目录</h1>
+        <p class="zhang-subtitle" id="zhangPageSubtitle">按分类筛选，或输入“九尾狐”“刻舟求剑”“守株待兔”等关键词，找到适合今天的好奇。</p>
+          </div>
+        <!-- 路线主题印章：选择具体路线时显示，让三个入口拥有不同的气质。 -->
+        <div class="zhang-route-seal" id="zhangRouteSeal" aria-hidden="true" hidden>
+          <span class="zhang-route-seal-char" id="zhangRouteSealChar">山</span>
+          <span class="zhang-route-seal-label" id="zhangRouteSealLabel">山海图鉴</span>
+        </div>
+        </div>
+        <div class="zhang-toolbar zhang-catalog-toolbar">
           <form id="zhangListSearch" class="zhang-input-wrap" role="search">
+            <label class="zhang-sr-only" for="zhangListKeyword">搜索课程</label>
             <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
-            <input class="zhang-input" id="zhangListKeyword" name="kw" maxlength="40" placeholder="搜索故事、成语或寓言…" autocomplete="off" aria-label="搜索课程">
+            <input class="zhang-input" id="zhangListKeyword" name="kw" maxlength="40" placeholder="搜索故事、成语或寓言…" autocomplete="off">
+            <button class="zhang-catalog-search-btn" type="submit">搜索</button>
           </form>
+          <label class="zhang-sr-only" for="zhangSort">排序方式</label>
           <select class="zhang-select" id="zhangSort" aria-label="排序方式">
             <option value="new">最新发布</option>
             <option value="hot">最多阅读</option>
@@ -81,17 +105,14 @@
           </div>
         </div>
 
-        <div class="zhang-tabs" id="zhangCategoryTabs" role="tablist" aria-label="课程分类"></div>
-        <div class="zhang-history" id="zhangHistory"></div>
-
         <div class="zhang-result-meta">
-          <span id="zhangResultMeta">正在加载课程…</span>
+          <span id="zhangResultMeta" role="status" aria-live="polite">正在加载课程…</span>
           <span class="zhang-row" style="gap:8px">
             <span class="zhang-tag zhang-tag--gold" id="zhangActiveFilter">全部课程</span>
           </span>
         </div>
 
-        <div class="zhang-grid" id="zhangCourseGrid" aria-live="polite">
+        <div class="zhang-grid" id="zhangCourseGrid" aria-busy="true">
           <div class="zhang-skeleton"></div>
           <div class="zhang-skeleton"></div>
           <div class="zhang-skeleton"></div>
@@ -101,8 +122,8 @@
         </div>
 
         <nav class="zhang-pagination" id="zhangPagination" aria-label="分页"></nav>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="zhang-footer">

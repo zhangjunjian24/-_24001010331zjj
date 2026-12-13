@@ -3,7 +3,7 @@
   文件：notes.html
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：发现笔记页面。支持文字与录音记录、检索、编辑、删除，并关联具体故事。
 -->
 <html lang="zh-CN">
@@ -47,7 +47,7 @@
   </header>
 
   <main>
-    <section class="zhang-page-head">
+    <section class="zhang-page-head zhang-notes-head">
       <div class="zhang-wrap">
         <nav class="zhang-breadcrumb" aria-label="面包屑">
           <a href="index.html">首页</a><span>/</span><span>发现笔记</span>
@@ -60,10 +60,25 @@
 
     <section class="zhang-section zhang-section--tight">
       <div class="zhang-wrap">
-        <div class="zhang-grid zhang-grid--2" style="align-items:start">
-          <div class="zhang-panel">
+        <div class="zhang-notes-workspace">
+          <aside class="zhang-notes-index zhang-panel">
+            <div class="zhang-panel-head"><h2>笔记索引</h2><button class="zhang-btn zhang-btn--sm" type="button" id="zhangNewNote">新建</button></div>
+            <div class="zhang-tabs zhang-notes-index-tabs" id="zhangNoteTabs" role="tablist" aria-label="笔记类型">
+              <button class="zhang-tab is-active" type="button" data-kind="">全部</button><button class="zhang-tab" type="button" data-kind="text">文字</button><button class="zhang-tab" type="button" data-kind="audio">录音</button>
+            </div>
+            <label class="zhang-small" for="zhangNoteDate">日期</label>
+            <input class="zhang-input" type="date" id="zhangNoteDate">
+            <label class="zhang-small" for="zhangNoteSearch">搜索</label>
+            <input class="zhang-input" id="zhangNoteSearch" maxlength="40" placeholder="搜索内容或课程" autocomplete="off" aria-label="搜索笔记">
+            <p class="zhang-help" id="zhangNoteIndexStatus">按类型、日期和关键词查看记录。</p>
+          </aside>
+          <section class="zhang-panel zhang-notes-list-panel">
+            <div class="zhang-panel-head"><h2>记录列表</h2><span class="zhang-small zhang-muted" id="zhangNoteCount">—</span></div>
+            <div id="zhangNoteList" style="margin-top:16px"><p class="zhang-loading"><span class="zhang-spinner"></span>正在加载笔记…</p></div>
+          </section>
+          <div class="zhang-panel zhang-notes-editor">
             <div class="zhang-panel-head">
-              <h2>录一段或写一段</h2>
+              <h2 id="zhangNoteEditorTitle">新建记录</h2>
               <span class="zhang-recorder-status">
                 <span class="zhang-rec-dot" id="zhangRecDot"></span>
                 <span id="zhangRecStatus">准备就绪</span>
@@ -99,27 +114,7 @@
                 <button class="zhang-btn" type="button" id="zhangSaveNote" style="margin-top:6px">保存笔记</button>
               </div>
             </div>
-          </div>
-
-          <div class="zhang-panel">
-            <div class="zhang-panel-head">
-              <h2>我的发现笔记</h2>
-              <span class="zhang-small zhang-muted" id="zhangNoteCount">—</span>
-            </div>
-            <div class="zhang-toolbar" style="margin-top:0">
-              <div class="zhang-input-wrap" style="flex:1 1 200px">
-                <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
-                <input class="zhang-input" id="zhangNoteSearch" maxlength="40" placeholder="搜索笔记内容…" autocomplete="off" aria-label="搜索笔记">
-              </div>
-              <div class="zhang-tabs" id="zhangNoteTabs" role="tablist" aria-label="笔记类型">
-                <button class="zhang-tab is-active" type="button" data-kind="">全部</button>
-                <button class="zhang-tab" type="button" data-kind="audio">语音</button>
-                <button class="zhang-tab" type="button" data-kind="text">文字</button>
-              </div>
-            </div>
-            <div id="zhangNoteList" style="margin-top:16px">
-              <p class="zhang-loading"><span class="zhang-spinner"></span>正在加载笔记…</p>
-            </div>
+            <p class="zhang-help" id="zhangNoteSaveStatus" role="status">尚未保存的文字会按当前账号保存在本机草稿中。</p>
           </div>
         </div>
       </div>

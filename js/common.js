@@ -2,7 +2,7 @@
   文件：js/common.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：全站公共交互：导航高亮、吸顶滚动、返回顶部、Toast、模态框、搜索框、AI 小书童与学习行为记录。
 */
 
@@ -36,6 +36,7 @@ function zhangToast(message, type = 'success', duration = 3200) {
    ============================================================ */
 function zhangOpenModal(node) {
   if (!node) return
+  node.zhangReturnFocus = document.activeElement
   node.classList.add('is-open')
   document.body.style.overflow = 'hidden'
   const focusable = node.querySelector('input, textarea, select, button')
@@ -46,6 +47,7 @@ function zhangCloseModal(node) {
   if (!node) return
   node.classList.remove('is-open')
   if (!document.querySelector('.zhang-modal.is-open')) document.body.style.overflow = ''
+  if (node.zhangReturnFocus && node.zhangReturnFocus.isConnected) node.zhangReturnFocus.focus()
 }
 
 function zhangConfirm(message, options = {}) {
@@ -266,7 +268,7 @@ function zhangInitSearch() {
 function zhangAiMessages() {
   try {
     const list = JSON.parse(sessionStorage.getItem(ZHANG_AI_STORE) || '[]')
-    return Array.isArray(list) ? list.filter((item) => item && typeof item.content === 'string').slice(-20) : []
+    return Array.isArray(list) ? list.filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string' && item.content.length <= 2000).slice(-20) : []
   } catch (error) {
     return []
   }
@@ -307,8 +309,10 @@ function zhangInitAiBuddy() {
     '<button type="button" data-prompt="给我一个可以在窗边完成的观察任务。">给我一个观察任务</button>' +
     '<button type="button" data-prompt="这个故事里哪一个词最值得记住？为什么？">记一个文化词</button>' +
     '</div>' +
-    '<div class="zhang-ai-log" id="zhangAiLog"></div>' +
+    '<div class="zhang-ai-log" id="zhangAiLog" role="log" aria-live="polite"></div>' +
+    '<p class="zhang-help" id="zhangAiNotice" role="status">回答由 AI 生成，请结合文化来源和可信赖的大人一起判断。</p>' +
     '<form class="zhang-ai-form" id="zhangAiForm">' +
+    '<label for="zhangAiInput" hidden>向小书童提问</label>' +
     '<input id="zhangAiInput" maxlength="500" placeholder="问问小书童…" autocomplete="off" aria-label="输入问题">' +
     '<button type="submit" id="zhangAiSend" aria-label="发送">' + zhangIcon('arrow-right') + '</button>' +
     '</form>'
@@ -319,6 +323,10 @@ function zhangInitAiBuddy() {
   const input = panel.querySelector('#zhangAiInput')
   const sendBtn = panel.querySelector('#zhangAiSend')
   let messages = zhangAiMessages()
+  let zhangContext = ''
+  try {
+    zhangContext = sessionStorage.getItem('zhang_ai_context') || ''
+  } catch { messages = [] }
   let busy = false
 
   const bubble = (role, text) => {
@@ -333,6 +341,12 @@ function zhangInitAiBuddy() {
   }
 
   const render = () => {
+    // 课程由异步详情请求设置；显示面板时再比较上下文，避免刷新时提前清空历史。
+    const zhangCurrentUnit = document.body.dataset.unitId || ''
+    if (zhangContext !== zhangCurrentUnit) {
+      messages = []
+      zhangContext = zhangCurrentUnit
+    }
     log.innerHTML = ''
     if (!messages.length) {
       bubble('assistant', '你好，我是小书童。读故事时遇到不明白的地方，可以问我；也可以让我给你一个观察任务。')
@@ -345,14 +359,25 @@ function zhangInitAiBuddy() {
     busy = value
     sendBtn.disabled = value
     input.disabled = value
+    panel.setAttribute('aria-busy', String(value))
   }
 
   const send = async (text) => {
     const content = String(text || '').trim()
     if (!content || busy) return
-    messages.push({ role: 'user', content })
-    zhangAiSave(messages)
+    if (content.length > 500) return zhangToast('问题最多 500 字', 'info')
+    const zhangUnit = document.body.dataset.unitId || ''
+    if (zhangContext !== zhangUnit) {
+      messages = []
+      zhangContext = zhangUnit
+    }
+    // 仅成功轮次进入历史；失败保留输入，重试不重复积累用户消息或错误提示。
+    let zhangHistory = messages.slice(-8)
+    while (zhangHistory.reduce((zhangSum, zhangItem) => zhangSum + zhangItem.content.length, content.length) > 8000) zhangHistory = zhangHistory.slice(2)
+    const zhangPendingMessages = [...zhangHistory, { role: 'user', content }]
     render()
+    bubble('user', content)
+    panel.querySelector('#zhangAiNotice').textContent = '正在请小书童结合当前内容回答…'
     input.value = ''
     setBusy(true)
 
@@ -366,25 +391,27 @@ function zhangInitAiBuddy() {
       const data = await zhangApi('/ai/chat', {
         method: 'POST',
         body: {
-          messages: messages.slice(-10),
+          messages: zhangPendingMessages,
           unitId: document.body.dataset.unitId || '',
           page: location.pathname
         },
         timeout: 35000
       })
       typing.remove()
-      const reply = (data && data.reply) || '我暂时没有想到合适的回答，可以换一种问法吗？'
-      messages.push({ role: 'assistant', content: reply })
+      if (!data || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('小书童没有返回有效回答，请重试')
+      const reply = data.reply
+      messages = [...zhangPendingMessages, { role: 'assistant', content: reply }]
       zhangAiSave(messages)
+      try { sessionStorage.setItem('zhang_ai_context', zhangUnit) } catch { /* 存储不可用仍保留本次回答。 */ }
       render()
+      panel.querySelector('#zhangAiNotice').textContent = '回答由 AI 生成，请结合文化来源和可信赖的大人一起判断。'
     } catch (error) {
       typing.remove()
       const fallback = error.code === 0
         ? '现在连接不到服务。你仍然可以阅读这个故事，稍后再来找我。'
         : error.message || '小书童暂时离开了，请稍后再试。'
-      bubble('assistant', fallback)
-      messages.push({ role: 'assistant', content: fallback })
-      zhangAiSave(messages)
+      panel.querySelector('#zhangAiNotice').textContent = '未完成回答：' + fallback + '。问题已保留，可再次发送。'
+      input.value = content
     } finally {
       setBusy(false)
       input.focus()

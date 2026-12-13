@@ -83,12 +83,12 @@ Host: 127.0.0.1:3003
   "code": 0,
   "message": "ok",
   "data": {
-    "contents": 11,
+    "contents": 10,
     "categories": 3,
     "readingPages": 19,
     "artworks": 5,
     "users": 5,
-    "comments": 22
+    "comments": 20
   }
 }
 ```
@@ -843,12 +843,12 @@ Host: 127.0.0.1:3003
   "message": "ok",
   "data": {
     "totals": {
-      "contents": 11,
+      "contents": 10,
       "categories": 3,
       "users": 5,
-      "comments": 22,
+      "comments": 20,
       "artworks": 5,
-      "views": 3356
+      "views": 3101
     },
     "byCategory": [
       {
@@ -859,7 +859,7 @@ Host: 127.0.0.1:3003
       {
         "name": "友爱故事",
         "slug": "lunyu",
-        "count": 5
+        "count": 4
       },
       {
         "name": "寓言故事屋",

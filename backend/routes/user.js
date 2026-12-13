@@ -2,8 +2,8 @@
   文件：backend/routes/user.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
-  说明：登录用户接口：收藏、发现笔记（文字/录音）、作品、学习记录与个人汇总。
+  时间：2026-12-09
+  说明：登录用户接口：评论发布、收藏、发现笔记（文字/录音）、作品、学习记录与个人汇总。
 */
 
 import express from 'express'
@@ -49,6 +49,40 @@ const imageUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 6 * 1024 * 1024 },
   fileFilter: (req, file, callback) => callback(null, !!IMAGE_TYPES[(file.mimetype || '').split(';')[0]])
+})
+
+/* ============================================================
+   评论发布：作者和显示状态只由服务端确定，隐藏由现有后台管理控制。
+   ============================================================ */
+router.post('/comments', zhangAuthRequired, (zhangReq, zhangRes) => {
+  const zhangInput = zhangReq.body || {}
+  const zhangContentId = zhangInput.contentId
+  const zhangBody = typeof zhangInput.body === 'string' ? zhangInput.body.trim() : ''
+  const zhangRating = zhangInput.rating === undefined ? 5 : zhangInput.rating
+
+  if (!Number.isSafeInteger(zhangContentId) || zhangContentId <= 0) {
+    return zhangFail(zhangRes, 400, '请选择有效的课程')
+  }
+  // 验证完整输入，超长正文直接拒绝，不静默截断用户想法。
+  if (zhangBody.length < 2 || zhangBody.length > 500) {
+    return zhangFail(zhangRes, 400, '留言需为 2–500 字')
+  }
+  if (!Number.isInteger(zhangRating) || zhangRating < 1 || zhangRating > 5) {
+    return zhangFail(zhangRes, 400, '评分需为 1–5 的整数')
+  }
+  const zhangContent = db.prepare('SELECT id FROM zhang_contents WHERE id = ? AND status = 1').get(zhangContentId)
+  if (!zhangContent) return zhangFail(zhangRes, 404, '内容不存在或已下架')
+
+  const zhangResult = db.prepare(
+    'INSERT INTO zhang_comments (content_id, user_id, username, body, rating, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+  ).run(
+    zhangContentId, zhangReq.user.id, zhangReq.user.nickname || zhangReq.user.username,
+    zhangBody, zhangRating, 1, zhangNowIso()
+  )
+  const zhangComment = db.prepare(
+    'SELECT id, content_id, user_id, username, body, rating, status, created_at FROM zhang_comments WHERE id = ?'
+  ).get(Number(zhangResult.lastInsertRowid))
+  zhangOk(zhangRes, zhangComment, '留言已发布')
 })
 
 /* ============================================================

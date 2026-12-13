@@ -3,7 +3,7 @@
   文件：gallery.html
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：作品画廊页面。作品筛选、灯箱查看、点赞，以及文化来信与回信记录。
 -->
 <html lang="zh-CN">
@@ -47,20 +47,21 @@
   </header>
 
   <main>
-    <section class="zhang-page-head">
+    <section class="zhang-page-head zhang-gallery-head">
       <div class="zhang-wrap">
         <nav class="zhang-breadcrumb" aria-label="面包屑">
           <a href="index.html">首页</a><span>/</span><span>作品画廊</span>
         </nav>
-        <span class="zhang-kicker">GALLERY · 儿童作品</span>
-        <h1 class="zhang-title">他们把自己的发现，<br>画成了这个样子</h1>
-        <p class="zhang-subtitle">每一幅作品都来自一次阅读、一次观察或一次想象。点开图片可以看得更清楚。</p>
+        <span class="zhang-kicker">GALLERY · 儿童作品展</span>
+        <h1 class="zhang-title">万物有形，童心有画</h1>
+        <p class="zhang-subtitle">从一页故事到一幅自己的画，看看每个孩子发现的山海。</p>
       </div>
     </section>
 
     <section class="zhang-section zhang-section--tight">
       <div class="zhang-wrap">
-        <div class="zhang-row zhang-between" style="margin-bottom:20px">
+        <div class="zhang-gallery-feature" id="zhangGalleryFeature" aria-live="polite"></div>
+        <div class="zhang-gallery-filter zhang-row zhang-between" style="margin-bottom:20px">
           <div class="zhang-tabs" id="zhangGalleryTabs" role="tablist" aria-label="作品筛选">
             <button class="zhang-tab is-active" type="button" data-kind="">全部作品</button>
             <button class="zhang-tab" type="button" data-kind="handdraw">手绘</button>
@@ -71,7 +72,7 @@
           </a>
         </div>
 
-        <div class="zhang-art-grid" id="zhangArtworkGrid" aria-live="polite">
+        <div class="zhang-art-grid zhang-gallery-wall" id="zhangArtworkGrid" aria-live="polite">
           <div class="zhang-skeleton"></div>
           <div class="zhang-skeleton"></div>
           <div class="zhang-skeleton"></div>
@@ -146,6 +147,7 @@
           <div>
             <p class="zhang-small zhang-muted" id="zhangArtworkModalAuthor">—</p>
             <p class="zhang-small zhang-muted" id="zhangArtworkModalDate">—</p>
+            <p class="zhang-tag zhang-tag--jade" id="zhangArtworkModalKind">手绘</p>
           </div>
           <button class="zhang-btn zhang-btn--soft zhang-btn--sm" type="button" id="zhangArtworkModalLike">
             <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-star"></use></svg><span>喜欢</span>

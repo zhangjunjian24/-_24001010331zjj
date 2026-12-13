@@ -2,7 +2,7 @@
   文件：admin/js/admin.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：后台公共脚本：管理员登录、token 与角色守卫、侧栏渲染，以及仪表盘、内容、分类、用户、评论五个页面的数据加载与 CRUD 交互。
 */
 
@@ -22,7 +22,7 @@ const zhangAdminState = {
   categories: null,
   charts: [],
   contents: { page: 1, size: 10, kw: '', category: '', status: '', list: [], total: 0, pages: 1, editing: null },
-  categoryPage: { kw: '', list: [], editing: null },
+  categoryPage: { page: 1, size: 10, kw: '', list: [], total: 0, pages: 1, editing: null },
   users: { page: 1, size: 10, kw: '', role: '', list: [], total: 0, pages: 1, editing: null },
   comments: { page: 1, size: 10, kw: '', status: '', list: [], total: 0, pages: 1, editing: null }
 }
@@ -473,9 +473,24 @@ async function zhangAdminInitDashboard() {
    ============================================================ */
 async function zhangAdminLoadCategories(force = false) {
   if (!force && Array.isArray(zhangAdminState.categories)) return zhangAdminState.categories
-  const list = await zhangApi('/admin/categories', { auth: true, timeout: 12000 })
-  zhangAdminState.categories = Array.isArray(list) ? list : []
+  // 分页列表只代表当前页；编辑器下拉需要逐页读取完整集合。
+  const list = await zhangAdminLoadAllPages('/admin/categories')
+  zhangAdminState.categories = list
   return zhangAdminState.categories
+}
+
+async function zhangAdminLoadAllPages(zhangPath) {
+  const zhangList = []
+  let zhangPage = 1
+  let zhangPages = 1
+  do {
+    const zhangData = await zhangApi(zhangPath, { auth: true, params: { page: zhangPage, size: 50 }, timeout: 12000 })
+    if (!zhangData || !Array.isArray(zhangData.list)) throw new Error('选项数据格式不正确，请重试')
+    zhangList.push(...zhangData.list)
+    zhangPages = Number(zhangData.pages) || 1
+    zhangPage += 1
+  } while (zhangPage <= zhangPages)
+  return zhangList
 }
 
 function zhangAdminFillCategorySelect(select, categories, withAll = false) {
@@ -564,6 +579,11 @@ function zhangAdminOpenContentModal(item) {
   } else {
     document.getElementById('zhangContentStatusField').value = '1'
   }
+  zhangOpenMetaEditor(item && item.meta || {})
+  document.getElementById('zhangContentFormStatus').textContent = ''
+  const zhangPreview = document.getElementById('zhangContentPreview')
+  zhangPreview.hidden = !item || Number(item.status) !== 1
+  if (item) zhangPreview.href = '../detail.html?id=' + Number(item.id)
   zhangOpenModal(document.getElementById('zhangContentModal'))
 }
 
@@ -673,7 +693,14 @@ function zhangAdminBindContents() {
       const categoryId = Number(document.getElementById('zhangContentCategoryField').value)
       if (!title) return zhangToast('请填写内容标题', 'info')
       if (!categoryId) return zhangToast('请选择分类', 'info')
+      const zhangMetaResult = zhangReadMetaEditor()
+      if (zhangMetaResult.error) {
+        document.getElementById('zhangContentFormStatus').textContent = zhangMetaResult.error
+        return zhangToast(zhangMetaResult.error, 'info')
+      }
+      if (document.getElementById('zhangContentSave').disabled) return
       const body = {
+        meta: zhangMetaResult.meta,
         category_id: categoryId,
         title,
         subtitle: document.getElementById('zhangContentSubtitle').value.trim(),
@@ -695,18 +722,26 @@ function zhangAdminBindContents() {
       button.disabled = true
       button.textContent = '保存中…'
       try {
+        let zhangSaved
         if (editing) {
-          await zhangApi('/admin/contents/' + editing.id, { method: 'PUT', auth: true, body })
+          zhangSaved = await zhangApi('/admin/contents/' + editing.id, { method: 'PUT', auth: true, body })
           zhangToast('内容已更新')
         } else {
-          await zhangApi('/admin/contents', { method: 'POST', auth: true, body })
+          zhangSaved = await zhangApi('/admin/contents', { method: 'POST', auth: true, body })
           zhangToast('内容已创建')
           zhangAdminState.contents.page = 1
         }
-        zhangCloseModal(document.getElementById('zhangContentModal'))
+        zhangAdminState.contents.editing = zhangSaved
+        document.getElementById('zhangContentModalTitle').textContent = '编辑内容 #' + zhangSaved.id
+        zhangOpenMetaEditor(zhangSaved.meta || {})
+        document.getElementById('zhangContentFormStatus').textContent = '已保存。可以预览前台课程，或继续编辑。'
+        const zhangPreview = document.getElementById('zhangContentPreview')
+        zhangPreview.hidden = Number(zhangSaved.status) !== 1
+        zhangPreview.href = '../detail.html?id=' + Number(zhangSaved.id)
         zhangAdminLoadContents()
       } catch (error) {
         zhangToast(error.message, 'error')
+        document.getElementById('zhangContentFormStatus').textContent = '保存失败：' + error.message + '。输入已保留。'
       } finally {
         button.disabled = false
         button.textContent = '保存内容'
@@ -737,18 +772,35 @@ async function zhangAdminLoadCategoryPage() {
   const state = zhangAdminState.categoryPage
   const tbody = document.getElementById('zhangCategoryTableBody')
   const meta = document.getElementById('zhangCategoryMeta')
+  const zhangHost = document.getElementById('zhangCategoryPagination')
   if (!tbody) return
+  const zhangRequestId = state.zhangRequestId = (state.zhangRequestId || 0) + 1
   tbody.innerHTML = zhangAdminLoadingRow(6)
+  if (zhangHost) zhangHost.innerHTML = ''
   try {
-    const list = await zhangApi('/admin/categories', { auth: true, params: { kw: state.kw }, timeout: 15000 })
-    state.list = Array.isArray(list) ? list : []
-    zhangAdminState.categories = state.list
+    const zhangData = await zhangApi('/admin/categories', {
+      auth: true, params: { page: state.page, size: state.size, kw: state.kw }, timeout: 15000
+    })
+    if (zhangRequestId !== state.zhangRequestId) return
+    state.total = Number(zhangData.total) || 0
+    state.pages = Math.max(1, Number(zhangData.pages) || 1)
+    if (state.page > state.pages) {
+      state.page = state.pages
+      return zhangAdminLoadCategoryPage()
+    }
+    state.list = zhangData.list || []
     tbody.innerHTML = state.list.length
       ? state.list.map(zhangAdminCategoryRow).join('')
       : zhangAdminEmptyRow(6, '没有找到分类', '换一个关键词，或新增一个分类。')
-    if (meta) meta.textContent = '共 ' + state.list.length + ' 个分类'
+    if (meta) meta.textContent = '共 ' + state.total + ' 个分类 · 第 ' + state.page + ' / ' + state.pages + ' 页'
+    zhangAdminRenderPagination(zhangHost, zhangData, (zhangPage) => {
+      state.page = zhangPage
+      zhangAdminLoadCategoryPage()
+    })
   } catch (error) {
-    tbody.innerHTML = zhangAdminErrorRow(6, error)
+    if (zhangRequestId !== state.zhangRequestId) return
+    state.list = []
+    tbody.innerHTML = zhangAdminErrorRow(6, error) + '<tr><td colspan="6"><button class="zhang-btn zhang-btn--sm" type="button" data-category-retry>重新加载</button></td></tr>'
     if (meta) meta.textContent = '加载失败'
   }
 }
@@ -777,6 +829,7 @@ function zhangAdminBindCategories() {
 
   zhangAdminDebounceInput(document.getElementById('zhangCategorySearch'), () => {
     state.kw = document.getElementById('zhangCategorySearch').value.trim()
+    state.page = 1
     zhangAdminLoadCategoryPage()
   })
 
@@ -785,6 +838,10 @@ function zhangAdminBindCategories() {
 
   if (tbody) {
     tbody.addEventListener('click', async (event) => {
+      if (event.target.closest('[data-category-retry]')) {
+        zhangAdminLoadCategoryPage()
+        return
+      }
       const button = event.target.closest('[data-action]')
       if (!button) return
       const item = state.list.find((row) => Number(row.id) === Number(button.dataset.id))
@@ -801,6 +858,8 @@ function zhangAdminBindCategories() {
         if (!ok) return
         try {
           await zhangApi('/admin/categories/' + item.id, { method: 'DELETE', auth: true })
+          zhangAdminState.categories = null
+          if (state.list.length === 1 && state.page > 1) state.page -= 1
           zhangToast('分类已删除')
           zhangAdminLoadCategoryPage()
         } catch (error) {
@@ -1045,6 +1104,7 @@ async function zhangAdminLoadComments() {
   const meta = document.getElementById('zhangCommentMeta')
   const host = document.getElementById('zhangCommentPagination')
   if (!tbody) return
+  const zhangRequestId = state.zhangRequestId = (state.zhangRequestId || 0) + 1
   tbody.innerHTML = zhangAdminLoadingRow(8)
   try {
     const data = await zhangApi('/admin/comments', {
@@ -1052,9 +1112,14 @@ async function zhangAdminLoadComments() {
       params: { page: state.page, size: state.size, kw: state.kw, status: state.status },
       timeout: 15000
     })
+    if (zhangRequestId !== state.zhangRequestId) return
     state.list = (data && data.list) || []
     state.total = Number(data && data.total) || 0
     state.pages = Math.max(1, Number(data && data.pages) || 1)
+    if (state.page > state.pages) {
+      state.page = state.pages
+      return zhangAdminLoadComments()
+    }
     tbody.innerHTML = state.list.length
       ? state.list.map(zhangAdminCommentRow).join('')
       : zhangAdminEmptyRow(8, '没有找到评论', '换一个关键词，或调整状态筛选。')
@@ -1064,29 +1129,66 @@ async function zhangAdminLoadComments() {
       zhangAdminLoadComments()
     })
   } catch (error) {
+    if (zhangRequestId !== state.zhangRequestId) return
     tbody.innerHTML = zhangAdminErrorRow(8, error)
     if (meta) meta.textContent = '加载失败'
     if (host) host.innerHTML = ''
   }
 }
 
-function zhangAdminOpenCommentModal(item) {
+async function zhangAdminOpenCommentModal(item) {
   const form = document.getElementById('zhangCommentForm')
   if (!form) return
+  const zhangOpenId = zhangAdminState.comments.zhangOpenId = (zhangAdminState.comments.zhangOpenId || 0) + 1
   zhangAdminState.comments.editing = item || null
   form.reset()
-  document.getElementById('zhangCommentModalTitle').textContent = '编辑评论 #' + item.id
-  document.getElementById('zhangCommentInfo').textContent = item.username + ' · ' + (item.content_title || ('内容 #' + item.content_id))
-  document.getElementById('zhangCommentBody').value = item.body || ''
-  document.getElementById('zhangCommentRating').value = String(Number(item.rating) || 5)
-  document.getElementById('zhangCommentStatus').value = String(Number(item.status) === 0 ? 0 : 1)
+  const zhangStatus = document.getElementById('zhangCommentFormStatus')
+  const zhangCourse = document.getElementById('zhangCommentContentId')
+  const zhangUser = document.getElementById('zhangCommentUserId')
+  const zhangSave = document.getElementById('zhangCommentSave')
+  document.getElementById('zhangCommentRelations').hidden = !!item
+  zhangCourse.disabled = !!item
+  zhangUser.disabled = !!item
+  zhangStatus.textContent = ''
+  document.getElementById('zhangCommentModalTitle').textContent = item ? '编辑评论 #' + item.id : '新增评论'
+  document.getElementById('zhangCommentInfo').textContent = item
+    ? item.username + ' · ' + (item.content_title || ('内容 #' + item.content_id))
+    : '选择真实课程与用户，作者昵称由服务端读取。'
+  document.getElementById('zhangCommentBody').value = item ? item.body || '' : ''
+  document.getElementById('zhangCommentRating').value = String(item ? Number(item.rating) || 5 : 5)
+  document.getElementById('zhangCommentStatus').value = String(item && Number(item.status) === 0 ? 0 : 1)
+  zhangSave.disabled = false
   zhangOpenModal(document.getElementById('zhangCommentModal'))
+  if (item) return
+  zhangSave.disabled = true
+  zhangCourse.innerHTML = '<option value="">正在加载课程…</option>'
+  zhangUser.innerHTML = '<option value="">正在加载用户…</option>'
+  zhangStatus.textContent = '正在加载可选课程和用户…'
+  try {
+    const [zhangCourses, zhangUsers] = await Promise.all([
+      zhangAdminLoadAllPages('/admin/contents'), zhangAdminLoadAllPages('/admin/users')
+    ])
+    if (zhangOpenId !== zhangAdminState.comments.zhangOpenId) return
+    const zhangActiveUsers = zhangUsers.filter(zhangItem => Number(zhangItem.status) === 1)
+    zhangCourse.innerHTML = '<option value="">请选择课程</option>' + zhangCourses.map(zhangItem =>
+      '<option value="' + Number(zhangItem.id) + '">' + zhangEscape(zhangItem.title) + (Number(zhangItem.status) === 0 ? '（已下架）' : '') + '</option>').join('')
+    zhangUser.innerHTML = '<option value="">请选择用户</option>' + zhangActiveUsers.map(zhangItem =>
+      '<option value="' + Number(zhangItem.id) + '">' + zhangEscape(zhangItem.nickname || zhangItem.username) + '（' + zhangEscape(zhangItem.username) + '）</option>').join('')
+    zhangSave.disabled = !zhangCourses.length || !zhangActiveUsers.length
+    zhangStatus.textContent = zhangSave.disabled ? '请先创建课程和未停用用户，再新增评论。' : '课程和用户已加载。'
+  } catch (zhangError) {
+    if (zhangOpenId !== zhangAdminState.comments.zhangOpenId) return
+    zhangStatus.textContent = '选项加载失败：' + zhangError.message + '。请关闭后重新点击新增评论。'
+  }
 }
 
 function zhangAdminBindComments() {
   const state = zhangAdminState.comments
   const tbody = document.getElementById('zhangCommentTableBody')
   const form = document.getElementById('zhangCommentForm')
+  const zhangAdd = document.getElementById('zhangCommentAdd')
+  if (zhangAdd) zhangAdd.addEventListener('click', () => zhangAdminOpenCommentModal(null))
+  let zhangSaving = false
 
   zhangAdminDebounceInput(document.getElementById('zhangCommentSearch'), () => {
     state.kw = document.getElementById('zhangCommentSearch').value.trim()
@@ -1146,24 +1248,40 @@ function zhangAdminBindComments() {
     form.addEventListener('submit', async (event) => {
       event.preventDefault()
       const editing = state.editing
-      if (!editing) return
+      if (zhangSaving || document.getElementById('zhangCommentSave').disabled) return
       const body = {
         body: document.getElementById('zhangCommentBody').value.trim(),
         rating: Number(document.getElementById('zhangCommentRating').value),
         status: Number(document.getElementById('zhangCommentStatus').value)
       }
-      if (body.body.length < 2) return zhangToast('评论至少写两个字', 'info')
+      if (body.body.length < 2 || body.body.length > 500) return zhangToast('评论需为 2–500 字', 'info')
+      if (!editing) {
+        body.contentId = Number(document.getElementById('zhangCommentContentId').value)
+        body.userId = Number(document.getElementById('zhangCommentUserId').value)
+        if (!body.contentId || !body.userId) return zhangToast('请选择课程和用户', 'info')
+      }
       const button = document.getElementById('zhangCommentSave')
+      const zhangFormStatus = document.getElementById('zhangCommentFormStatus')
+      zhangSaving = true
       button.disabled = true
       button.textContent = '保存中…'
       try {
-        await zhangApi('/admin/comments/' + editing.id, { method: 'PUT', auth: true, body })
-        zhangToast('评论已更新')
+        await zhangApi('/admin/comments' + (editing ? '/' + editing.id : ''), { method: editing ? 'PUT' : 'POST', auth: true, body })
+        zhangToast(editing ? '评论已更新' : '评论已创建')
         zhangCloseModal(document.getElementById('zhangCommentModal'))
+        if (!editing) {
+          state.page = 1
+          state.kw = ''
+          state.status = ''
+          document.getElementById('zhangCommentSearch').value = ''
+          document.getElementById('zhangCommentStatusFilter').value = ''
+        }
         zhangAdminLoadComments()
       } catch (error) {
         zhangToast(error.message, 'error')
+        zhangFormStatus.textContent = '保存失败：' + error.message + '。输入已保留，可以重试。'
       } finally {
+        zhangSaving = false
         button.disabled = false
         button.textContent = '保存评论'
       }

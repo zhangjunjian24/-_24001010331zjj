@@ -3,7 +3,7 @@
   文件：reading.html
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-09
   说明：发现之书页面。四卷 19 页阅读、卷/页切换、阅读进度、标记已读、发现记录与导出。
 -->
 <html lang="zh-CN">
@@ -46,75 +46,22 @@
     </div>
   </header>
 
-  <main>
-    <section class="zhang-page-head">
-      <div class="zhang-wrap">
-        <nav class="zhang-breadcrumb" aria-label="面包屑">
-          <a href="index.html">首页</a><span>/</span><span>发现之书</span>
-        </nav>
-        <span class="zhang-kicker">MY BOOK OF DISCOVERIES</span>
-        <h1 class="zhang-title">我的发现之书</h1>
-        <p class="zhang-subtitle">四卷，十九页。读古书里的线索，看身边的变化，听不同的想法，再把一个发现留在这一页。</p>
+  <main class="zhang-reader-shell">
+    <header class="zhang-reader-toolbar">
+      <div><nav class="zhang-breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span>/</span><span>发现之书</span></nav><h1>我的发现之书</h1></div>
+      <div class="zhang-reader-progress"><label for="zhangReadingProgress">已读 <span id="zhangReadingCount">0</span> / <span id="zhangReadingTotal">19</span> 页</label><progress id="zhangReadingProgress" value="0" max="19"></progress></div>
+      <div class="zhang-row"><button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangExportReading">导出阅读档案</button><button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangPrintReading">打印</button></div>
+    </header>
+    <p class="zhang-help" id="zhangReadingScope" role="status"></p>
+    <div class="zhang-reader-layout">
+      <aside class="zhang-reader-directory"><button class="zhang-btn zhang-btn--ghost zhang-reader-directory-toggle" id="zhangDirectoryToggle" type="button" aria-expanded="true" aria-controls="zhangVolumeList">卷目录</button><nav id="zhangVolumeList" aria-label="选择一卷"></nav></aside>
+      <div class="zhang-reader-center">
+        <article class="zhang-reader-page" id="zhangBookPage" aria-live="polite" aria-busy="true"><p class="zhang-loading">正在翻开书页…</p></article>
+        <nav class="zhang-book-nav" aria-label="阅读翻页"><button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangPagePrev" disabled>上一页</button><div class="zhang-page-dots" id="zhangPageDots" aria-label="本卷页码"></div><button class="zhang-btn zhang-btn--sm" type="button" id="zhangPageNext" disabled>下一页</button></nav>
       </div>
-    </section>
-
-    <section class="zhang-section zhang-section--tight">
-      <div class="zhang-wrap">
-        <div class="zhang-reading-layout">
-          <aside class="zhang-volume-list" id="zhangVolumeList" aria-label="选择一卷">
-            <div class="zhang-skeleton" style="min-height:72px"></div>
-            <div class="zhang-skeleton" style="min-height:72px"></div>
-            <div class="zhang-skeleton" style="min-height:72px"></div>
-            <div class="zhang-skeleton" style="min-height:72px"></div>
-          </aside>
-
-          <div>
-            <div class="zhang-panel" style="padding:20px 22px">
-              <div class="zhang-row zhang-between" style="margin-bottom:10px">
-                <span class="zhang-small"><strong id="zhangReadingCount">0</strong> / <span id="zhangReadingTotal">22</span> 页已读</span>
-                <span class="zhang-row" style="gap:8px">
-                  <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangExportReading">
-                    <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-download"></use></svg>导出阅读档案
-                  </button>
-                  <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangPrintReading">
-                    <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-book"></use></svg>打印
-                  </button>
-                </span>
-              </div>
-              <div class="zhang-progress"><div class="zhang-progress-bar" id="zhangReadingProgress"></div></div>
-            </div>
-
-            <div class="zhang-book-page" id="zhangBookPage" aria-live="polite" style="margin-top:22px">
-              <div class="zhang-skeleton" style="min-height:300px"></div>
-            </div>
-
-            <div class="zhang-book-nav">
-              <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangPagePrev">
-                <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-left"></use></svg>上一页
-              </button>
-              <div class="zhang-page-dots" id="zhangPageDots" aria-label="书页导航"></div>
-              <button class="zhang-btn zhang-btn--sm" type="button" id="zhangPageNext">
-                下一页<svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="zhang-section zhang-section--tight">
-      <div class="zhang-wrap">
-        <div class="zhang-panel">
-          <div class="zhang-panel-head">
-            <h2>我的发现</h2>
-            <span class="zhang-small zhang-muted">记录保存在本机；登录后会同步到发现笔记。</span>
-          </div>
-          <div id="zhangReadingNotes" class="zhang-side-list">
-            <p class="zhang-muted zhang-small">还没有记录。读到有想法的一页，就在下面写一句吧。</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <aside class="zhang-reader-actions" id="zhangReadingActions" aria-label="当页任务与发现"><p class="zhang-help">书页加载后可记录发现。</p></aside>
+    </div>
+    <section class="zhang-reader-notes" aria-labelledby="zhangReaderNotesTitle"><h2 id="zhangReaderNotesTitle">我的发现</h2><p class="zhang-help">草稿自动保存在当前范围的本机；点击保存发现后，登录用户可同步到发现笔记。</p><button class="zhang-btn zhang-btn--ghost zhang-btn--sm" id="zhangImportLegacy" type="button" hidden>将旧版本机记录复制到本账号</button><div id="zhangReadingNotes" class="zhang-side-list"></div></section>
   </main>
 
   <footer class="zhang-footer">

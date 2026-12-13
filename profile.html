@@ -3,7 +3,7 @@
   文件：profile.html
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：个人中心页面。用户信息、收藏、发现笔记、我的作品、学习记录图表与账号设置。
 -->
 <html lang="zh-CN">
@@ -75,8 +75,17 @@
           <a class="zhang-btn zhang-btn--ghost" href="list.html">继续探索</a>
         </section>
 
+        <section class="zhang-profile-overview" data-profile-pane="overview">
+          <div class="zhang-overview-grid">
+            <div class="zhang-panel zhang-overview-welcome"><span class="zhang-kicker">LEARNING OVERVIEW</span><h2>今天从哪里继续？</h2><p id="zhangOverviewPrompt">从一篇故事、一页发现之书或一幅画开始。</p><a class="zhang-btn zhang-btn--sm" id="zhangOverviewContinue" href="list.html">开始探索课程</a></div>
+            <div class="zhang-panel"><div class="zhang-panel-head"><h2>学习概览</h2><span class="zhang-small zhang-muted">真实记录</span></div><div class="zhang-overview-metrics"><div><strong id="zhangOverviewMinutes">0</strong><span>学习分钟</span></div><div><strong id="zhangOverviewViews">0</strong><span>浏览次数</span></div><div><strong id="zhangOverviewPages">0</strong><span>已读书页</span></div></div></div>
+          </div>
+          <div class="zhang-overview-grid zhang-overview-grid--lower"><div class="zhang-panel"><div class="zhang-panel-head"><h2>最近学习</h2><button class="zhang-text-link" type="button" data-profile-tab="learning">查看记录</button></div><div id="zhangOverviewRecent" class="zhang-side-list"></div></div><div class="zhang-panel"><div class="zhang-panel-head"><h2>最近作品</h2><a class="zhang-text-link" href="studio.html">去创作</a></div><div id="zhangOverviewArtworks" class="zhang-overview-artworks"></div></div></div>
+        </section>
+
         <div class="zhang-profile-tabs" role="tablist" aria-label="个人中心分区">
-          <button class="zhang-profile-tab is-active" type="button" role="tab" aria-selected="true" data-profile-tab="favorites">收藏</button>
+          <button class="zhang-profile-tab is-active" type="button" role="tab" aria-selected="true" data-profile-tab="overview">概览</button>
+          <button class="zhang-profile-tab" type="button" role="tab" aria-selected="false" data-profile-tab="favorites">收藏</button>
           <button class="zhang-profile-tab" type="button" role="tab" aria-selected="false" data-profile-tab="notes">发现笔记</button>
           <button class="zhang-profile-tab" type="button" role="tab" aria-selected="false" data-profile-tab="artworks">我的作品</button>
           <button class="zhang-profile-tab" type="button" role="tab" aria-selected="false" data-profile-tab="learning">学习记录</button>

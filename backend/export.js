@@ -2,7 +2,7 @@
   文件：backend/export.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-09
   说明：把 SQLite 表结构与测试数据导出为可重建的 SQL 文件（database/zhangjunjian.sql）。
 */
 
@@ -12,8 +12,11 @@ import { fileURLToPath } from 'node:url'
 import { db, dbPath } from './db.js'
 
 const directory = path.dirname(fileURLToPath(import.meta.url))
-const outputDirectory = path.join(directory, '..', 'database')
-const outputFile = path.join(outputDirectory, 'zhangjunjian.sql')
+// 允许从隔离数据库导出到指定位置，避免测试覆盖有效交付SQL。
+const outputFile = process.env.ZHANG_EXPORT_PATH
+  ? path.resolve(process.env.ZHANG_EXPORT_PATH)
+  : path.join(directory, '..', 'database', 'zhangjunjian.sql')
+const outputDirectory = path.dirname(outputFile)
 const SKIP_DATA = new Set(['zhang_tokens', 'zhang_captchas'])
 
 function quote(value) {
@@ -31,7 +34,7 @@ const tables = db
 const lines = []
 lines.push('-- ============================================================')
 lines.push('-- 文件：database/zhangjunjian.sql')
-lines.push('-- 姓名：张钧健　学号：24001010331　时间：2026-12-07')
+lines.push('-- 姓名：张钧健　学号：24001010331　时间：' + new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' }))
 lines.push('-- 说明：童游山海 SQLite 数据库导出文件，可按顺序导入重建。')
 lines.push('-- 演示账号：admin / admin123（管理员），demo / demo123（读者）')
 lines.push('-- 数据库文件：backend/data/zhangjunjian.db')

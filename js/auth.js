@@ -2,7 +2,7 @@
   文件：js/auth.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：登录与注册页逻辑：图形验证码、表单正则校验、密码强度、登录态保存与安全返回地址。
 */
 
@@ -109,6 +109,10 @@ function zhangInitLogin() {
   if (!form) return
   zhangLoadCaptcha('zhangLoginCaptchaImg')
   zhangBindCaptcha('zhangLoginCaptchaImg')
+  try {
+    const remembered = localStorage.getItem('zhang_remember_username')
+    if (remembered) document.getElementById('zhangLoginName').value = remembered
+  } catch (error) { /* ignore */ }
 
   const fill = document.getElementById('zhangFillDemo')
   if (fill) {
@@ -158,6 +162,11 @@ function zhangInitLogin() {
         timeout: 15000
       })
       zhangSaveAuth(data.token, data.user)
+      try {
+        const remember = document.getElementById('zhangRemember').checked
+        if (remember) localStorage.setItem('zhang_remember_username', username)
+        else localStorage.removeItem('zhang_remember_username')
+      } catch (error) { /* ignore */ }
       zhangToast('登录成功，欢迎回来')
       const back = zhangSafeReturn(zhangUrlParam('returnTo', ''), 'index.html')
       window.setTimeout(() => (location.href = back), 600)
@@ -182,12 +191,33 @@ function zhangInitRegister() {
   if (!form) return
   zhangLoadCaptcha('zhangRegCaptchaImg')
   zhangBindCaptcha('zhangRegCaptchaImg')
+  const next = document.getElementById('zhangRegisterNext')
+  const step = document.getElementById('zhangRegisterStep')
+  const captchaField = document.getElementById('zhangRegCaptcha')?.closest('.zhang-field')
+  const agree = document.getElementById('zhangAgree')?.closest('label')
+  const agreeError = document.querySelector('[data-error-for="agree"]')
+  const submit = document.getElementById('zhangRegisterSubmit')
+  let secondStep = false
+  if (captchaField && agree && agreeError && submit) {
+    captchaField.hidden = true; agree.hidden = true; agreeError.hidden = true; submit.hidden = true
+    next.addEventListener('click', () => {
+      const username = document.getElementById('zhangRegName').value.trim()
+      const nickname = document.getElementById('zhangRegNickname').value.trim()
+      if (!/^[A-Za-z0-9_一-龥]{3,20}$/.test(username) || !nickname) {
+        zhangAuthError('username', '请先填写有效用户名和昵称'); return
+      }
+      secondStep = true; captchaField.hidden = false; agree.hidden = false; agreeError.hidden = false; submit.hidden = false; next.hidden = true
+      step.textContent = '第 2 步 / 2：设置密码、验证码并确认隐私说明。'
+      document.getElementById('zhangRegPassword').focus()
+    })
+  }
 
   const password = document.getElementById('zhangRegPassword')
   password.addEventListener('input', () => zhangUpdateStrength(password.value))
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
+    if (!secondStep && next) return
     if (zhangAuthState.submitting) return
     zhangAuthClearErrors()
 

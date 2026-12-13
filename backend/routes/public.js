@@ -2,7 +2,7 @@
   文件：backend/routes/public.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-09
   说明：公开接口：概览、分类、列表、详情、搜索、评论、阅读卷页与点赞。
 */
 
@@ -14,6 +14,7 @@ const router = express.Router()
 
 const LIST_FIELDS = `
   c.id, c.category_id, c.slug, c.title, c.subtitle, c.summary, c.cover,
+  c.classic, c.pinyin,
   c.age_range, c.theme, c.skills, c.views, c.likes, c.status, c.created_at, c.updated_at,
   cat.name AS category_name, cat.slug AS category_slug
 `
@@ -206,7 +207,11 @@ router.get('/reading/pages', (req, res) => {
   const rows = volume
     ? db.prepare('SELECT * FROM zhang_reading_pages WHERE volume_id = ? ORDER BY sort_order ASC').all(volume)
     : db.prepare('SELECT * FROM zhang_reading_pages ORDER BY sort_order ASC').all()
-  zhangOk(res, rows)
+  zhangOk(res, rows.map(({ content_json: zhangRaw, ...zhangPage }) => {
+    let zhangContent = {}
+    try { zhangContent = JSON.parse(zhangRaw || '{}') } catch { /* 前端提示内容异常，支持重试。 */ }
+    return { ...zhangPage, content: zhangContent }
+  }))
 })
 
 export default router

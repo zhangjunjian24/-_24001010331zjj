@@ -2,399 +2,426 @@
   文件：js/reading.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
-  说明：发现之书逻辑：四卷 19 页、卷/页切换、阅读进度、标记已读、发现记录与导出。
+  时间：2026-12-13
+  说明：五类数据驱动书页、稳定地址、账号范围记录、任务、草稿、同步与导出。
 */
 
-const ZHANG_READING_KEY = 'zhang_reading_read'
-const ZHANG_READING_NOTES_KEY = 'zhang_reading_notes'
-
+const ZHANG_READING_TYPES = { scene: '场景故事', classic: '原句解读', compare: '并排比较', task: '观察任务', result: '发现成果' }
 const zhangReadingState = {
-  volumes: [],
-  pages: [],
-  currentVolume: zhangUrlParam('volume', ''),
-  index: 0,
-  read: new Set(),
-  notes: {},
-  contentCache: new Map(),
-  renderId: 0
+  volumes: [], pages: [], currentVolume: '', index: 0, read: new Set(), notes: {}, tasks: {}, choices: {}, drafts: {},
+  contentCache: new Map(), renderId: 0, scope: '', storageKey: '', currentPage: null, saving: false, storageAvailable: true
 }
 
-const ZHANG_READING_PROMPTS = {
-  mountain: '「山」字有三座并排的山峰。你见过哪一座山？可以写下它的名字，或画一个「山」的形状。',
-  'to-changes': '从山海走向变化：接下来的刻舟求剑故事，会让我们练习观察线索与变化。',
-  'to-voices': '从变化走向彼此：接下来的借船故事，会让我们练习倾听与回应。',
-  inspiration: '选一个你最想留下的发现：可以是一句话、一个画面，或一个还想追问的问题。',
-  studio: '把刚才选中的发现画成一页。可以手绘，也可以请 AI 生成一张底图。',
-  reader: '画面之外，你还想对读者说什么？写一句作品说明，让它和画一起留下来。',
-  'my-book': '翻一翻你标记过的书页和写下的发现，看看这本书已经长成什么样子。',
-  next: '下一次好奇，想从哪里开始？从三条路线里选一个，或问小书童一个问题。'
+function zhangReadingScope() {
+  const zhangUser = zhangGetUser()
+  return zhangGetToken() && Number.isSafeInteger(zhangUser?.id) ? 'user-' + zhangUser.id : 'guest'
 }
 
-const ZHANG_READING_KIND = {
-  reading: '阅读',
-  fox: '山林观察',
-  boat: '船与剑',
-  friend: '朋友故事',
-  practice: '故事回顾',
-  transition: '过渡',
-  inspiration: '选一个发现',
-  studio: '画一页',
-  reader: '读者留言',
-  personal: '我的书',
-  next: '下一次好奇'
+function zhangReadingJson(zhangKey, zhangFallback) {
+  try { return JSON.parse(localStorage.getItem(zhangKey) || 'null') || zhangFallback } catch { return zhangFallback }
 }
 
 function zhangReadingStorage() {
-  try {
-    const read = JSON.parse(localStorage.getItem(ZHANG_READING_KEY) || '[]')
-    zhangReadingState.read = new Set(Array.isArray(read) ? read : [])
-    const notes = JSON.parse(localStorage.getItem(ZHANG_READING_NOTES_KEY) || '{}')
-    zhangReadingState.notes = notes && typeof notes === 'object' ? notes : {}
-  } catch (error) {
-    zhangReadingState.read = new Set()
-    zhangReadingState.notes = {}
+  const zhangScope = zhangReadingScope()
+  const zhangKey = 'zhang_reading_v2_' + zhangScope
+  let zhangRaw = zhangReadingJson(zhangKey, {})
+  // 无归属旧记录只自动归入本机访客范围，不自动归给任意登录账号；原键保留。
+  if (!Object.keys(zhangRaw).length && zhangScope === 'guest') {
+    zhangRaw = { read: zhangReadingJson('zhang_reading_read', []), notes: zhangReadingJson('zhang_reading_notes', {}) }
   }
+  const zhangKnown = new Set(zhangReadingState.pages.map(zhangPage => zhangPage.id))
+  zhangReadingState.scope = zhangScope
+  zhangReadingState.storageKey = zhangKey
+  zhangReadingState.read = new Set((Array.isArray(zhangRaw.read) ? zhangRaw.read : []).filter(zhangId => zhangKnown.has(zhangId)))
+  for (const zhangField of ['notes', 'tasks', 'choices', 'drafts']) {
+    const zhangValue = zhangRaw[zhangField]
+    zhangReadingState[zhangField] = Object.fromEntries(Object.entries(zhangValue && typeof zhangValue === 'object' && !Array.isArray(zhangValue) ? zhangValue : {})
+      .filter(([zhangId, zhangEntry]) => zhangKnown.has(zhangId) && (zhangField === 'notes' ? zhangEntry && typeof zhangEntry.text === 'string' : true)))
+  }
+  return zhangRaw.current || ''
 }
 
 function zhangReadingSaveProgress() {
+  if (zhangReadingState.scope !== zhangReadingScope()) return false
   try {
-    localStorage.setItem(ZHANG_READING_KEY, JSON.stringify([...zhangReadingState.read]))
-    localStorage.setItem(ZHANG_READING_NOTES_KEY, JSON.stringify(zhangReadingState.notes))
-  } catch (error) {
-    /* ignore */
+    localStorage.setItem(zhangReadingState.storageKey, JSON.stringify({ version: 2, current: zhangReadingState.currentPage?.id,
+      read: [...zhangReadingState.read], notes: zhangReadingState.notes, tasks: zhangReadingState.tasks,
+      choices: zhangReadingState.choices, drafts: zhangReadingState.drafts, updatedAt: new Date().toISOString() }))
+    zhangReadingState.storageAvailable = true
+    return true
+  } catch {
+    zhangReadingState.storageAvailable = false
+    document.getElementById('zhangReadingScope').textContent = '本机存储不可用，本次记录仅保留在当前页面内存；请导出后再关闭。'
+    return false
   }
 }
 
-function zhangReadingPagesFor(volumeId) {
-  return zhangReadingState.pages.filter((page) => page.volume_id === volumeId)
-}
+function zhangReadingPagesFor(zhangVolume) { return zhangReadingState.pages.filter(zhangPage => zhangPage.volume_id === zhangVolume) }
+function zhangReadingText(zhangValue) { return typeof zhangValue === 'string' ? zhangValue : zhangValue?.zh || zhangValue?.en || '' }
+function zhangReadingCurrent() { return zhangReadingPagesFor(zhangReadingState.currentVolume)[zhangReadingState.index] }
 
-function zhangReadingVolume(volumeId) {
-  return zhangReadingState.volumes.find((volume) => volume.id === volumeId)
-}
-
-function zhangReadingText(value) {
-  if (!value) return ''
-  if (typeof value === 'string') return value
-  return value.zh || value.en || ''
-}
-
-/* ============================================================
-   1. 卷与页导航
-   ============================================================ */
-function zhangReadingRenderVolumes() {
-  const host = document.getElementById('zhangVolumeList')
-  host.innerHTML = zhangReadingState.volumes
-    .map((volume) => {
-      const pages = zhangReadingPagesFor(volume.id)
-      const read = pages.filter((page) => zhangReadingState.read.has(page.id)).length
-      const active = volume.id === zhangReadingState.currentVolume
-      return (
-        '<button class="zhang-volume-item ' + (active ? 'is-active' : '') + '" type="button" data-volume="' + zhangEscape(volume.id) + '">' +
-        '<strong>' + zhangEscape(zhangReadingText(volume.title)) + '</strong>' +
-        '<span>' + zhangEscape(zhangReadingText(volume.subtitle) || volume.title_en || '') + '</span>' +
-        '<span style="display:block;margin-top:6px;font-size:11px;opacity:.7">已读 ' + read + ' / ' + pages.length + ' 页</span>' +
-        '</button>'
-      )
-    })
-    .join('')
-  host.querySelectorAll('[data-volume]').forEach((button) => {
-    button.addEventListener('click', () => {
-      zhangReadingState.currentVolume = button.dataset.volume
-      zhangReadingState.index = zhangReadingFirstUnread(button.dataset.volume)
-      history.replaceState(null, '', 'reading.html?volume=' + encodeURIComponent(zhangReadingState.currentVolume))
-      zhangReadingRenderVolumes()
-      zhangReadingRenderPage()
-    })
-  })
-}
-
-function zhangReadingFirstUnread(volumeId) {
-  const pages = zhangReadingPagesFor(volumeId)
-  const index = pages.findIndex((page) => !zhangReadingState.read.has(page.id))
-  return index >= 0 ? index : 0
+function zhangReadingScopeLabel() {
+  const zhangGuest = zhangReadingState.scope === 'guest'
+  document.getElementById('zhangReadingScope').textContent = zhangGuest
+    ? '当前为本机访客记录。旧版本机记录仍保留；登录账号有独立的本机阅读档案。'
+    : '当前账号：' + (zhangGetUser()?.nickname || '读者') + '。阅读进度和草稿按账号保存在本机；保存发现时可同步到账号笔记。'
+  const zhangLegacy = zhangReadingJson('zhang_reading_read', []).length || Object.keys(zhangReadingJson('zhang_reading_notes', {})).length
+  document.getElementById('zhangImportLegacy').hidden = zhangGuest || !zhangLegacy
 }
 
 function zhangReadingUpdateProgress() {
-  const total = zhangReadingState.pages.length
-  const read = zhangReadingState.read.size
-  const percent = total ? Math.round((read / total) * 100) : 0
-  document.getElementById('zhangReadingCount').textContent = String(read)
-  document.getElementById('zhangReadingTotal').textContent = String(total)
-  document.getElementById('zhangReadingProgress').style.width = percent + '%'
+  const zhangTotal = zhangReadingState.pages.length
+  document.getElementById('zhangReadingCount').textContent = zhangReadingState.read.size
+  document.getElementById('zhangReadingTotal').textContent = zhangTotal
+  const zhangProgress = document.getElementById('zhangReadingProgress')
+  zhangProgress.max = Math.max(1, zhangTotal)
+  zhangProgress.value = zhangReadingState.read.size
+}
+
+function zhangReadingRenderVolumes() {
+  const zhangHost = document.getElementById('zhangVolumeList')
+  zhangHost.innerHTML = zhangReadingState.volumes.map(zhangVolume => {
+    const zhangPages = zhangReadingPagesFor(zhangVolume.id)
+    return '<button class="zhang-volume-item ' + (zhangVolume.id === zhangReadingState.currentVolume ? 'is-active' : '') + '" type="button" data-volume="' + zhangEscape(zhangVolume.id) + '" aria-current="' + (zhangVolume.id === zhangReadingState.currentVolume ? 'true' : 'false') + '"><strong>' + zhangEscape(zhangVolume.title) + '</strong><span>' + zhangEscape(zhangVolume.subtitle || '') + '</span><span>已读 ' + zhangPages.filter(zhangPage => zhangReadingState.read.has(zhangPage.id)).length + ' / ' + zhangPages.length + '</span></button>'
+  }).join('')
 }
 
 function zhangReadingRenderDots() {
-  const pages = zhangReadingPagesFor(zhangReadingState.currentVolume)
-  const host = document.getElementById('zhangPageDots')
-  host.innerHTML = pages
-    .map((page, index) => {
-      const active = index === zhangReadingState.index
-      const read = zhangReadingState.read.has(page.id)
-      return (
-        '<button class="zhang-page-dot ' + (active ? 'is-active ' : '') + (read ? 'is-read' : '') +
-        '" type="button" data-page-index="' + index + '" aria-label="第 ' + (index + 1) + ' 页">' + (index + 1) + '</button>'
-      )
-    })
-    .join('')
-  host.querySelectorAll('[data-page-index]').forEach((button) => {
-    button.addEventListener('click', () => {
-      zhangReadingState.index = Number(button.dataset.pageIndex)
-      zhangReadingRenderPage()
-    })
+  const zhangPages = zhangReadingPagesFor(zhangReadingState.currentVolume)
+  document.getElementById('zhangPageDots').innerHTML = zhangPages.map((zhangPage, zhangIndex) => '<button class="zhang-page-dot ' + (zhangIndex === zhangReadingState.index ? 'is-active ' : '') + (zhangReadingState.read.has(zhangPage.id) ? 'is-read' : '') + '" type="button" data-page-id="' + zhangEscape(zhangPage.id) + '" aria-current="' + (zhangIndex === zhangReadingState.index ? 'page' : 'false') + '" aria-label="' + zhangEscape(zhangPage.title) + '">' + (zhangIndex + 1) + '</button>').join('')
+  const zhangGlobalIndex = zhangReadingState.pages.findIndex(zhangPage => zhangPage.id === zhangReadingCurrent()?.id)
+  document.getElementById('zhangPagePrev').disabled = zhangGlobalIndex <= 0
+  document.getElementById('zhangPageNext').disabled = zhangGlobalIndex >= zhangReadingState.pages.length - 1
+}
+
+function zhangReadingUrl() {
+  const zhangPage = zhangReadingCurrent()
+  if (zhangPage) history.replaceState(null, '', 'reading.html?volume=' + encodeURIComponent(zhangPage.volume_id) + '&page=' + encodeURIComponent(zhangPage.id))
+}
+
+async function zhangReadingGo(zhangId, zhangFocus = true) {
+  if (zhangReadingState.saving) return zhangToast('正在保存，请稍候再翻页', 'info')
+  const zhangPage = zhangReadingState.pages.find(zhangItem => zhangItem.id === zhangId)
+  if (!zhangPage) return
+  zhangReadingState.currentVolume = zhangPage.volume_id
+  zhangReadingState.index = zhangReadingPagesFor(zhangPage.volume_id).findIndex(zhangItem => zhangItem.id === zhangId)
+  await zhangReadingRenderPage()
+  if (zhangFocus) document.querySelector('#zhangBookPage h2')?.focus({ preventScroll: true })
+}
+
+async function zhangReadingFetchContent(zhangSlug) {
+  if (!zhangSlug) return null
+  if (zhangReadingState.contentCache.has(zhangSlug)) return zhangReadingState.contentCache.get(zhangSlug)
+  const zhangContent = await zhangApi('/contents/slug/' + encodeURIComponent(zhangSlug), { timeout: 12000 })
+  zhangReadingState.contentCache.set(zhangSlug, zhangContent)
+  return zhangContent
+}
+
+function zhangReadingImage(zhangContent) {
+  // 插画只使用受控的本地WebP路径，页面文字由HTML渲染。
+  if (!/^\/images\/[a-zA-Z0-9/-]+\.webp$/.test(zhangContent.image || '')) return ''
+  return '<figure class="zhang-reader-figure"><img src="' + zhangEscape(zhangContent.image) + '" alt="' + zhangEscape(zhangContent.imageAlt || '阅读插画') + '"><figcaption>' + zhangEscape(zhangContent.label || '现代插画') + '</figcaption></figure>'
+}
+
+function zhangReadingNoteEntries() { return Object.entries(zhangReadingState.notes).filter(([, zhangNote]) => zhangNote && typeof zhangNote.text === 'string') }
+
+function zhangReadingSummary() {
+  const zhangEntries = zhangReadingNoteEntries()
+  return '<section class="zhang-reader-summary"><h3>已经留下的发现</h3><p>已读 ' + zhangReadingState.read.size + ' / ' + zhangReadingState.pages.length + ' 页，保存发现 ' + zhangEntries.length + ' 条。</p>' + (zhangEntries.length ? zhangEntries.slice(-4).map(([zhangId, zhangNote]) => '<blockquote><p>' + zhangEscape(zhangNote.text) + '</p><button class="zhang-text-link" data-note-page="' + zhangEscape(zhangId) + '" type="button">' + zhangEscape(zhangNote.title || zhangId) + '</button></blockquote>').join('') : '<p>还没有保存发现。可以回到喜欢的一页，写下自己的想法。</p>') + '</section>'
+}
+
+function zhangReadingRefreshSummary() {
+  const zhangSummary = document.querySelector('#zhangBookPage .zhang-reader-summary')
+  if (zhangSummary) zhangSummary.outerHTML = zhangReadingSummary()
+}
+
+function zhangReadingBody(zhangPage) {
+  const zhangData = zhangPage.content
+  const zhangParagraphs = zhangData.paragraphs.map(zhangText => '<p>' + zhangEscape(zhangText) + '</p>').join('')
+  let zhangBody = ''
+  if (zhangData.type === 'scene') zhangBody = '<div class="zhang-reader-scene">' + zhangReadingImage(zhangData) + '<div class="zhang-reader-prose">' + zhangParagraphs + '</div></div>'
+  if (zhangData.type === 'classic') zhangBody = '<div class="zhang-reader-classic"><blockquote>' + zhangEscape(zhangData.quote || '') + '</blockquote><p class="zhang-reader-gloss">' + zhangEscape(zhangData.gloss || '') + '</p></div><div class="zhang-reader-prose">' + zhangParagraphs + '</div>' + zhangReadingImage(zhangData)
+  if (zhangData.type === 'compare') zhangBody = zhangReadingImage(zhangData) + '<div class="zhang-reader-columns">' + (zhangData.columns || []).map(zhangColumn => '<section><h3>' + zhangEscape(zhangColumn.title) + '</h3><p>' + zhangEscape(zhangColumn.text) + '</p></section>').join('') + '</div><div class="zhang-reader-prose">' + zhangParagraphs + '</div><div class="zhang-reader-choices">' + (zhangData.choices || []).map((zhangChoice, zhangIndex) => '<button class="zhang-reader-choice" type="button" data-reading-choice="' + zhangIndex + '" aria-pressed="false">' + zhangEscape(zhangChoice.text) + '</button>').join('') + '</div><p id="zhangReadingFeedback" role="status"></p>'
+  if (zhangData.type === 'task') zhangBody = '<div class="zhang-reader-task-intro"><span aria-hidden="true">做一做</span><div class="zhang-reader-prose">' + zhangParagraphs + '</div></div><ol class="zhang-reader-steps">' + zhangData.tasks.map(zhangTask => '<li>' + zhangEscape(zhangTask) + '</li>').join('') + '</ol>' + (zhangData.summary ? zhangReadingSummary() : '')
+  if (zhangData.type === 'result') zhangBody = '<div class="zhang-reader-result">' + zhangReadingImage(zhangData) + '<div class="zhang-reader-prose">' + zhangParagraphs + '</div></div>' + (zhangData.summary ? zhangReadingSummary() : '')
+  return zhangBody
+}
+
+function zhangReadingSource(zhangData) {
+  if (!zhangData.source) return '<p class="zhang-reader-source">本页为现代导读或个人创作活动。</p>'
+  const zhangSource = zhangData.source
+  const zhangLink = /^https:\/\/ctext\.org\/[a-zA-Z0-9/-]+$/.test(zhangSource.url || '')
+    ? '<a href="' + zhangEscape(zhangSource.url) + '" target="_blank" rel="noopener">' + zhangEscape(zhangSource.title) + '</a>' : zhangEscape(zhangSource.title)
+  return '<div class="zhang-reader-source"><strong>文化来源：</strong>' + zhangLink + '<p>' + zhangEscape(zhangSource.note || '') + '</p></div>'
+}
+
+function zhangReadingActions(zhangPage, zhangCourse) {
+  const zhangData = zhangPage.content
+  const zhangNote = zhangReadingState.notes[zhangPage.id]
+  const zhangDraft = zhangReadingState.drafts[zhangPage.id]
+  const zhangChecked = Array.isArray(zhangReadingState.tasks[zhangPage.id]) ? zhangReadingState.tasks[zhangPage.id] : []
+  const zhangAllowed = { 'studio.html': true, 'gallery.html': true, 'profile.html': true, 'list.html': true }
+  document.getElementById('zhangReadingActions').innerHTML = '<h2>这一页的任务</h2><p>' + zhangEscape(zhangData.action) + '</p><div class="zhang-reader-checklist">' + zhangData.tasks.map((zhangTask, zhangIndex) => '<label><input type="checkbox" data-reading-task="' + zhangIndex + '"' + (zhangChecked.includes(zhangTask) ? ' checked' : '') + '><span>' + zhangEscape(zhangTask) + '</span></label>').join('') + '</div>' +
+    '<label for="zhangReadingNote">' + zhangEscape(zhangData.prompt) + '</label><textarea class="zhang-textarea" id="zhangReadingNote" maxlength="600">' + zhangEscape(typeof zhangDraft === 'string' ? zhangDraft : zhangNote?.text || '') + '</textarea>' +
+    '<p class="zhang-help" id="zhangReadingSaveStatus" role="status">' + (typeof zhangDraft === 'string' ? '本机草稿；尚未保存为发现。' : zhangNote?.syncedText === zhangNote?.text && zhangNote ? '已同步到账号笔记。' : '可记录2–600字；点击保存后登录账号可同步。') + '</p>' +
+    '<button class="zhang-btn zhang-btn--sm" type="button" id="zhangSaveReadingNote">保存发现</button><button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangMarkRead"' + (zhangReadingState.read.has(zhangPage.id) ? ' disabled' : '') + '>' + (zhangReadingState.read.has(zhangPage.id) ? '已读 ✓' : '标记已读') + '</button>' +
+    '<button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangAskAiReading">问小书童</button>' +
+    (zhangCourse ? '<a class="zhang-text-link" href="detail.html?id=' + Number(zhangCourse.id) + '">阅读完整故事 →</a>' : '') +
+    (zhangData.link && zhangAllowed[zhangData.link.page] ? '<a class="zhang-text-link" href="' + zhangData.link.page + '">' + zhangEscape(zhangData.link.label) + ' →</a>' : '')
+  document.getElementById('zhangReadingNote').addEventListener('input', zhangEvent => {
+    if (zhangReadingState.scope !== zhangReadingScope()) return zhangReadingCheckScope()
+    zhangReadingState.drafts[zhangPage.id] = zhangEvent.target.value
+    const zhangSaved = zhangReadingSaveProgress()
+    document.getElementById('zhangReadingSaveStatus').textContent = zhangSaved ? '草稿已保存在当前范围的本机，尚未同步。' : '存储不可用，请导出后再关闭。'
   })
-}
-
-/* ============================================================
-   2. 单页渲染
-   ============================================================ */
-async function zhangReadingFetchContent(slug) {
-  if (!slug) return null
-  if (zhangReadingState.contentCache.has(slug)) return zhangReadingState.contentCache.get(slug)
-  try {
-    const data = await zhangApi('/contents/slug/' + encodeURIComponent(slug), { timeout: 12000 })
-    zhangReadingState.contentCache.set(slug, data)
-    return data
-  } catch (error) {
-    zhangReadingState.contentCache.set(slug, null)
-    return null
-  }
-}
-
-function zhangReadingRerunAnimation() {
-  const book = document.getElementById('zhangBookPage')
-  book.style.animation = 'none'
-  void book.offsetWidth
-  book.style.animation = ''
+  document.querySelectorAll('[data-reading-task]').forEach(zhangInput => zhangInput.addEventListener('change', () => {
+    if (zhangReadingState.scope !== zhangReadingScope()) return zhangReadingCheckScope()
+    zhangReadingState.tasks[zhangPage.id] = [...document.querySelectorAll('[data-reading-task]:checked')].map(zhangItem => zhangData.tasks[Number(zhangItem.dataset.readingTask)])
+    zhangReadingSaveProgress()
+  }))
+  document.getElementById('zhangSaveReadingNote').addEventListener('click', () => zhangReadingSaveNote(zhangPage, zhangCourse))
+  document.getElementById('zhangMarkRead').addEventListener('click', () => {
+    if (zhangReadingState.scope !== zhangReadingScope()) return zhangReadingCheckScope()
+    zhangReadingState.read.add(zhangPage.id)
+    zhangReadingSaveProgress()
+    zhangReadingUpdateProgress()
+    zhangReadingRefreshSummary()
+    zhangReadingRenderVolumes()
+    zhangReadingRenderDots()
+    document.getElementById('zhangMarkRead').disabled = true
+    document.getElementById('zhangMarkRead').textContent = '已读 ✓'
+  })
+  document.getElementById('zhangAskAiReading').addEventListener('click', () => {
+    if (!document.getElementById('zhangAiPanel')?.classList.contains('is-open')) document.getElementById('zhangAiFab')?.click()
+    const zhangInput = document.getElementById('zhangAiInput')
+    if (zhangInput) {
+      zhangInput.value = '这一页讨论「' + zhangPage.title + '」，请给我一个理解它的思考问题。'
+      zhangInput.focus()
+    }
+  })
 }
 
 async function zhangReadingRenderPage() {
-  const renderId = ++zhangReadingState.renderId
-  const pages = zhangReadingPagesFor(zhangReadingState.currentVolume)
-  const volume = zhangReadingVolume(zhangReadingState.currentVolume)
-  const host = document.getElementById('zhangBookPage')
-  if (!pages.length || !volume) {
-    host.innerHTML = '<div class="zhang-empty">' + zhangIcon('book') + '<h3>这一卷还没有书页</h3><p>请先运行 npm run db:init 初始化阅读数据。</p></div>'
-    return
-  }
-  if (zhangReadingState.index < 0) zhangReadingState.index = 0
-  if (zhangReadingState.index >= pages.length) zhangReadingState.index = pages.length - 1
-  const page = pages[zhangReadingState.index]
-  const content = await zhangReadingFetchContent(page.unit_id)
-  if (renderId !== zhangReadingState.renderId) return
-  const read = zhangReadingState.read.has(page.id)
-  const saved = zhangReadingState.notes[page.id]
-  const kind = ZHANG_READING_KIND[page.kind] || '阅读'
-
-  host.innerHTML =
-    '<div class="zhang-row zhang-between" style="align-items:flex-start">' +
-    '<span class="zhang-book-page-no">' + zhangEscape(zhangReadingText(volume.title)) + ' · 第 ' + (zhangReadingState.index + 1) + ' 页 / ' + pages.length + '</span>' +
-    '<span class="zhang-tag zhang-tag--gold">' + zhangEscape(kind) + '</span>' +
-    '</div>' +
-    '<h2 class="zhang-book-page-title">' + zhangEscape(zhangReadingText(page.title)) + '</h2>' +
-    '<p class="zhang-muted zhang-small">' + zhangEscape(page.title_en || '') + '</p>' +
-    '<div class="zhang-hr"></div>' +
-    (content
-      ? (content.classic ? '<blockquote class="zhang-classic">“' + zhangEscape(content.classic) + '”</blockquote>' : '') +
-        '<p class="zhang-prose">' + zhangEscape(content.summary || content.body || '') + '</p>' +
-        '<div class="zhang-row" style="margin-top:18px">' +
-        '<a class="zhang-btn zhang-btn--soft zhang-btn--sm" href="detail.html?id=' + Number(content.id) + '">去读完整故事 ' + zhangIcon('arrow-right') + '</a>' +
-        '<span class="zhang-tag">' + zhangEscape(content.category_name || '') + '</span>' +
-        '</div>'
-      : '<p class="zhang-prose">' + zhangEscape(ZHANG_READING_PROMPTS[page.id] || zhangReadingText(volume.subtitle) || '这一页邀请你停下来，想一想刚才读到的东西。') + '</p>' +
-        '<p class="zhang-help">这一页没有绑定具体故事，可以结合你自己的观察来记录。</p>') +
-    '<div class="zhang-hr"></div>' +
-    '<h3 class="zhang-title zhang-title--sm" style="margin-top:0">留下我的发现</h3>' +
-    '<p class="zhang-help">写一句、画一个符号，或记下一个还想追问的问题。</p>' +
-    '<textarea class="zhang-textarea" id="zhangReadingNote" maxlength="600" placeholder="这一页让你想到了什么？">' + zhangEscape(saved ? saved.text : '') + '</textarea>' +
-    '<div class="zhang-row" style="justify-content:space-between;margin-top:14px">' +
-    '<div class="zhang-row" style="gap:8px">' +
-    '<button class="zhang-btn zhang-btn--sm" type="button" id="zhangSaveReadingNote">' + zhangIcon('check') + '保存发现</button>' +
-    '<button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangMarkRead" ' + (read ? 'disabled' : '') + '>' +
-    (read ? '已读 ✓' : '标记已读') + '</button>' +
-    '</div>' +
-    '<button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangAskAiReading">' + zhangIcon('sparkles') + '问小书童</button>' +
-    '</div>'
-
-  document.getElementById('zhangSaveReadingNote').addEventListener('click', () => zhangReadingSaveNote(page, content))
-  document.getElementById('zhangMarkRead').addEventListener('click', () => zhangReadingMarkRead(page))
-  document.getElementById('zhangAskAiReading').addEventListener('click', () => {
-    const fab = document.getElementById('zhangAiFab')
-    if (fab) fab.click()
-    const input = document.getElementById('zhangAiInput')
-    if (input) {
-      input.value = '请用孩子能懂的话讲一讲“' + zhangReadingText(page.title) + '”，再给我一个观察任务。'
-      input.focus()
-    }
-  })
-
-  document.getElementById('zhangPagePrev').disabled = zhangReadingState.index <= 0
-  document.getElementById('zhangPageNext').disabled = zhangReadingState.index >= pages.length - 1
-  zhangReadingRenderDots()
-  zhangReadingUpdateProgress()
-  zhangReadingRerunAnimation()
-}
-
-/* ============================================================
-   3. 保存发现 / 标记已读
-   ============================================================ */
-async function zhangReadingSaveNote(page, content) {
-  const textarea = document.getElementById('zhangReadingNote')
-  const text = textarea.value.trim()
-  if (text.length < 2) {
-    zhangToast('写满两个字再保存吧', 'info')
-    return
-  }
-  zhangReadingState.notes[page.id] = {
-    text,
-    title: zhangReadingText(page.title),
-    date: new Date().toISOString(),
-    contentId: content ? Number(content.id) : null
-  }
+  const zhangRender = ++zhangReadingState.renderId
+  const zhangPage = zhangReadingCurrent()
+  const zhangHost = document.getElementById('zhangBookPage')
+  document.body.dataset.unitId = ''
+  zhangHost.setAttribute('aria-busy', 'true')
+  zhangHost.innerHTML = '<p class="zhang-loading">正在翻开书页…</p>'
+  document.getElementById('zhangReadingActions').innerHTML = '<p>正在读取当页任务…</p>'
+  if (!zhangPage) return zhangReadingError('这一卷还没有书页')
+  zhangReadingState.currentPage = zhangPage
+  zhangReadingUrl()
   zhangReadingSaveProgress()
-  zhangReadingRenderNotes()
-  if (zhangIsLoggedIn()) {
-    try {
-      await zhangApi('/notes', {
-        method: 'POST',
-        auth: true,
-        body: { text, contentId: content ? Number(content.id) : null }
-      })
-      zhangToast('发现已保存，并同步到发现笔记')
-    } catch (error) {
-      zhangToast('已保存在本机，服务端同步失败：' + error.message, 'info')
-    }
-  } else {
-    zhangToast('已保存在本机；登录后可同步到发现笔记', 'info')
-  }
-}
-
-function zhangReadingMarkRead(page) {
-  zhangReadingState.read.add(page.id)
-  zhangReadingSaveProgress()
-  zhangReadingRenderDots()
-  zhangReadingUpdateProgress()
   zhangReadingRenderVolumes()
-  document.getElementById('zhangMarkRead').disabled = true
-  document.getElementById('zhangMarkRead').textContent = '已读 ✓'
-  zhangToast('这一页已标记为已读')
+  zhangReadingRenderDots()
+  try {
+    const zhangData = zhangPage.content
+    if (!zhangData || !ZHANG_READING_TYPES[zhangData.type] || !Array.isArray(zhangData.paragraphs) || !Array.isArray(zhangData.tasks)) throw new Error('书页内容暂不可用，请重新加载')
+    const zhangCourse = await zhangReadingFetchContent(zhangPage.unit_id)
+    if (zhangRender !== zhangReadingState.renderId) return
+    document.body.dataset.unitId = zhangCourse?.slug || ''
+    zhangHost.className = 'zhang-reader-page zhang-reader-page--' + zhangData.type
+    zhangHost.dataset.pageId = zhangPage.id
+    zhangHost.innerHTML = '<div class="zhang-reader-page-meta"><span>' + (zhangReadingState.index + 1) + ' / ' + zhangReadingPagesFor(zhangPage.volume_id).length + ' · ' + ZHANG_READING_TYPES[zhangData.type] + '</span><span class="zhang-tag">' + zhangEscape(zhangData.label || '') + '</span></div><h2 tabindex="-1">' + zhangEscape(zhangPage.title) + '</h2><p class="zhang-reader-goal">' + zhangEscape(zhangData.goal) + '</p>' + zhangReadingBody(zhangPage) + (zhangData.safety ? '<p class="zhang-reader-safety">' + zhangEscape(zhangData.safety) + '</p>' : '') + zhangReadingSource(zhangData)
+    zhangHost.setAttribute('aria-busy', 'false')
+    zhangReadingActions(zhangPage, zhangCourse)
+    const zhangSavedChoice = zhangReadingState.choices[zhangPage.id]
+    if (typeof zhangSavedChoice === 'string') {
+      const zhangIndex = (zhangData.choices || []).findIndex(zhangChoice => zhangChoice.text === zhangSavedChoice)
+      if (zhangIndex >= 0) zhangReadingChoose(zhangIndex)
+    }
+  } catch (zhangError) {
+    if (zhangRender === zhangReadingState.renderId) zhangReadingError(zhangError.message)
+  }
+}
+
+function zhangReadingChoose(zhangIndex) {
+  if (zhangReadingState.scope !== zhangReadingScope()) return zhangReadingCheckScope()
+  const zhangPage = zhangReadingCurrent()
+  const zhangChoice = zhangPage?.content.choices?.[zhangIndex]
+  if (!zhangChoice) return
+  document.querySelectorAll('[data-reading-choice]').forEach(zhangButton => zhangButton.setAttribute('aria-pressed', String(Number(zhangButton.dataset.readingChoice) === zhangIndex)))
+  document.getElementById('zhangReadingFeedback').textContent = (zhangChoice.helpful ? '可以这样想：' : '再想一想：') + zhangChoice.feedback
+  zhangReadingState.choices[zhangPage.id] = zhangChoice.text
+  zhangReadingSaveProgress()
+}
+
+async function zhangReadingSaveNote(zhangPage, zhangCourse) {
+  if (zhangReadingState.saving) return
+  if (zhangReadingState.scope !== zhangReadingScope()) return zhangReadingCheckScope()
+  const zhangText = document.getElementById('zhangReadingNote').value.trim()
+  if (zhangText.length < 2 || zhangText.length > 600) return zhangToast('发现需为2–600字', 'info')
+  const zhangScope = zhangReadingState.scope
+  const zhangOld = zhangReadingState.notes[zhangPage.id] || {}
+  const zhangNote = { ...zhangOld, text: zhangText, title: zhangPage.title, date: new Date().toISOString(), contentId: zhangCourse ? Number(zhangCourse.id) : null }
+  zhangReadingState.notes[zhangPage.id] = zhangNote
+  delete zhangReadingState.drafts[zhangPage.id]
+  const zhangLocal = zhangReadingSaveProgress()
+  zhangReadingRenderNotes()
+  zhangReadingRefreshSummary()
+  const zhangStatus = document.getElementById('zhangReadingSaveStatus')
+  if (zhangScope === 'guest') {
+    zhangStatus.textContent = zhangLocal ? '已保存为本机访客发现；登录后的账号档案独立。' : '仅保留在当前页面，请导出。'
+    return
+  }
+  zhangReadingState.saving = true
+  document.getElementById('zhangSaveReadingNote').disabled = true
+  document.getElementById('zhangReadingNote').disabled = true
+  try {
+    if (zhangOld.syncedText !== zhangText) {
+      if (zhangOld.remoteId) {
+        try { await zhangApi('/notes/' + zhangOld.remoteId, { method: 'PUT', auth: true, body: { text: zhangText } }) }
+        catch (zhangError) {
+          if (zhangError.code !== 404) throw zhangError
+          zhangNote.remoteId = null
+        }
+      }
+      if (!zhangNote.remoteId) {
+        const zhangSaved = await zhangApi('/notes', { method: 'POST', auth: true, body: { text: zhangText, contentId: zhangNote.contentId } })
+        zhangNote.remoteId = Number(zhangSaved.id)
+      }
+      zhangNote.syncedText = zhangText
+    }
+    if (zhangScope === zhangReadingScope()) {
+      zhangReadingSaveProgress()
+      zhangStatus.textContent = '已保存发现，并同步到当前账号笔记。'
+    }
+  } catch (zhangError) {
+    if (zhangScope === zhangReadingScope()) zhangStatus.textContent = (zhangLocal ? '已保存在本机；' : '本机存储不可用；') + '同步失败：' + zhangError.message + '。可再次保存重试。'
+  } finally {
+    zhangReadingState.saving = false
+    if (zhangScope === zhangReadingScope()) {
+      document.getElementById('zhangSaveReadingNote').disabled = false
+      document.getElementById('zhangReadingNote').disabled = false
+    }
+    else zhangReadingCheckScope()
+  }
 }
 
 function zhangReadingRenderNotes() {
-  const host = document.getElementById('zhangReadingNotes')
-  const entries = Object.entries(zhangReadingState.notes)
-    .filter(([, note]) => note && typeof note.text === 'string')
-    .sort((a, b) => String(b[1].date || '').localeCompare(String(a[1].date || '')))
-  if (!entries.length) {
-    host.innerHTML = '<p class="zhang-muted zhang-small">还没有记录。读到有想法的一页，就在下面写一句吧。</p>'
-    return
-  }
-  host.innerHTML = entries
-    .map(([pageId, note]) => {
-      return (
-        '<div class="zhang-note-card">' +
-        '<span class="zhang-avatar">' + zhangIcon('book') + '</span>' +
-        '<div class="zhang-note-body"><p>' + zhangEscape(note.text) + '</p>' +
-        '<div class="zhang-note-meta"><span>' + zhangEscape(note.title || pageId) + '</span><span>' + zhangEscape(zhangFmtDateTime(note.date)) + '</span></div></div>' +
-        '<button class="zhang-text-link" type="button" data-note-page="' + zhangEscape(pageId) + '">回到这一页</button>' +
-        '</div>'
-      )
-    })
-    .join('')
-  host.querySelectorAll('[data-note-page]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const page = zhangReadingState.pages.find((item) => item.id === button.dataset.notePage)
-      if (!page) return
-      zhangReadingState.currentVolume = page.volume_id
-      const pages = zhangReadingPagesFor(page.volume_id)
-      zhangReadingState.index = Math.max(0, pages.findIndex((item) => item.id === page.id))
-      history.replaceState(null, '', 'reading.html?volume=' + encodeURIComponent(page.volume_id))
-      zhangReadingRenderVolumes()
-      zhangReadingRenderPage()
-      window.scrollTo({ top: document.getElementById('zhangBookPage').offsetTop - 120, behavior: 'smooth' })
-    })
-  })
+  document.getElementById('zhangReadingNotes').innerHTML = zhangReadingNoteEntries().sort((zhangA, zhangB) => String(zhangB[1].date).localeCompare(String(zhangA[1].date))).map(([zhangId, zhangNote]) => '<div class="zhang-note-card"><div class="zhang-note-body"><p>' + zhangEscape(zhangNote.text) + '</p><span class="zhang-small">' + zhangEscape(zhangNote.title || zhangId) + ' · ' + zhangEscape(zhangFmtDateTime(zhangNote.date)) + '</span></div><button class="zhang-text-link" type="button" data-note-page="' + zhangEscape(zhangId) + '">回到这一页</button></div>').join('') || '<p>还没有保存发现。草稿不会自动同步到账号。</p>'
 }
 
-/* ============================================================
-   4. 导出与打印
-   ============================================================ */
+function zhangReadingError(zhangMessage) {
+  document.body.dataset.unitId = ''
+  const zhangHost = document.getElementById('zhangBookPage')
+  zhangHost.setAttribute('aria-busy', 'false')
+  zhangHost.innerHTML = '<div class="zhang-empty"><h2>这一页暂时未能打开</h2><p>' + zhangEscape(zhangMessage) + '</p><button class="zhang-btn" type="button" data-reading-retry>重新加载</button></div>'
+  document.getElementById('zhangReadingActions').innerHTML = '<p>记录仍保留；成功加载书页后可以继续编辑。</p>'
+}
+
 function zhangReadingExport() {
-  const data = {
-    exportedAt: new Date().toISOString(),
-    reader: zhangGetUser() ? zhangGetUser().nickname : '本机读者',
-    readPages: [...zhangReadingState.read],
-    notes: zhangReadingState.notes,
-    volumes: zhangReadingState.volumes.map((volume) => ({
-      id: volume.id,
-      title: zhangReadingText(volume.title),
-      read: zhangReadingPagesFor(volume.id).filter((page) => zhangReadingState.read.has(page.id)).length,
-      total: zhangReadingPagesFor(volume.id).length
-    }))
-  }
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'shanhai-reading-notes.json'
-  document.body.appendChild(link)
-  link.click()
-  link.remove()
-  URL.revokeObjectURL(url)
-  zhangToast('阅读档案已导出')
+  if (zhangReadingState.scope !== zhangReadingScope()) return zhangReadingCheckScope()
+  const zhangData = { version: 2, exportedAt: new Date().toISOString(), scope: zhangReadingState.scope, reader: zhangReadingState.scope === 'guest' ? '本机访客' : zhangGetUser()?.nickname,
+    current: zhangReadingCurrent()?.id, readPages: [...zhangReadingState.read], notes: zhangReadingState.notes, drafts: zhangReadingState.drafts, tasks: zhangReadingState.tasks, choices: zhangReadingState.choices }
+  const zhangUrl = URL.createObjectURL(new Blob([JSON.stringify(zhangData, null, 2)], { type: 'application/json;charset=utf-8' }))
+  const zhangLink = document.createElement('a')
+  zhangLink.href = zhangUrl
+  zhangLink.download = 'shanhai-reading-notes.json'
+  zhangLink.click()
+  setTimeout(() => URL.revokeObjectURL(zhangUrl), 1000)
+  return zhangData
 }
 
-/* ============================================================
-   5. 初始化
-   ============================================================ */
-document.addEventListener('DOMContentLoaded', async () => {
-  zhangReadingStorage()
-  try {
-    const [volumes, pages] = await Promise.all([
-      zhangApi('/reading/volumes', { timeout: 12000 }),
-      zhangApi('/reading/pages', { timeout: 12000 })
-    ])
-    zhangReadingState.volumes = Array.isArray(volumes) ? volumes : []
-    zhangReadingState.pages = Array.isArray(pages) ? pages : []
-    if (!zhangReadingState.volumes.some((volume) => volume.id === zhangReadingState.currentVolume)) {
-      zhangReadingState.currentVolume = zhangReadingState.volumes[0] ? zhangReadingState.volumes[0].id : 'mountains'
+async function zhangReadingImportLegacy() {
+  if (zhangReadingState.saving) return zhangToast('正在保存，请稍候再导入', 'info')
+  const zhangScope = zhangReadingState.scope
+  if (zhangScope === 'guest' || zhangScope !== zhangReadingScope()) return
+  if (!await zhangConfirm('旧版本机记录未区分账号，可能属于其他使用者。确认将它们复制到本账号的本机阅读档案吗？原记录不删除，也不会自动上传。')) return
+  if (zhangScope !== zhangReadingScope()) return zhangReadingCheckScope()
+  const zhangKnown = new Set(zhangReadingState.pages.map(zhangPage => zhangPage.id))
+  const zhangRead = zhangReadingJson('zhang_reading_read', [])
+  if (Array.isArray(zhangRead)) for (const zhangId of zhangRead) if (zhangKnown.has(zhangId)) zhangReadingState.read.add(zhangId)
+  for (const [zhangId, zhangNote] of Object.entries(zhangReadingJson('zhang_reading_notes', {}))) {
+    if (zhangKnown.has(zhangId) && zhangNote && typeof zhangNote.text === 'string' && !zhangReadingState.notes[zhangId]) {
+      const { remoteId: zhangUnusedId, syncedText: zhangUnusedSync, ...zhangLegacy } = zhangNote
+      zhangReadingState.notes[zhangId] = zhangLegacy
     }
-    zhangReadingState.index = zhangReadingFirstUnread(zhangReadingState.currentVolume)
-    zhangReadingRenderVolumes()
-    zhangReadingRenderNotes()
-    await zhangReadingRenderPage()
-    zhangReadingUpdateProgress()
-  } catch (error) {
-    document.getElementById('zhangBookPage').innerHTML =
-      '<div class="zhang-empty">' + zhangIcon('cloud') + '<h3>阅读数据加载失败</h3><p>' + zhangEscape(error.message) + '</p>' +
-      '<button class="zhang-btn zhang-btn--sm" type="button" id="zhangReadingRetry" style="margin-top:14px">重新加载</button></div>'
-    const retry = document.getElementById('zhangReadingRetry')
-    if (retry) retry.addEventListener('click', () => location.reload())
   }
+  zhangReadingSaveProgress()
+  zhangReadingUpdateProgress()
+  zhangReadingRenderNotes()
+  await zhangReadingRenderPage()
+  zhangToast('旧记录已复制；原有记录保留，未自动上传')
+}
 
-  document.getElementById('zhangPagePrev').addEventListener('click', () => {
-    if (zhangReadingState.index > 0) {
-      zhangReadingState.index -= 1
-      zhangReadingRenderPage()
+function zhangReadingCheckScope() {
+  if (!zhangReadingState.pages.length || zhangReadingState.saving || zhangReadingState.scope === zhangReadingScope()) return
+  zhangReadingStorage()
+  zhangReadingScopeLabel()
+  zhangReadingUpdateProgress()
+  zhangReadingRenderNotes()
+  zhangReadingRenderPage()
+}
+
+async function zhangReadingLoad() {
+  const zhangPrevious = zhangReadingCurrent()?.id
+  try {
+    const [zhangVolumes, zhangPages] = await Promise.all([zhangApi('/reading/volumes'), zhangApi('/reading/pages')])
+    if (!Array.isArray(zhangVolumes) || !Array.isArray(zhangPages) || !zhangVolumes.length || !zhangPages.length) throw new Error('阅读目录为空')
+    zhangReadingState.volumes = zhangVolumes
+    zhangReadingState.pages = zhangPages
+    const zhangSaved = zhangReadingStorage()
+    const zhangParams = new URLSearchParams(location.search)
+    const zhangRequested = zhangParams.get('page') || zhangPrevious || (zhangParams.has('volume') ? '' : zhangSaved)
+    let zhangPage = zhangPages.find(zhangItem => zhangItem.id === zhangRequested)
+    if (!zhangPage) {
+      const zhangVolume = zhangParams.get('volume')
+      const zhangCandidates = zhangPages.filter(zhangItem => !zhangVolume || zhangItem.volume_id === zhangVolume)
+      zhangPage = zhangCandidates.find(zhangItem => !zhangReadingState.read.has(zhangItem.id)) || zhangCandidates[0] || zhangPages[0]
     }
+    zhangReadingScopeLabel()
+    zhangReadingUpdateProgress()
+    zhangReadingRenderNotes()
+    zhangReadingState.contentCache.clear()
+    await zhangReadingGo(zhangPage.id, false)
+  } catch (zhangError) { zhangReadingError(zhangError.message) }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  document.getElementById('zhangVolumeList').addEventListener('click', zhangEvent => {
+    const zhangButton = zhangEvent.target.closest('[data-volume]')
+    if (!zhangButton) return
+    const zhangPages = zhangReadingPagesFor(zhangButton.dataset.volume)
+    zhangReadingGo((zhangPages.find(zhangPage => !zhangReadingState.read.has(zhangPage.id)) || zhangPages[0])?.id)
   })
-  document.getElementById('zhangPageNext').addEventListener('click', () => {
-    const pages = zhangReadingPagesFor(zhangReadingState.currentVolume)
-    if (zhangReadingState.index < pages.length - 1) {
-      zhangReadingState.index += 1
-      zhangReadingRenderPage()
-    } else {
-      zhangToast('已经是这一卷的最后一页了', 'info')
-    }
+  document.getElementById('zhangPageDots').addEventListener('click', zhangEvent => {
+    const zhangButton = zhangEvent.target.closest('[data-page-id]')
+    if (zhangButton) zhangReadingGo(zhangButton.dataset.pageId)
   })
+  const zhangStep = zhangDirection => {
+    const zhangIndex = zhangReadingState.pages.findIndex(zhangPage => zhangPage.id === zhangReadingCurrent()?.id)
+    const zhangNext = zhangReadingState.pages[zhangIndex + zhangDirection]
+    if (zhangNext) zhangReadingGo(zhangNext.id)
+  }
+  document.getElementById('zhangPagePrev').addEventListener('click', () => zhangStep(-1))
+  document.getElementById('zhangPageNext').addEventListener('click', () => zhangStep(1))
   document.getElementById('zhangExportReading').addEventListener('click', zhangReadingExport)
   document.getElementById('zhangPrintReading').addEventListener('click', () => window.print())
-
-  document.addEventListener('keydown', (event) => {
-    const tag = (event.target && event.target.tagName) || ''
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
-    if (event.key === 'ArrowLeft') document.getElementById('zhangPagePrev').click()
-    if (event.key === 'ArrowRight') document.getElementById('zhangPageNext').click()
+  document.getElementById('zhangImportLegacy').addEventListener('click', zhangReadingImportLegacy)
+  document.getElementById('zhangDirectoryToggle').addEventListener('click', zhangEvent => {
+    const zhangButton = zhangEvent.currentTarget
+    const zhangOpen = zhangButton.getAttribute('aria-expanded') !== 'true'
+    zhangButton.setAttribute('aria-expanded', String(zhangOpen))
+    document.getElementById('zhangVolumeList').hidden = !zhangOpen
   })
+  document.querySelector('.zhang-reader-shell').addEventListener('click', zhangEvent => {
+    const zhangNote = zhangEvent.target.closest('[data-note-page]')
+    const zhangChoice = zhangEvent.target.closest('[data-reading-choice]')
+    if (zhangNote) zhangReadingGo(zhangNote.dataset.notePage)
+    if (zhangChoice) zhangReadingChoose(Number(zhangChoice.dataset.readingChoice))
+    if (zhangEvent.target.closest('[data-reading-retry]')) zhangReadingLoad()
+  })
+  document.addEventListener('keydown', zhangEvent => {
+    if (zhangEvent.defaultPrevented || zhangEvent.altKey || zhangEvent.ctrlKey || zhangEvent.metaKey || zhangEvent.target.closest('input,textarea,select,button,a,[contenteditable="true"]') || document.querySelector('.zhang-modal.is-open, .zhang-ai-panel.is-open')) return
+    if (zhangEvent.key === 'ArrowLeft' || zhangEvent.key === 'ArrowRight') {
+      zhangEvent.preventDefault()
+      zhangStep(zhangEvent.key === 'ArrowLeft' ? -1 : 1)
+    }
+  })
+  window.addEventListener('storage', zhangReadingCheckScope)
+  window.addEventListener('zhang:unauthorized', () => queueMicrotask(zhangReadingCheckScope))
+  window.addEventListener('focus', zhangReadingCheckScope)
+  await zhangReadingLoad()
 })

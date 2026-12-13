@@ -2,7 +2,7 @@
   文件：backend/server.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-09
   说明：Express 入口。挂载统一响应接口、静态页面、本地图片与上传文件，并自动初始化数据库。
 */
 
@@ -17,6 +17,7 @@ import authRouter from './routes/auth.js'
 import publicRouter from './routes/public.js'
 import userRouter from './routes/user.js'
 import adminRouter from './routes/admin.js'
+import zhangAiRouter from './routes/ai.js'
 
 const directory = path.dirname(fileURLToPath(import.meta.url))
 const rootDirectory = path.join(directory, '..')
@@ -35,6 +36,7 @@ app.use(express.urlencoded({ extended: true, limit: '2mb' }))
 
 app.use('/api/auth', authRouter)
 app.use('/api/admin', adminRouter)
+app.use('/api/ai', zhangAiRouter)
 app.use('/api', publicRouter)
 app.use('/api', userRouter)
 

@@ -15,8 +15,8 @@
 | 序号 | 页面文件 | 页面名称 | 层级 | 主要功能 | 主要接口 | 截图 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `index.html` | 首页 | 一级 | 首屏青绿山水、推荐轮播、主题矩阵、三条路线分类卡片、阅读之书、AI 伴学入口、站点统计、Canvas 粒子背景 | `/api/overview`、`/api/categories` | `docs/screenshots/index.png`、`docs/screenshots/index-routes.png` |
-| 2 | `list.html` | 课程列表 | 二级 | 三类筛选、关键词搜索、搜索历史、排序、网格/列表视图、分页、收藏 | `/api/categories`、`/api/contents`、`/api/favorites` | `docs/screenshots/list.png` |
-| 3 | `detail.html` | 课程详情 | 三级 | URL `id` 取数、故事/发现/任务/讨论四个选项卡、选择反馈、任务清单、想法草稿、点赞、收藏、评论、相关推荐 | `/api/contents/:id`、`/api/contents/:id/like`、`/api/comments`、`/api/favorites`、`/api/notes` | `docs/screenshots/detail.png` |
+| 2 | `list.html` | 课程列表 | 二级 | 三类筛选、关键词搜索、搜索历史、排序、网格/列表视图、分页、收藏；进入不同路线时切换图鉴卡、书笺卡、戏台卡三套版式，并同步路线主题抬头与印章 | `/api/categories`、`/api/contents`、`/api/favorites` | `docs/screenshots/list.png` |
+| 3 | `detail.html` | 课程详情 | 三级 | URL `id` 取数、故事/发现/任务/讨论四个选项卡、选择反馈、任务清单、想法草稿、点赞、收藏、评论、相关推荐；按路线切换三套不同结构的沉浸式详情版式：山海「左侧任务栏 + 秘境场景 + 底部图鉴卡」、友爱「杏坛横卷 + 三张学习卡 + 居中阅读」、寓言「全宽夜场 + 故事海报带 + 侧栏阅读」 | `/api/contents/:id`、`/api/contents/:id/like`、`/api/comments`、`/api/favorites`、`/api/notes` | `docs/screenshots/detail.png` |
 | 4 | `reading.html` | 发现之书 | 自选 | 四卷 19 页阅读、卷/页切换、进度条、标记已读、发现记录、阅读档案导出（JSON） | `/api/reading/volumes`、`/api/reading/pages`、`/api/contents/slug/:slug`、`/api/notes` | `docs/screenshots/reading.png` |
 | 5 | `studio.html` | 奇幻画坊 | 自选 | Canvas 手绘、颜色/笔刷/橡皮/撤销/清空、背景替换、AI 底图、下载 PNG、保存作品、我的作品 | `/api/artworks`、`/api/ai/image`（阶段 5 接入） | `docs/screenshots/studio.png` |
 | 6 | `gallery.html` | 作品画廊 | 自选 | 手绘/AI 筛选、分页、灯箱大图、点赞、文化来信与回信 | `/api/artworks`、`/api/artworks/:id/like` | `docs/screenshots/gallery.png` |
@@ -51,7 +51,7 @@
 | 编号 | 类型 | 动画 | 实现 | 时长 / 缓动 | 所在页面 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Canvas | 水墨粒子背景 | `js/index.js` `zhangInitHeroCanvas()`，`requestAnimationFrame` | 持续；粒子速度 0.28px/帧，邻近粒子连线 | 首页 |
-| 2 | transition | 卡片悬停抬升与封面缓慢放大 | `.zhang-card`、`.zhang-card-cover img` | 0.32s ease / 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) | 全站卡片 |
+| 2 | transition | 卡片悬停抬升与封面缓慢放大 | `.zhang-card`、`.zhang-card-cover img`、`.zhang-route-card--shan/.--lunyu/.--fable` | 0.32–0.35s ease / 0.6–0.8s cubic-bezier(0.22, 0.61, 0.36, 1) | 全站卡片、三条路线课程卡 |
 | 3 | animation | 首屏插画漂浮、印章呼吸、云线移动 | `zhangHeroFloat`、`zhangStamp`、`zhangCloud` | 9s / 4.5s / 16s，ease-in-out 或 linear infinite | 首页 |
 | 4 | animation | 轮播指示点呼吸 | `zhangDotPulse` | 1.8s ease-in-out infinite | 首页 |
 | 5 | animation | 阅读翻页进入 | `zhangPageIn` + `zhangReadingRerunAnimation()` | 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) | 发现之书 |

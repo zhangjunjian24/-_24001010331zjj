@@ -2,7 +2,7 @@
   文件：js/studio.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：奇幻画坊逻辑：Canvas 手绘、笔刷/橡皮/撤销、AI 底图、保存作品与下载 PNG。
 */
 
@@ -26,11 +26,30 @@ const zhangStudioState = {
 function zhangStudioPushHistory() {
   const { canvas, history, historyLimit } = zhangStudioState
   try {
-    history.push(canvas.toDataURL('image/png'))
+    const snapshot = canvas.toDataURL('image/png')
+    if (history[history.length - 1] === snapshot) return
+    history.push(snapshot)
     if (history.length > historyLimit) history.shift()
   } catch (error) {
     /* 画布被跨域图片污染时，撤销历史不可用，但不影响继续绘画。 */
   }
+}
+
+function zhangStudioRestore(dataUrl) {
+  return new Promise((resolve, reject) => {
+    const image = new Image()
+    image.onload = () => {
+      const { ctx } = zhangStudioState
+      ctx.save()
+      ctx.globalCompositeOperation = 'source-over'
+      ctx.clearRect(0, 0, ZHANG_CANVAS_WIDTH, ZHANG_CANVAS_HEIGHT)
+      ctx.drawImage(image, 0, 0, ZHANG_CANVAS_WIDTH, ZHANG_CANVAS_HEIGHT)
+      ctx.restore()
+      resolve()
+    }
+    image.onerror = () => reject(new Error('无法恢复画布历史'))
+    image.src = dataUrl
+  })
 }
 
 function zhangStudioFill(color, remember = true) {
@@ -107,6 +126,14 @@ function zhangStudioInitCanvas() {
   }
   canvas.addEventListener('pointerup', finish)
   canvas.addEventListener('pointercancel', finish)
+  window.addEventListener('resize', () => {
+    if (zhangStudioState.drawing) {
+      zhangStudioState.drawing = false
+      zhangStudioPushHistory()
+    }
+    const latest = zhangStudioState.history.at(-1)
+    if (latest) zhangStudioRestore(latest).catch(() => {})
+  })
 }
 
 function zhangStudioBindTools() {
@@ -154,16 +181,7 @@ function zhangStudioBindTools() {
       return
     }
     history.pop()
-    const previous = history[history.length - 1]
-    const image = new Image()
-    image.onload = () => {
-      ctx.save()
-      ctx.globalCompositeOperation = 'source-over'
-      ctx.clearRect(0, 0, ZHANG_CANVAS_WIDTH, ZHANG_CANVAS_HEIGHT)
-      ctx.drawImage(image, 0, 0, ZHANG_CANVAS_WIDTH, ZHANG_CANVAS_HEIGHT)
-      ctx.restore()
-    }
-    image.src = previous
+    zhangStudioRestore(history[history.length - 1]).catch(() => zhangToast('撤销失败，请重试', 'error'))
   })
 
   document.getElementById('zhangClear').addEventListener('click', async () => {
@@ -218,7 +236,7 @@ async function zhangStudioSave() {
     if (!blob) {
       zhangToast('画布导出失败，请重试', 'error')
       button.disabled = false
-      button.textContent = '保存到画廊'
+      button.textContent = '保存作品'
       return
     }
     const form = new FormData()
@@ -228,7 +246,7 @@ async function zhangStudioSave() {
     form.append('kind', 'handdraw')
     try {
       const data = await zhangApi('/artworks', { method: 'POST', auth: true, formData: form, timeout: 30000 })
-      zhangToast('作品已保存到画廊')
+      zhangToast('作品已保存到个人中心和画廊')
       if (data && data.url) {
         const img = new Image()
         img.src = data.url
@@ -238,7 +256,7 @@ async function zhangStudioSave() {
       zhangToast(error.message, 'error')
     } finally {
       button.disabled = false
-      button.textContent = '保存到画廊'
+      button.textContent = '保存作品'
     }
   }, 'image/png')
 }
@@ -290,7 +308,9 @@ async function zhangStudioGenerate() {
     status.textContent = '底图已生成，可以继续画了。'
     zhangToast('AI 底图已生成')
   } catch (error) {
-    status.textContent = 'AI 绘图暂不可用：' + error.message + '。仍然可以先手绘。'
+    status.textContent = 'AI 绘图暂不可用：' + error.message + '。可以重试，也可以先手绘。'
+    button.disabled = false
+    button.textContent = '重试生成'
     zhangToast('AI 绘图暂不可用，仍可手绘', 'info')
   } finally {
     button.disabled = false
@@ -314,7 +334,7 @@ async function zhangStudioLoadMyWorks() {
       ? list
           .map(
             (item) =>
-              '<a class="zhang-side-item" href="gallery.html">' +
+              '<a class="zhang-side-item" href="profile.html?tab=artworks">' +
               '<img src="' + zhangEscape(item.url) + '" alt="" loading="lazy">' +
               '<span><strong>' + zhangEscape(item.title || '我的作品') + '</strong><span>' +
               (item.kind === 'aigc' ? 'AI 创作' : '手绘') + ' · ' + Number(item.likes || 0) + ' 喜欢</span></span></a>'
@@ -322,7 +342,9 @@ async function zhangStudioLoadMyWorks() {
           .join('')
       : '<p class="zhang-muted zhang-small">还没有保存的作品，画好之后点“保存到画廊”。</p>'
   } catch (error) {
-    host.innerHTML = '<p class="zhang-muted zhang-small">作品加载失败：' + zhangEscape(error.message) + '</p>'
+    host.innerHTML = '<p class="zhang-muted zhang-small" role="status">作品加载失败：' + zhangEscape(error.message) + '</p>' +
+      '<button class="zhang-btn zhang-btn--ghost zhang-btn--sm" id="zhangRetryMyArtworks" type="button">重新加载作品</button>'
+    document.getElementById('zhangRetryMyArtworks').addEventListener('click', zhangStudioLoadMyWorks)
   }
 }
 

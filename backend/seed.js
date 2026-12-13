@@ -2,7 +2,7 @@
   文件：backend/seed.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-09
   说明：根据 shared 内容生成 SQLite 测试数据。运行 npm run db:init 可重建全部表与数据。
 */
 
@@ -12,6 +12,7 @@ import { db, dbPath, zhangInitSchema, zhangResetSchema, zhangHasSeedData, zhangT
 import { zhangHashPassword } from './lib/password.js'
 import { modules, units } from '../shared/courses.js'
 import { volumes, readingPages } from '../shared/readingBook.js'
+import { zhangReadingContents } from '../shared/reading-content.js'
 
 const ICONS = {
   shanhaijing: 'paw',
@@ -153,7 +154,7 @@ export function zhangSeedDatabase({ reset = false, ifEmpty = false, quiet = fals
     })
 
     const insertPage = db.prepare(
-      'INSERT INTO zhang_reading_pages (id, volume_id, title, title_en, unit_id, kind, part, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+      'INSERT INTO zhang_reading_pages (id, volume_id, title, title_en, unit_id, kind, part, sort_order, content_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
     )
     readingPages.forEach((page, index) => {
       insertPage.run(
@@ -163,8 +164,9 @@ export function zhangSeedDatabase({ reset = false, ifEmpty = false, quiet = fals
         text(page.title && page.title.en),
         page.unitId || '',
         page.kind || 'reading',
-        page.part || '',
-        index + 1
+        String(page.part ?? ''),
+        index + 1,
+        JSON.stringify(zhangReadingContents[page.id] || {})
       )
     })
 

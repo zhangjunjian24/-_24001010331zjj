@@ -2,7 +2,7 @@
   文件：backend/routes/admin.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-09
   说明：后台接口：仪表盘统计，以及内容、分类、用户、评论四个实体的 CRUD。全部要求管理员 token。
 */
 
@@ -12,6 +12,9 @@ import { db, zhangNowIso } from '../db.js'
 import { zhangOk, zhangFail, zhangParsePagination, zhangPaginated, zhangStringValue } from '../lib/response.js'
 import { zhangAdminRequired, zhangCleanUser } from '../lib/auth.js'
 import { zhangHashPassword } from '../lib/password.js'
+import '../../js/content-meta.js'
+
+const { zhangValidateContentMeta } = globalThis.ZHANG_CONTENT_META
 
 const router = express.Router()
 router.use(zhangAdminRequired)
@@ -167,7 +170,9 @@ router.post('/contents', (req, res) => {
   const category = db.prepare('SELECT id FROM zhang_categories WHERE id = ?').get(categoryId)
   if (!category) return zhangFail(res, 400, '请选择有效的分类')
   const slug = zhangUniqueSlug(zhangStringValue(body.slug, 60) || 'custom-' + randomBytes(4).toString('hex'))
-  const meta = body.meta && typeof body.meta === 'object' ? body.meta : {}
+  const zhangMetaResult = zhangValidateContentMeta(body.meta === undefined ? {} : body.meta)
+  if (zhangMetaResult.error) return zhangFail(res, 400, zhangMetaResult.error)
+  const meta = zhangMetaResult.meta
   const result = db
     .prepare(
       `INSERT INTO zhang_contents
@@ -210,13 +215,16 @@ router.put('/contents/:id', (req, res) => {
   const body = req.body || {}
   const categoryId = body.category_id !== undefined || body.categoryId !== undefined ? Number(body.category_id || body.categoryId) : existing.category_id
   if (!db.prepare('SELECT id FROM zhang_categories WHERE id = ?').get(categoryId)) return zhangFail(res, 400, '分类不存在')
-  const meta = body.meta && typeof body.meta === 'object' ? body.meta : (() => {
+  const zhangExistingMeta = (() => {
     try {
       return existing.meta_json ? JSON.parse(existing.meta_json) : {}
     } catch (error) {
       return {}
     }
   })()
+  const zhangMetaResult = zhangValidateContentMeta(body.meta === undefined ? {} : body.meta, zhangExistingMeta)
+  if (zhangMetaResult.error) return zhangFail(res, 400, zhangMetaResult.error)
+  const meta = zhangMetaResult.meta
   db.prepare(
     `UPDATE zhang_contents SET
       category_id = ?, title = ?, subtitle = ?, summary = ?, body = ?, detail = ?, classic = ?, pinyin = ?, cover = ?,
@@ -260,6 +268,7 @@ router.delete('/contents/:id', (req, res) => {
    分类管理
    ============================================================ */
 router.get('/categories', (req, res) => {
+  const { page, size, offset } = zhangParsePagination(req.query, 10, 50)
   const kw = zhangStringValue(req.query.kw, 40)
   const params = []
   let where = 'WHERE 1 = 1'
@@ -267,15 +276,16 @@ router.get('/categories', (req, res) => {
     where += ' AND (c.name LIKE ? OR c.slug LIKE ?)'
     params.push('%' + kw + '%', '%' + kw + '%')
   }
+  const zhangTotal = db.prepare('SELECT COUNT(*) AS total FROM zhang_categories c ' + where).get(...params).total
   const rows = db
     .prepare(
       `SELECT c.*, COUNT(ct.id) AS content_count
        FROM zhang_categories c
        LEFT JOIN zhang_contents ct ON ct.category_id = c.id
-       ${where} GROUP BY c.id ORDER BY c.sort_order ASC, c.id ASC`
+       ${where} GROUP BY c.id ORDER BY c.sort_order ASC, c.id ASC LIMIT ? OFFSET ?`
     )
-    .all(...params)
-  zhangOk(res, rows.map((row) => ({ ...row, id: Number(row.id), content_count: Number(row.content_count || 0) })))
+    .all(...params, size, offset)
+  zhangOk(res, zhangPaginated(rows.map((row) => ({ ...row, id: Number(row.id), content_count: Number(row.content_count || 0) })), zhangTotal, page, size))
 })
 
 router.post('/categories', (req, res) => {
@@ -437,15 +447,47 @@ router.get('/comments', (req, res) => {
   zhangOk(res, zhangPaginated(rows.map((row) => ({ ...row, id: Number(row.id), content_id: Number(row.content_id), rating: Number(row.rating), status: Number(row.status) })), total, page, size))
 })
 
+// 新增与编辑共享正文、评分和状态校验，部分更新沿用原字段。
+function zhangAdminCommentInput(zhangInput, zhangExisting = {}) {
+  const zhangBody = zhangInput.body === undefined ? zhangExisting.body : zhangInput.body
+  const zhangRating = zhangInput.rating === undefined ? (zhangExisting.rating ?? 5) : zhangInput.rating
+  const zhangStatus = zhangInput.status === undefined ? (zhangExisting.status ?? 1) : zhangInput.status
+  if (typeof zhangBody !== 'string' || zhangBody.trim().length < 2 || zhangBody.trim().length > 500) return { error: '评论需为 2–500 字' }
+  if (!Number.isInteger(zhangRating) || zhangRating < 1 || zhangRating > 5) return { error: '评分需为 1–5 的整数' }
+  if (zhangStatus !== 0 && zhangStatus !== 1) return { error: '状态需为数字 0 或 1' }
+  return { body: zhangBody.trim(), rating: zhangRating, status: zhangStatus }
+}
+
+router.post('/comments', (zhangReq, zhangRes) => {
+  const zhangInput = zhangReq.body || {}
+  if (!Number.isSafeInteger(zhangInput.contentId) || zhangInput.contentId <= 0 ||
+      !Number.isSafeInteger(zhangInput.userId) || zhangInput.userId <= 0) {
+    return zhangFail(zhangRes, 400, '请选择有效的课程和用户')
+  }
+  const zhangFields = zhangAdminCommentInput(zhangInput)
+  if (zhangFields.error) return zhangFail(zhangRes, 400, zhangFields.error)
+  const zhangContent = db.prepare('SELECT id FROM zhang_contents WHERE id = ?').get(zhangInput.contentId)
+  if (!zhangContent) return zhangFail(zhangRes, 404, '关联的课程不存在')
+  const zhangUser = db.prepare('SELECT id, nickname, username FROM zhang_users WHERE id = ? AND status = 1').get(zhangInput.userId)
+  if (!zhangUser) return zhangFail(zhangRes, 404, '关联的用户不存在或已停用')
+  const zhangResult = db.prepare(
+    'INSERT INTO zhang_comments (content_id, user_id, username, body, rating, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+  ).run(zhangContent.id, zhangUser.id, zhangUser.nickname || zhangUser.username, zhangFields.body, zhangFields.rating, zhangFields.status, zhangNowIso())
+  const zhangRow = db.prepare('SELECT * FROM zhang_comments WHERE id = ?').get(Number(zhangResult.lastInsertRowid))
+  zhangOk(zhangRes, zhangRow, '评论已创建')
+})
+
 router.put('/comments/:id', (req, res) => {
   const id = Number(req.params.id)
   const existing = db.prepare('SELECT * FROM zhang_comments WHERE id = ?').get(id)
   if (!existing) return zhangFail(res, 404, '评论不存在')
   const body = req.body || {}
+  const zhangFields = zhangAdminCommentInput(body, existing)
+  if (zhangFields.error) return zhangFail(res, 400, zhangFields.error)
   db.prepare('UPDATE zhang_comments SET body = ?, rating = ?, status = ? WHERE id = ?').run(
-    body.body !== undefined ? zhangStringValue(body.body, 500) : existing.body,
-    body.rating !== undefined ? Math.max(1, Math.min(5, Number(body.rating) || 5)) : existing.rating,
-    body.status !== undefined ? (Number(body.status) === 0 ? 0 : 1) : existing.status,
+    zhangFields.body,
+    zhangFields.rating,
+    zhangFields.status,
     id
   )
   const row = db.prepare('SELECT * FROM zhang_comments WHERE id = ?').get(id)

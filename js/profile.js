@@ -2,7 +2,7 @@
   文件：js/profile.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：个人中心逻辑：资料、收藏、笔记、作品、学习图表与设置。
 */
 
@@ -37,6 +37,28 @@ function zhangProfileRenderHead() {
   document.getElementById('zhangProfileMinutes').textContent = String(minutes)
   document.getElementById('zhangProfileNickname').value = user.nickname || ''
   document.getElementById('zhangProfileEmail').value = user.email || ''
+}
+
+function zhangProfileRenderOverview() {
+  const summary = zhangProfileState.summary || {}
+  const totals = summary.totals || {}
+  const recent = summary.recent || []
+  document.getElementById('zhangOverviewMinutes').textContent = String(totals.minutes || 0)
+  document.getElementById('zhangOverviewViews').textContent = String(totals.views || 0)
+  document.getElementById('zhangOverviewPages').textContent = String(summary.readingPages || totals.pages || 0)
+  const continueLink = document.getElementById('zhangOverviewContinue')
+  if (recent.length) {
+    const item = recent[0]
+    continueLink.href = item.content_id ? 'detail.html?id=' + Number(item.content_id) : 'reading.html'
+    continueLink.textContent = '继续上次学习'
+    document.getElementById('zhangOverviewPrompt').textContent = '上次学习：' + (item.title || item.page || '发现之书')
+  }
+  document.getElementById('zhangOverviewRecent').innerHTML = recent.length
+    ? recent.slice(0, 4).map((item) => '<a class="zhang-side-item" href="' + (item.content_id ? 'detail.html?id=' + Number(item.content_id) : 'reading.html') + '"><span class="zhang-avatar">' + zhangIcon('book') + '</span><span><strong>' + zhangEscape(item.title || item.page || '学习记录') + '</strong><span>' + zhangEscape(zhangFmtDateTime(item.created_at)) + '</span></span></a>').join('')
+    : '<p class="zhang-muted zhang-small">还没有学习记录，从课程列表开始探索吧。</p>'
+  document.getElementById('zhangOverviewArtworks').innerHTML = zhangProfileState.artworks.length
+    ? zhangProfileState.artworks.slice(0, 3).map((item) => '<a href="gallery.html"><img src="' + zhangEscape(item.url) + '" alt="' + zhangEscape(item.title || '我的作品') + '"></a>').join('')
+    : '<p class="zhang-muted zhang-small">还没有作品，去画坊留下第一幅画。</p>'
 }
 
 /* ============================================================
@@ -391,8 +413,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     zhangProfileRenderNotes()
     zhangProfileRenderArtworks()
     zhangProfileRenderLearning()
-    const initialTab = zhangUrlParam('tab', 'favorites')
-    if (['favorites', 'notes', 'artworks', 'learning', 'settings'].includes(initialTab)) {
+    zhangProfileRenderOverview()
+    const initialTab = zhangUrlParam('tab', 'overview')
+    if (['overview', 'favorites', 'notes', 'artworks', 'learning', 'settings'].includes(initialTab)) {
       zhangProfileShowTab(initialTab)
     }
   } catch (error) {

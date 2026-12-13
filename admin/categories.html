@@ -3,8 +3,8 @@
   文件：admin/categories.html
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
-  说明：后台分类管理。三条探索路线的新增、编辑、搜索与删除；分类下有内容时禁止删除。
+  时间：2026-12-11
+  说明：后台分类分页、搜索、新增、编辑与删除；分类下有内容时禁止删除。
 -->
 <html lang="zh-CN">
 <head>
@@ -39,6 +39,7 @@
       <main class="zhang-admin-content">
         <div class="zhang-admin-toolbar">
           <div class="zhang-input-wrap">
+            <label for="zhangCategorySearch" hidden>搜索分类名称或 slug</label>
             <svg class="zhang-icon" aria-hidden="true"><use href="../images/icons.svg#icon-search"></use></svg>
             <input class="zhang-input" id="zhangCategorySearch" maxlength="40" placeholder="搜索分类名称或 slug" autocomplete="off">
           </div>
@@ -65,6 +66,7 @@
             </tbody>
           </table>
         </div>
+        <nav class="zhang-pagination" id="zhangCategoryPagination" aria-label="分类分页"></nav>
         <p class="zhang-help" style="margin-top:12px">分类下仍有内容时，删除会返回 409 冲突提示；请先移动或删除内容。</p>
       </main>
     </div>

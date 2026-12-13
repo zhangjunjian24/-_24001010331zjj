@@ -2,7 +2,7 @@
   文件：backend/db.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-09
   说明：SQLite 连接、建表与重置。使用 Node.js 内置 node:sqlite，路径 A 真实数据库。
 */
 
@@ -11,6 +11,7 @@ import { readFileSync, mkdirSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import dotenv from 'dotenv'
+import { zhangMigrateReading } from './lib/reading-migration.js'
 
 const directory = path.dirname(fileURLToPath(import.meta.url))
 const rootDirectory = path.join(directory, '..')
@@ -37,6 +38,7 @@ try {
 export function zhangInitSchema() {
   const sql = readFileSync(schemaPath, 'utf8')
   db.exec(sql)
+  zhangMigrateReading(db)
 }
 
 const TABLES = [

@@ -2,11 +2,16 @@
   文件：js/notes.js
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：发现笔记逻辑：文字/录音记录、搜索过滤、编辑、删除与本地草稿。
 */
 
 const ZHANG_NOTE_DRAFT = 'zhang_note_draft'
+
+function zhangNoteDraftKey() {
+  const user = zhangGetUser()
+  return ZHANG_NOTE_DRAFT + ':' + (user && (user.id || user.username) ? user.id || user.username : 'guest')
+}
 
 const zhangNotesState = {
   notes: [],
@@ -20,6 +25,14 @@ const zhangNotesState = {
   timer: null,
   seconds: 0,
   editingId: null
+  ,activeId: null
+  ,dirty: false
+}
+
+function zhangNoteMarkDirty(value = true) {
+  zhangNotesState.dirty = value
+  const status = document.getElementById('zhangNoteSaveStatus')
+  if (status) status.textContent = value ? '有未保存的修改，切换记录前请先保存。' : '当前记录已保存；文字草稿按账号保存在本机。'
 }
 
 /* ============================================================
@@ -136,11 +149,12 @@ async function zhangNoteSave() {
     }
     document.getElementById('zhangNoteText').value = ''
     try {
-      localStorage.removeItem(ZHANG_NOTE_DRAFT)
+    localStorage.removeItem(zhangNoteDraftKey())
     } catch (error) {
       /* ignore */
     }
     zhangNoteResetRecorder()
+    zhangNoteMarkDirty(false)
     zhangToast('笔记已保存')
     await zhangNoteLoad()
   } catch (error) {
@@ -171,6 +185,8 @@ function zhangNoteRender() {
   const list = zhangNotesState.notes.filter((note) => {
     if (zhangNotesState.filterKind === 'audio' && !note.audio_path) return false
     if (zhangNotesState.filterKind === 'text' && note.audio_path) return false
+    const dateFilter = document.getElementById('zhangNoteDate')?.value || ''
+    if (dateFilter && String(note.created_at || '').slice(0, 10) !== dateFilter) return false
     if (!keyword) return true
     return (
       String(note.text || '').toLowerCase().includes(keyword) ||
@@ -211,6 +227,24 @@ function zhangNoteRender() {
   host.querySelectorAll('[data-note-delete]').forEach((button) => {
     button.addEventListener('click', () => zhangNoteDelete(Number(button.dataset.noteDelete)))
   })
+  host.querySelectorAll('[data-note-id]').forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (!event.target.closest('button, audio')) zhangNoteSelect(Number(card.dataset.noteId))
+    })
+  })
+}
+
+async function zhangNoteSelect(id) {
+  if (zhangNotesState.dirty && !(await zhangConfirm('当前记录还有未保存内容，确定切换吗？', { okText: '切换' }))) return
+  const note = zhangNotesState.notes.find((item) => Number(item.id) === id)
+  if (!note) return
+  zhangNotesState.activeId = id
+  document.getElementById('zhangNoteEditorTitle').textContent = '编辑记录'
+  document.getElementById('zhangNoteText').value = note.text || ''
+  document.getElementById('zhangNoteContent').value = note.content_id ? String(note.content_id) : ''
+  zhangNoteResetRecorder()
+  zhangNoteMarkDirty(false)
+  document.querySelectorAll('[data-note-id]').forEach((item) => item.classList.toggle('is-active', Number(item.dataset.noteId) === id))
 }
 
 /* ============================================================
@@ -279,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return
   }
   try {
-    const draft = localStorage.getItem(ZHANG_NOTE_DRAFT)
+    const draft = localStorage.getItem(zhangNoteDraftKey())
     if (draft) document.getElementById('zhangNoteText').value = draft
   } catch (error) {
     /* ignore */
@@ -287,7 +321,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('zhangNoteText').addEventListener('input', (event) => {
     try {
-      localStorage.setItem(ZHANG_NOTE_DRAFT, event.target.value)
+      localStorage.setItem(zhangNoteDraftKey(), event.target.value)
+      zhangNoteMarkDirty(true)
     } catch (error) {
       /* ignore */
     }
@@ -298,12 +333,22 @@ document.addEventListener('DOMContentLoaded', () => {
   })
   document.getElementById('zhangSaveNote').addEventListener('click', zhangNoteSave)
   document.getElementById('zhangNoteEditSave').addEventListener('click', zhangNoteSaveEdit)
+  document.getElementById('zhangNewNote').addEventListener('click', async () => {
+    if (zhangNotesState.dirty && !(await zhangConfirm('当前记录还有未保存内容，确定新建吗？', { okText: '新建' }))) return
+    zhangNotesState.activeId = null
+    document.getElementById('zhangNoteEditorTitle').textContent = '新建记录'
+    document.getElementById('zhangNoteText').value = ''
+    document.getElementById('zhangNoteContent').value = ''
+    zhangNoteResetRecorder()
+    zhangNoteMarkDirty(false)
+  })
 
   const search = document.getElementById('zhangNoteSearch')
   search.addEventListener('input', zhangDebounce(() => {
     zhangNotesState.search = search.value
     zhangNoteRender()
   }, 220))
+  document.getElementById('zhangNoteDate').addEventListener('change', zhangNoteRender)
 
   document.getElementById('zhangNoteTabs').addEventListener('click', (event) => {
     const button = event.target.closest('[data-kind]')

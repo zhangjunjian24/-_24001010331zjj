@@ -2,7 +2,7 @@
   文件：backend/test-api.mjs
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-09
   说明：真实请求主要接口并生成阶段 2 接口测试记录。运行前先启动 npm start。
 */
 
@@ -157,10 +157,10 @@ async function main() {
   const lines = []
   lines.push('# 阶段 2 · 接口测试记录')
   lines.push('')
-  lines.push('> 姓名：张钧健　学号：24001010331　时间：2026-12-07')
+  lines.push('> 姓名：张钧健　学号：24001010331　时间：' + new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' }))
   lines.push('>')
   lines.push('> 测试方式：`npm run test:api`，对运行中的本地服务发起真实 HTTP 请求。')
-  lines.push('> 测试地址：`' + BASE + '`　数据库：`backend/data/zhangjunjian.db`')
+  lines.push('> 测试地址：`' + BASE + '`　数据库：`' + path.relative(rootDirectory, dbPath).replaceAll('\\', '/') + '`')
   lines.push('')
   lines.push('## 测试汇总')
   lines.push('')
@@ -210,8 +210,11 @@ async function main() {
   lines.push('- 测试会创建临时分类/内容/笔记并随后删除，不污染种子数据。')
   lines.push('')
 
-  mkdirSync(path.join(rootDirectory, 'docs'), { recursive: true })
-  const output = path.join(rootDirectory, 'docs', 'stage2-api-tests.md')
+  // 隔离测试指定独立报告位置，直接运行时保留原有阶段报告行为。
+  const output = process.env.ZHANG_TEST_REPORT
+    ? path.resolve(process.env.ZHANG_TEST_REPORT)
+    : path.join(rootDirectory, 'docs', 'stage2-api-tests.md')
+  mkdirSync(path.dirname(output), { recursive: true })
   writeFileSync(output, lines.join('\n'), 'utf8')
   console.log('Report written:', output)
   console.log('Passed:', results.filter((item) => item.passed).length, '/', results.length)

@@ -3,7 +3,7 @@
   文件：register.html
   姓名：张钧健
   学号：24001010331
-  时间：2026-12-07
+  时间：2026-12-11
   说明：注册页。含用户名/昵称/邮箱/密码/确认密码校验、密码强度条与图形验证码。
 -->
 <html lang="zh-CN">
@@ -77,6 +77,8 @@
             </div>
             <span class="zhang-error" data-error-for="email"></span>
           </div>
+          <button class="zhang-btn zhang-btn--ghost zhang-btn--sm" type="button" id="zhangRegisterNext">下一步：设置密码与验证码</button>
+          <p class="zhang-help" id="zhangRegisterStep" role="status">第 1 步 / 2：先填写账号资料。</p>
           <div class="zhang-field">
             <label for="zhangRegPassword">密码</label>
             <div class="zhang-input-wrap">
