@@ -33,7 +33,7 @@
 | 数据库字段 | 小写下划线 | `category_id`、`created_at` |
 | 文件名 | 英文小写，语义化短横线；页面使用固定名 | `index.html`、`list.html`、`detail.html` |
 | 图片文件 | 英文小写，语义化 | `mountain-hero-ai-v1.webp` |
-| 图标 | 自绘 SVG 精灵，英文语义 id | `icon-mountain`、`icon-palette` |
+| 图标 | 自绘 SVG 精灵；课程要求的 Unicode 字体图标使用本地 Iconfont 子集 | `images/icons.svg`、`images/fonts/zhang-iconfont.woff2` |
 
 ### 2.2 前端页面固定文件名
 
@@ -60,6 +60,11 @@ project/
 ├── about.html                 # 关于/帮助
 ├── agents.md                  # 本文件
 ├── README.md                  # 项目说明
+├── 24001010331-张钧健-prompt.md     # 提示词记录
+├── 24001010331-张钧健-interface.md  # 接口文档
+├── 24001010331-张钧健-database.md   # 数据库文档
+├── 24001010331-张钧健.sql           # 数据库导出
+├── 24001010331-张钧健.zip           # 源码包
 ├── css/
 │   └── zhangjunjian.css       # 全站唯一外部样式表（姓名全拼）
 ├── js/
@@ -69,7 +74,6 @@ project/
 │   └── vendor/echarts.min.js  # 本地 ECharts
 ├── images/                    # 本地图片与 icons.svg
 ├── shared/                    # 课程与阅读内容源（生成种子数据）
-├── database/                  # SQLite 数据库导出 SQL
 ├── backend/
 │   ├── server.js              # Express 入口
 │   ├── db.js                  # SQLite 连接与初始化
@@ -79,7 +83,7 @@ project/
 │   ├── middleware/            # 鉴权、响应封装
 │   ├── uploads/               # 用户上传（不提交）
 │   └── data/                  # SQLite 数据库（不提交）
-├── docs/                      # 阶段文档、接口文档、数据库文档、原型稿
+├── docs/                      # 阶段文档与原型稿（交付文档放根目录）
 └── admin/                     # 后台页面（单独计算，不计入前台 8 页）
     ├── login.html
     ├── dashboard.html
@@ -120,7 +124,7 @@ project/
 - 管理接口要求 `role = admin`；普通用户访问返回 403。
 - 分页接口统一返回：`{ list, total, page, size, pages }`。
 - 搜索、筛选、排序通过 query 参数传递；新增/修改使用 JSON body；上传使用 `multipart/form-data`。
-- 接口文档：`docs/24001010331-张钧健-interface.md`，每个接口必须含方法、路径、参数、请求示例、响应示例。
+- 接口文档：`24001010331-张钧健-interface.md`，每个接口必须含方法、路径、参数、请求示例、响应示例。
 
 ## 6. 数据库约定
 
@@ -129,13 +133,13 @@ project/
 - 时间字段使用 ISO 8601 字符串（如 `2026-12-07T10:00:00.000Z`）。
 - 外键必须显式声明；删除内容时应同步处理关联的收藏与评论（或使用级联逻辑）。
 - 建表 SQL 必须按执行顺序写入 `backend/schema.sql`；测试数据由 `backend/seed.js` 写入。
-- 数据库文档：`docs/24001010331-张钧健-database.md`，必须能据此重建数据库并包含测试数据。
+- 数据库文档：`24001010331-张钧健-database.md`，必须能据此重建数据库并包含测试数据。
 - 密码不得明文存储：使用 `crypto.scryptSync` + 随机盐，存储格式 `scrypt$salt$hash`。
 
 ## 7. 资源约定
 
 - 图片、图标、字体、脚本、样式全部放在本项目目录，禁止任何 CDN 在线引入。
-- 图标使用项目自绘 `images/icons.svg`（SVG sprite），不依赖第三方图标库。
+- 图标以项目自绘 `images/icons.svg`（SVG sprite）为源；课程要求的 Unicode 图标使用 `images/fonts/zhang-iconfont.woff2`，由 `tools/build-iconfont.py` 从同名 SVG 符号生成，映射 `&#xe615;`（星形）、`&#xe735;`（播放）、`&#xe654;`（首页）、`&#xe8c4;`（调色盘）、`&#xe60c;`（用户）。所有资源本地加载，不依赖 CDN。
 - 图片统一压缩为 WebP 并放入 `images/`，保持源码包小于 50 MB。
 - 不使用带文字的截图充当页面图片；页面文字一律由 HTML + CSS 实现。
 - 允许的第三方库：ECharts（本地 `js/vendor/echarts.min.js`）。
@@ -143,7 +147,7 @@ project/
 
 ## 8. AI 使用约定
 
-- 每次使用 AI 编程工具后，必须把提示词、使用模型、时间、产出与修改记录追加到 `docs/24001010331-张钧健-prompt.md`，总条数不少于 10 条。
+- 每次使用 AI 编程工具后，必须把提示词、使用模型、时间、产出与修改记录追加到 `24001010331-张钧健-prompt.md`，总条数不少于 10 条。
 - AI 生成的代码必须逐行验证：能运行、符合命名约定、无 CDN、无密钥泄漏。
 - 不在任何前端文件、Git 提交中出现 API Key；密钥只放在被 `.gitignore` 忽略的 `.env` 中，由后端读取。
 - AI 功能必须真实调用大模型；若网络或额度不可用，必须有明确的降级提示，不能伪装成真实调用。
