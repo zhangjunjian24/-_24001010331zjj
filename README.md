@@ -77,4 +77,4 @@ npm.cmd run export:db
 
 ## Netlify部署
 
-现有站点：<https://deft-fenglisu-36280b.netlify.app>。源码包新增`netlify.toml`、云函数、运行适配和数据库迁移；具体步骤见包内`docs/netlify-deployment.md`。本地继续使用Express＋SQLite；线上由Functions运行相同业务接口，托管数据库原子保存SQLite快照，Blobs保存上传文件。密钥只配置在后端运行环境，单次在线文件上传限制4MB；AI绘图尚未接入，文字伴学依赖有效服务配置。是否已成功上线以部署验收记录为准。
+现有站点：<https://deft-fenglisu-36280b.netlify.app>。源码包新增`netlify.toml`、云函数、运行适配和数据库迁移；具体步骤见包内`docs/netlify-deployment.md`。本地继续使用Express＋SQLite；线上由Functions运行相同业务接口，托管数据库原子保存SQLite快照，Blobs保存上传文件。密钥只配置在后端运行环境，单次在线文件上传限制4MB；AI绘图尚未接入，文字伴学依赖有效服务配置。2026-12-14已发布正式站点并验证健康、课程概览、17页阅读、演示账号登录、会话、后台权限及真实小书童调用；AI绘图仍未接入。
