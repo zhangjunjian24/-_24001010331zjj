@@ -33,7 +33,7 @@
 | 数据库字段 | 小写下划线 | `category_id`、`created_at` |
 | 文件名 | 英文小写，语义化短横线；页面使用固定名 | `index.html`、`list.html`、`detail.html` |
 | 图片文件 | 英文小写，语义化 | `mountain-hero-ai-v1.webp` |
-| 图标 | 自绘 SVG 精灵；课程要求的 Unicode 字体图标使用本地 Iconfont 子集 | `images/icons.svg`、`images/fonts/zhang-iconfont.woff2` |
+| 图标 | 自绘 SVG 精灵；课程要求的主页、播放、画盘使用本人下载的本地 Iconfont 字体 | `images/icons.svg`、`images/fonts/zhang-iconfont.woff2` |
 
 ### 2.2 前端页面固定文件名
 
@@ -139,7 +139,7 @@ project/
 ## 7. 资源约定
 
 - 图片、图标、字体、脚本、样式全部放在本项目目录，禁止任何 CDN 在线引入。
-- 图标以项目自绘 `images/icons.svg`（SVG sprite）为源；课程要求的 Unicode 图标使用 `images/fonts/zhang-iconfont.woff2`，由 `tools/build-iconfont.py` 从同名 SVG 符号生成，映射 `&#xe615;`（星形）、`&#xe735;`（播放）、`&#xe654;`（首页）、`&#xe8c4;`（调色盘）、`&#xe60c;`（用户）。所有资源本地加载，不依赖 CDN。
+- 主页、播放、画盘使用用户从Iconfont资源库下载的项目5261042原始字体，保存在 `images/fonts/zhang-resource-iconfont.woff2`（另有woff、ttf回退），映射 `&#xe600;`（主页）、`&#xe889;`（播放）、`&#xe602;`（画盘）。原始编码记录为 `images/fonts/zhang-resource-iconfont.json`，来源说明见源码内 `docs/iconfont-source.md`。其余图标可继续使用自绘SVG精灵和旧字体，所有图标本地加载，不依赖CDN。
 - 图片统一压缩为 WebP 并放入 `images/`，保持源码包小于 50 MB。
 - 不使用带文字的截图充当页面图片；页面文字一律由 HTML + CSS 实现。
 - 允许的第三方库：ECharts（本地 `js/vendor/echarts.min.js`）。

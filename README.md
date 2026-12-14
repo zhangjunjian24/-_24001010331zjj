@@ -78,3 +78,8 @@ npm.cmd run export:db
 ## Netlify部署
 
 现有站点：<https://deft-fenglisu-36280b.netlify.app>。源码包新增`netlify.toml`、云函数、运行适配和数据库迁移；具体步骤见包内`docs/netlify-deployment.md`。本地继续使用Express＋SQLite；线上由Functions运行相同业务接口，托管数据库原子保存SQLite快照，Blobs保存上传文件。密钥只配置在后端运行环境，单次在线文件上传限制4MB；AI绘图尚未接入，文字伴学依赖有效服务配置。2026-12-14已发布正式站点并验证健康、课程概览、17页阅读、演示账号登录、会话、后台权限及真实小书童调用；AI绘图仍未接入。
+
+
+## 资源库图标
+
+主页、播放、画盘已改为本人提供的Iconfont下载包（项目5261042）中的原始字体，分别使用e600、e889、e602。字体本地保存在`images/fonts/zhang-resource-iconfont.*`，原始映射JSON与来源说明`docs/iconfont-source.md`一并放入源码ZIP；其余图标保留。源码ZIP已包含该资源库图标版本；报告截图由本人按最终页面更新。
