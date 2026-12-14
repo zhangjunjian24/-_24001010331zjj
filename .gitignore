@@ -1,0 +1,14 @@
+# 本地解压的运行副本，提交源码以根目录 ZIP 为准
+app/
+
+# 编辑器临时锁文件
+~$*
+*.tmp
+*.log
+
+# 本地环境与部署凭据
+.env
+.env.*
+!.env.example
+.netlify/
+node_modules/

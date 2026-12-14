@@ -72,4 +72,4 @@ npm.cmd run export:db
   - Gitee：<https://gitee.com/zhang-junjian051018/gaowangdazuoye24001010331zjj.git>
   - GitHub：<https://github.com/zhangjunjian24/-_24001010331zjj.git>
 
-演示视频与项目报告暂未制作，后续完成后再加入提交材料。
+项目报告：`24001010331-张钧健.docx`，PDF版本：`24001010331-张钧健.pdf`；演示视频：`24001010331-张钧健.mp4`。以当前提交文件为准。源码运行副本 `app/` 仅供本机使用，不重复提交；源码统一以根目录 ZIP 交付。
