@@ -73,3 +73,8 @@ npm.cmd run export:db
   - GitHub：<https://github.com/zhangjunjian24/-_24001010331zjj.git>
 
 项目报告：`24001010331-张钧健.docx`，PDF版本：`24001010331-张钧健.pdf`；演示视频：`24001010331-张钧健.mp4`。以当前提交文件为准。源码运行副本 `app/` 仅供本机使用，不重复提交；源码统一以根目录 ZIP 交付。
+
+
+## Netlify部署
+
+现有站点：<https://deft-fenglisu-36280b.netlify.app>。源码包新增`netlify.toml`、云函数、运行适配和数据库迁移；具体步骤见包内`docs/netlify-deployment.md`。本地继续使用Express＋SQLite；线上由Functions运行相同业务接口，托管数据库原子保存SQLite快照，Blobs保存上传文件。密钥只配置在后端运行环境，单次在线文件上传限制4MB；AI绘图尚未接入，文字伴学依赖有效服务配置。是否已成功上线以部署验收记录为准。
